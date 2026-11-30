@@ -1,4 +1,4 @@
-package com.tubes.picturesharing.Post;
+package com.tubes.picturesharing.post;
 import java.time.Instant;
 
 import jakarta.validation.constraints.Max;
@@ -13,9 +13,12 @@ public class Post{
     private int id;
     @NotNull
     private int accountId;
-    @NotNull 
+    @NotNull
     private String urlImage;
-    @NotNull 
+    @NotNull
+    @Max(60)
+    private String title;
+    @NotNull
     @Max(120)
     private String description;
     @NotNull 

@@ -1,4 +1,4 @@
-package com.tubes.picturesharing.Tag;
+package com.tubes.picturesharing.tag;
 
 import lombok.Data;
 import jakarta.validation.constraints.NotNull;
