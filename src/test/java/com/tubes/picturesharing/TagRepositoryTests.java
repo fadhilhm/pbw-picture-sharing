@@ -1,9 +1,8 @@
 
 package com.tubes.picturesharing;
 
-import com.tubes.picturesharing.Tag.Tag;
-import com.tubes.picturesharing.Tag.TagRepository;
-
+import com.tubes.picturesharing.tag.Tag;
+import com.tubes.picturesharing.tag.TagRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

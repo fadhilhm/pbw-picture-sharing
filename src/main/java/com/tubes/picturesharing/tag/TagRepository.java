@@ -1,25 +1,28 @@
 
-package com.tubes.picturesharing.Tag;
+package com.tubes.picturesharing.tag;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
+import com.tubes.picturesharing.EntityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
-public class JdbcTagRepository implements TagRepository {
+public class TagRepository implements EntityRepository<Tag> {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    @Transactional
     @Override
     public Tag save(Tag tag) {
         String sql = """
-                INSERT INTO tag (name, is_active)
+                INSERT INTO tags (name, is_active)
                 VALUES (?, ?)
                 RETURNING id
                 """;
@@ -39,7 +42,7 @@ public class JdbcTagRepository implements TagRepository {
 
     @Override
     public Optional<Tag> findById(int id) {
-        String sql = "SELECT * FROM tag WHERE id = ?";
+        String sql = "SELECT * FROM tags WHERE id = ?";
 
         List<Tag> tags = jdbcTemplate.query(sql, this::mapRowToTag, id);
 
@@ -50,14 +53,13 @@ public class JdbcTagRepository implements TagRepository {
 
     @Override
     public List<Tag> findAll() {
-        String sql = "SELECT * FROM tag";
+        String sql = "SELECT * FROM tags";
 
         return jdbcTemplate.query(sql, this::mapRowToTag);
     }
 
-    @Override
     public List<Tag> findByName(String name) {
-        String sql = "SELECT * FROM tag WHERE name ILIKE ?";
+        String sql = "SELECT * FROM tags WHERE name ILIKE ?";
 
         return jdbcTemplate.query(
                 sql,
@@ -65,26 +67,28 @@ public class JdbcTagRepository implements TagRepository {
                 "%" + name + "%");
     }
 
+    @Transactional
     @Override
-    public void update(Tag tag) {
+    public int update(Tag tag) {
         String sql = """
-                UPDATE tag
+                UPDATE tags
                 SET name = ?, is_active = ?
                 WHERE id = ?
                 """;
 
-        jdbcTemplate.update(
+        return jdbcTemplate.update(
                 sql,
                 tag.getName(),
                 tag.getActive(),
                 tag.getId());
     }
 
+    @Transactional
     @Override
-    public void updateActive(int id, Boolean active) {
-        String sql = "UPDATE tag SET is_active = ? WHERE id = ?";
+    public int deleteById(int id) {
+        String sql = "DELETE FROM tags WHERE id = ?";
 
-        jdbcTemplate.update(sql, active, id);
+        return jdbcTemplate.update(sql, id);
     }
 
     private Tag mapRowToTag(ResultSet rs, int rowNum)
