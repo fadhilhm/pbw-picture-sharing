@@ -1,11 +1,79 @@
+:root {
+    --p-size: 1rem;
+
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 60px;
+    padding: 1.5rem;
+}
+
+header {
+    width: 100% ;
+    background-color: lightgrey;
+}
+
+main {
+    margin-left: 10vh;
+    margin-right: 10vh;
+    height: fit-content;
+    background-color: lightgrey;
+    padding: 1rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+button {
+    border: none;
+    background: none;
+}
+
+input:focus {
+    outline: none;
+}
+
 .navbar {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    background-color: lightgrey;
+
+    height: 4rem;
 }
 
-.search-input {
-    height: 100%;
-    box-sizing: border-box;
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 1rem;
+    padding: 0.5rem;
+}
+
+.search-bar button {
+    border: none;
+    background: none;
+    align-items: center;
+}
+
+.search-bar input {
+    width: 20rem;
+    font-size: var(--p-size);
+    background-color: transparent;
+    border: none;
+}
+
+.profile-picture {
+    border-radius: 2rem;
 }
