@@ -71,7 +71,8 @@ public class PostRepository implements EntityRepository<Post> {
                 rs.getString("url_image"),
                 rs.getString("title"),
                 rs.getString("description"),
-                rs.getTimestamp("created_at").toInstant()
+                rs.getTimestamp("created_at").toInstant(),
+                rs.getBoolean("liked")
         );
     }
 }

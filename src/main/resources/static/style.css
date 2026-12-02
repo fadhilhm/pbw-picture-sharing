@@ -1,0 +1,19 @@
+.post{
+    text-align: center;
+    display: inline-block;
+
+    .post-header{
+        display:flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .heart-btn{
+        position:relative;
+        width: 24px;
+        height: 24px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        
+    }
+}
