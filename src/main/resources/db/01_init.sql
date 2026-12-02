@@ -15,7 +15,7 @@ CREATE TABLE accounts (
 
 CREATE TABLE posts (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    account_id INT NOT NULL,
+    account_id INT NOT NULL,    
     url_image VARCHAR(50) NOT NULL,
     title VARCHAR(60) NOT NULL,
     description VARCHAR(120) NOT NULL,
