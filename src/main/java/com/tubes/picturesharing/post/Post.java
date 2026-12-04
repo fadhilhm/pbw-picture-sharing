@@ -23,4 +23,6 @@ public class Post{
     private String description;
     @NotNull 
     private Instant createdAt;
+    @NotNull 
+    private boolean liked;
 }
