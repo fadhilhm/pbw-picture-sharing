@@ -10,7 +10,7 @@
     <main>
         <div class="forms-container">
             <div class="form-card">
-                <form class="form-group font-normal" method="post" th:action="@{/account/login}">
+                <form class="form-group font-normal" method="post" th:action="@{/login}">
                     <div class="form-title font-bold">
                         <p>Log In</p>
                     </div>
@@ -30,7 +30,7 @@
             </div>
 
             <div class="form-card">
-                <form class="form-group font-normal" method="post" th:action="@{/account/signup}" th:object="${account}">
+                <form class="form-group font-normal" method="post" th:action="@{/signup}" th:object="${account}">
                     <div class="form-title font-bold">
                         <p>Sign Up</p>
                     </div>
