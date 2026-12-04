@@ -1,7 +1,6 @@
 package com.tubes.picturesharing.account;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -12,36 +11,31 @@ import java.time.Instant;
 @NoArgsConstructor
 @Data
 public class Account {
-    @NotNull
-    private int id;
+    private Integer id;
 
-    @NotNull
-    @Max(30)
+    @NotBlank(message = "Username is required")
+    @Size(max = 30)
     private String username;
 
-    @NotNull
-    @Max(100)
+    @NotBlank(message = "Name is required")
+    @Size(max = 100)
     private String name;
 
-    @NotNull
-    @Max(80)
+    @NotBlank(message = "Email is required")
+    @Email(message = "Must be a valid email")
     private String email;
 
-    @NotNull
-    @Max(50)
+    @NotBlank(message = "Password is required")
+    @Size(min = 8, max = 255, message = "Password must be at least 8 characters")
     private String password;
 
-    @NotNull
-    @Max(50)
+    @Size(max = 255)
     private String urlPfp;
 
-    @NotNull
-    @Max(10)
+    @Size(max = 10)
     private String role;
 
-    @NotNull
     private boolean isActive;
 
-    @NotNull
     private Instant createdAt;
 }
