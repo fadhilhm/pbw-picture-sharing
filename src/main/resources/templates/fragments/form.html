@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <div th:fragment="objectInputField(idPrefix, label, fieldName, type, placeholder)" class="field">
+        <label th:for="${idPrefix + '-' + fieldName}" th:text="${label}">Label</label>
+        <input th:id="${idPrefix + '-' + fieldName}"
+               th:name="${fieldName}"
+               th:type="${type}"
+               th:value="*{__${fieldName}__}"
+               th:placeholder="${placeholder}"
+               required>
+        <span class="error" th:if="${#fields.hasErrors(fieldName)}" th:errors="*{__${fieldName}__}">Error</span>
+    </div>
+
+    <div th:fragment="plainInputField(idPrefix, label, fieldName, type, placeholder)" class="field">
+        <label th:for="${idPrefix + '-' + fieldName}" th:text="${label}">Label</label>
+        <input th:id="${idPrefix + '-' + fieldName}"
+               th:name="${fieldName}"
+               th:type="${type}"
+               th:placeholder="${placeholder}"
+               required>
+    </div>
+</body>
+</html>

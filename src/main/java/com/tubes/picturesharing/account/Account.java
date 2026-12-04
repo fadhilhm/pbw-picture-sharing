@@ -5,12 +5,13 @@ import lombok.Data;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
 import java.time.Instant;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class Account {
+public class Account implements Serializable {
     private Integer id;
 
     @NotBlank(message = "Username is required")

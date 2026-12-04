@@ -14,17 +14,8 @@
                     <div class="form-title font-bold">
                         <p>Log In</p>
                     </div>
-
-                    <div class="field">
-                        <label for="login-username">Username</label>
-                        <input type="text" id="login-username" name="username" placeholder="Type your username.." required>
-                    </div>
-
-                    <div class="field">
-                        <label for="login-password">Password</label>
-                        <input type="password" id="login-password" name="password" placeholder="Type your password.." required>
-                    </div>
-
+                    <div th:replace="~{fragments/form :: plainInputField('login', 'Username', 'username', 'text', 'Type your username..')}"></div>
+                    <div th:replace="~{fragments/form :: plainInputField('login', 'Password', 'password', 'password', 'Type your password..')}"></div>
                     <button class="submit-btn font-normal" type="submit">Log In</button>
                 </form>
             </div>
@@ -34,31 +25,11 @@
                     <div class="form-title font-bold">
                         <p>Sign Up</p>
                     </div>
-
-                    <div class="field">
-                        <label for="signup-username">Username</label>
-                        <input type="text" id="signup-username" th:field="*{username}" placeholder="Type your username.." required>
-                    </div>
-
-                    <div class="field">
-                        <label for="signup-email">Email</label>
-                        <input type="text" id="signup-email" th:field="*{email}" placeholder="Type your email.." required>
-                    </div>
-
-                    <div class="field">
-                        <label for="signup-name">Name</label>
-                        <input type="text" id="signup-name" th:field="*{name}" placeholder="Type your name.." required>
-                    </div>
-
-                    <div class="field">
-                        <label for="signup-password">Password</label>
-                        <input type="password" id="signup-password" th:field="*{password}" placeholder="Type your password.." required>
-                    </div>
-
-                    <div class="field">
-                        <label for="signup-password-confirm">Confirm Password</label>
-                        <input type="password" id="signup-password-confirm" name="confirmPassword" placeholder="Re-type your password.." required>
-                    </div>
+                    <div th:replace="~{fragments/form :: objectInputField('sign-up','Username', 'username', 'text', 'Type your username..')}"></div>
+                    <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Email', 'email', 'text', 'Type your email..')}"></div>
+                    <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Name', 'name', 'text', 'Type your name..')}"></div>
+                    <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Password', 'password', 'password', 'Type your password..')}"></div>
+                    <div th:replace="~{fragments/form :: plainInputField('sign-up', 'Confirm Password', 'confirmPassword', 'password', 'Re-type your password..')}"></div>
                     <button class="submit-btn" type="submit">Sign Up</button>
                 </form>
             </div>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(~{::title}, ~{::main}, ~{})}"
+>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${session.loggedInUser.getUsername() + ' - Home'}"></title>
+</head>
+<body>
+    <main>
+        <nav class="tab-menu">
+            <div th:replace="~{fragments/tab :: activeTabItem('Dashboard', 'dashboard', ${session.loggedInUser.getId()})}"></div>
+            <div th:replace="~{fragments/tab :: tabItem('Posts', 'posts', ${session.loggedInUser.getId()})}"></div>
+            <div th:replace="~{fragments/tab :: tabItem('Reactions', 'reactions', ${session.loggedInUser.getId()})}"></div>
+        </nav>
+    </main>
+</body>
+</html>
