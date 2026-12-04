@@ -1,14 +1,16 @@
 :root {
-    --p-font-size: 1rem;
+    --primary-bg-color: lightgrey;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-size: var(--p-font-size);
 }
 
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+p, a, form * { font-size: 1rem }
 
 .font-normal {
     font-family: "Inter", sans-serif;
@@ -42,14 +44,14 @@ body {
 
 header {
     width: 100% ;
-    background-color: lightgrey;
+    background-color: var(--primary-bg-color);
 }
 
 main {
     margin-left: 10vh;
     margin-right: 10vh;
     height: fit-content;
-    background-color: lightgrey;
+    background-color: var(--primary-bg-color);
     padding: 1rem;
 
     display: flex;
@@ -99,7 +101,6 @@ a:active {
 
 .search-bar input {
     width: 20rem;
-    font-size: var(--p-font-size);
     border: none;
 }
 

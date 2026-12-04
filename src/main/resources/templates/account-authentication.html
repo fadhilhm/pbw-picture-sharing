@@ -16,6 +16,10 @@
                     </div>
                     <div th:replace="~{fragments/form :: plainInputField('login', 'Username', 'username', 'text', 'Type your username..')}"></div>
                     <div th:replace="~{fragments/form :: plainInputField('login', 'Password', 'password', 'password', 'Type your password..')}"></div>
+                    <div class="error"
+                         th:if="${!#strings.isEmpty(loginError)}"
+                         th:text="${loginError}">
+                    </div>
                     <button class="submit-btn font-normal" type="submit">Log In</button>
                 </form>
             </div>

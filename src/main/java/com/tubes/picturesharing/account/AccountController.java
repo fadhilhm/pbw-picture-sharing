@@ -7,7 +7,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class AccountController {
@@ -22,22 +21,20 @@ public class AccountController {
     @GetMapping("/authenticate")
     public String getAuthenticationPage(
             HttpSession session,
-            RedirectAttributes attributes,
             Model model) {
         if (session.getAttribute("loggedInUser") != null) {
             return "redirect:/dashboard";
         }
 
         model.addAttribute("account", new Account());
-        return "authentication";
+        return "account-authentication";
     }
 
     @PostMapping("/signup")
     public String signUp(
             @Valid @ModelAttribute("account") Account account,
-            @RequestParam String confirmPassword,
             BindingResult result,
-            RedirectAttributes attributes,
+            @RequestParam String confirmPassword,
             HttpSession session
     ) {
         if (!account.getPassword().equals(confirmPassword)) {
@@ -45,7 +42,7 @@ public class AccountController {
         }
 
         if (result.hasErrors()) {
-            return "authentication";
+            return "account-authentication";
         }
 
         accountService.registerUserAccount(account);
@@ -66,7 +63,7 @@ public class AccountController {
         if (account == null) {
             model.addAttribute("account", new Account());
             model.addAttribute("loginError", "Invalid username or password");
-            return "authentication";
+            return "account-authentication";
         }
 
         session.setAttribute("loggedInUser", account);
@@ -93,7 +90,6 @@ public class AccountController {
         if ( !loggedInUser.getId().equals(userId)) return "redirect:/" + loggedInUser.getId() + "/dashboard";
 
         model.addAttribute("currentUser", loggedInUser);
-
         return "account-dashboard";
     }
 
@@ -110,7 +106,6 @@ public class AccountController {
         if ( !loggedInUser.getId().equals(userId)) return "redirect:/" + loggedInUser.getId() + "/dashboard";
 
         model.addAttribute("currentUser", loggedInUser);
-
         return "account-posts";
     }
 
@@ -127,7 +122,6 @@ public class AccountController {
         if ( !loggedInUser.getId().equals(userId)) return "redirect:/" + loggedInUser.getId() + "/dashboard";
 
         model.addAttribute("currentUser", loggedInUser);
-
         return "account-reactions";
     }
 }
