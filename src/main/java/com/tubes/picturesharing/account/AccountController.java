@@ -17,7 +17,7 @@ public class AccountController {
     @GetMapping({"/", ""})
     public String getAuthenticationPage(HttpSession session, Model model) {
         if (session.getAttribute("loggedInUser") != null) {
-            return "";
+            return "redirect:/home";
         }
 
         model.addAttribute("account", new Account());

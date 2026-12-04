@@ -36,7 +36,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 INSERT INTO
                     accounts (username, name, email, password, url_pfp, is_active, created_at, role)
                 VALUES 
-                    (?, ?, ?, ?, ?, ?, ?)
+                    (?, ?, ?, ?, ?, ?, ?, ?)
                 RETURNING
                     id
                 """;

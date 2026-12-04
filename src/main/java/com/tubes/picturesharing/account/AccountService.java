@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+
 @Service
 public class AccountService {
 
@@ -14,10 +16,12 @@ public class AccountService {
     AccountRepository accountRepository;
 
     public Account registerUserAccount(Account newAccount) {
-        newAccount.setRole("user");
         newAccount.setPassword(
                 passwordEncoder.encode(newAccount.getPassword())
         );
+        newAccount.setActive(true);
+        newAccount.setRole("user");
+        newAccount.setCreatedAt(Instant.now());
 
         accountRepository.save(newAccount);
 
