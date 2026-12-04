@@ -9,7 +9,9 @@
                th:value="*{__${fieldName}__}"
                th:placeholder="${placeholder}"
                required>
-        <span class="error" th:if="${#fields.hasErrors(fieldName)}" th:errors="*{__${fieldName}__}">Error</span>
+        <span class="error"
+              th:if="${#fields.hasErrors(fieldName)}"
+              th:errors="*{__${fieldName}__}">Error</span>
     </div>
 
     <div th:fragment="plainInputField(idPrefix, label, fieldName, type, placeholder)" class="field">
