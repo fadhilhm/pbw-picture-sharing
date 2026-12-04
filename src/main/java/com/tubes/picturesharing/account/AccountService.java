@@ -13,16 +13,25 @@ public class AccountService {
     @Autowired
     AccountRepository accountRepository;
 
-    public Account registerUserAccount(String username, String name, String email, String rawPassword, String confirmPassword) {
-        Account newAccount = new Account();
-        newAccount.setUsername(username);
-        newAccount.setName(name);
-        newAccount.setEmail(email);
-        newAccount.setPassword(passwordEncoder.encode(rawPassword));
+    public Account registerUserAccount(Account newAccount) {
         newAccount.setRole("user");
+        newAccount.setPassword(
+                passwordEncoder.encode(newAccount.getPassword())
+        );
 
         accountRepository.save(newAccount);
 
         return newAccount;
+    }
+
+    public Account loginUserAccount(String username, String password) {
+        Account resultAccount = accountRepository.findByExactUsername(username).orElse(null);
+
+        if (resultAccount == null) return null;
+
+        boolean passwordEquals = passwordEncoder
+                .matches(password, resultAccount.getPassword());
+
+        return  passwordEquals ? resultAccount : null ;
     }
 }

@@ -1,0 +1,42 @@
+.forms-container {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.form-card {
+    width: 25%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 0.5rem;
+}
+
+.form-title {
+    width: fit-content;
+    padding: 0 0.8rem 0.5rem 0.8rem;
+    border-bottom: 2px solid black;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.field input {
+    padding: 0.5rem 0.75rem;
+}
+
+.submit-btn {
+    background: black;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}

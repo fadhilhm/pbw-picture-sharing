@@ -4,51 +4,60 @@
 >
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Log In or Sign Up</title>
 </head>
 <body>
     <main>
-        <div class="forms">
-            <div class="login-form">
-                <h2>Login</h2>
-                <form method="post" th:action="@{/login}">
-                    <div class="form-group">
+        <div class="forms-container">
+            <div class="form-card">
+                <form class="form-group font-normal" method="post" th:action="@{/account/login}">
+                    <div class="form-title font-bold">
+                        <p>Log In</p>
+                    </div>
+
+                    <div class="field">
                         <label for="login-username">Username</label>
-                        <input type="text" id="login-username" name="username" required>
+                        <input type="text" id="login-username" name="username" placeholder="Type your username.." required>
                     </div>
-                    <div class="form-group">
+
+                    <div class="field">
                         <label for="login-password">Password</label>
-                        <input type="text" id="login-password" name="password" required>
+                        <input type="password" id="login-password" name="password" placeholder="Type your password.." required>
                     </div>
-                    <button class="submit-btn" type="submit">Log In</button>
+
+                    <button class="submit-btn font-normal" type="submit">Log In</button>
                 </form>
             </div>
-            <div class="signup-form">
-                <h2>Sign Up</h2>
-                <form method="post" th:action="@{/signup}" th:object="${account}">
-                    <div class="form-group">
+
+            <div class="form-card">
+                <form class="form-group font-normal" method="post" th:action="@{/account/signup}" th:object="${account}">
+                    <div class="form-title font-bold">
+                        <p>Sign Up</p>
+                    </div>
+
+                    <div class="field">
                         <label for="signup-username">Username</label>
-                        <input type="text" id="signup-username" th:field="*{username}" required>
+                        <input type="text" id="signup-username" th:field="*{username}" placeholder="Type your username.." required>
                     </div>
 
-                    <div class="form-group">
+                    <div class="field">
                         <label for="signup-email">Email</label>
-                        <input type="text" id="signup-email" th:field="*{email}" required>
+                        <input type="text" id="signup-email" th:field="*{email}" placeholder="Type your email.." required>
                     </div>
 
-                    <div class="form-group">
+                    <div class="field">
                         <label for="signup-name">Name</label>
-                        <input type="text" id="signup-name" th:field="*{name}" required>
+                        <input type="text" id="signup-name" th:field="*{name}" placeholder="Type your name.." required>
                     </div>
 
-                    <div class="form-group">
+                    <div class="field">
                         <label for="signup-password">Password</label>
-                        <input type="text" id="signup-password" th:field="*{password}" required>
+                        <input type="password" id="signup-password" th:field="*{password}" placeholder="Type your password.." required>
                     </div>
 
-                    <div class="form-group">
+                    <div class="field">
                         <label for="signup-password-confirm">Confirm Password</label>
-                        <input type="text" id="signup-password-confirm" name="confirmPassword" required>
+                        <input type="password" id="signup-password-confirm" name="confirmPassword" placeholder="Re-type your password.." required>
                     </div>
                     <button class="submit-btn" type="submit">Sign Up</button>
                 </form>

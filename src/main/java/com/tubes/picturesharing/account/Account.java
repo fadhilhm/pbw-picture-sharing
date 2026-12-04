@@ -4,7 +4,6 @@ import jakarta.validation.constraints.*;
 import lombok.Data;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 import java.time.Instant;
 
@@ -34,9 +33,9 @@ public class Account {
     private String urlPfp;
 
     @Size(max = 10)
-    private String role = "user";
+    private String role;
 
-    private boolean isActive = true;
+    private boolean isActive;
 
-    private Instant createdAt = Instant.now();
+    private Instant createdAt;
 }

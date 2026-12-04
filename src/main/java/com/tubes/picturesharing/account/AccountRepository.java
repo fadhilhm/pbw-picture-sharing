@@ -7,6 +7,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.Timestamp;
 import java.util.*;
 
 @Repository
@@ -40,14 +41,15 @@ public class AccountRepository implements EntityRepository<Account> {
                     id
                 """;
 
-        Integer generatedId = jdbcTemplate.queryForObject(query, Integer.class,
+        Integer generatedId = jdbcTemplate.queryForObject(query,
+                Integer.class,
                 newAccount.getUsername(),
                 newAccount.getName(),
                 newAccount.getEmail(),
                 newAccount.getPassword(),
                 newAccount.getUrlPfp(),
                 newAccount.isActive(),
-                newAccount.getCreatedAt(),
+                Timestamp.from(newAccount.getCreatedAt()),
                 newAccount.getRole()
         );
 
@@ -99,6 +101,21 @@ public class AccountRepository implements EntityRepository<Account> {
         accounts = jdbcTemplate.query(query, rowMapper, parameter);
 
         return accounts;
+    }
+
+    public Optional<Account> findByExactUsername(String username) {
+        List<Account> accounts = null;
+
+        String query = """
+                SELECT * 
+                FROM accounts
+                WHERE username 
+                LIKE ?
+                """;
+
+        accounts = jdbcTemplate.query(query, rowMapper, username);
+
+        return accounts.isEmpty() ? Optional.empty() : Optional.of(accounts.getFirst());
     }
 
     public List<Account> findByName(String name) {

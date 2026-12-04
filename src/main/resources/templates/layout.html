@@ -4,15 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <title th:replace="${title}">Default Title</title>
-<!--    <title>Title</title>-->
+    <link rel="stylesheet" th:href="@{/css/form.css}">
     <link rel="stylesheet" th:href="@{/css/layout.css}">
-    <link rel="stylesheet" th:href="@{/css/authentication.css}">
 </head>
 <body>
     <header class="navbar">
         <p class="icon">P</p>
         <form th:action="@{/}" method="get" class="search-bar">
-            <input type="text" name="keyword" th:value="${keyword}" placeholder="Type your text...">
+            <input class="font-normal" type="text" name="keyword" th:value="${keyword}" placeholder="Type your text...">
             <button type="submit" aria-label="Search">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="1 1 18 18" height="18px" width="18px" fill="#000000"><path d="M15.94,17l-4.98-4.98q-0.63,0.46-1.37,0.72T8,13q-2.08,0-3.54-1.46T3,8T4.46,4.46T8,3t3.54,1.46T13,8q0,0.84-0.26,1.59t-0.72,1.37L17,15.94L15.94,17ZM8,11.5q1.46,0 2.48-1.02T11.5,8T10.48,5.52T8,4.5T5.52,5.52T4.5,8t1.02,2.48T8,11.5Z"/></svg>
             </button>
@@ -20,13 +19,29 @@
         <button class="create-btn">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="1 1 18 18" height="36px" width="36px" fill="#000000"><path d="M10,10ZM4.5,17q-0.62,0-1.06-0.44T3,15.5V4.5Q3,3.88 3.44,3.44T4.5,3H11q0,0.32 0,0.7t0,0.8H4.5v11h11V9q0.43,0 0.8,0T17,9v6.5q0,0.62-0.44,1.06T15.5,17H4.5Zm1-3h9l-3-4L9.25,13l-1.5-2L5.5,14ZM14,7.5V6H12.5V4.5H14V3h1.5V4.5H17V6H15.5V7.5H14Z"/></svg>
         </button>
-        <a th:href="@{/account}">
-            <img src="https://picsum.photos/id/39/800/600" width="48" height="48" class="profile-picture">
+        <a th:href="@{/account}" class="profile-link">
+            <!-- Not Logged In -->
+            <span th:if="${session.loggedInUser == null}"
+                  class="profile-placeholder">?</span>
+
+            <!-- Logged In -->
+            <th:block th:if="${session.loggedInUser != null}">
+                <!-- Have PFP -->
+                <img th:if="${!#strings.isEmpty(session.loggedInUser.getUrlPfp())}"
+                    th:src="${session.loggedInUser.urlPfp}"
+                    width="48"
+                    height="48"
+                    class="profile-picture">
+
+                <!-- Don't have PFP -->
+                <span th:if="${#strings.isEmpty(session.loggedInUser.urlPfp)}"
+                      class="profile-placeholder">none</span>
+            </th:block>
+
         </a>
     </header>
 
     <main th:replace="${content}">
-<!--    <main>-->
         <p>Default body content</p>
     </main>
 
