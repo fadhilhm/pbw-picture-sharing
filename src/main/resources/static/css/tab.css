@@ -1,0 +1,13 @@
+.tab-menu {
+    display: flex;
+    width: fit-content;
+}
+
+.tab-item {
+    padding: 0.5rem 1rem;
+    background: white;
+}
+
+.active-tab {
+    border-bottom: 2px solid black;
+}
