@@ -67,6 +67,48 @@ public class TagRepository implements EntityRepository<Tag> {
                 "%" + name + "%");
     }
 
+    // Retrieve popular tags based on the number of posts using each tag.
+    public List<Tag> findPopularTags(int limit) {
+
+        String sql = """
+                SELECT
+                    t.id,
+                    t.name,
+                    t.is_active
+                FROM tags t
+                JOIN has_tag ht ON ht.tag_id = t.id
+                WHERE t.is_active = TRUE
+                GROUP BY t.id, t.name, t.is_active
+                ORDER BY
+                    COUNT(DISTINCT ht.post_id) DESC,
+                    LOWER(t.name) ASC
+                LIMIT ?
+                """;
+
+        return jdbcTemplate.query(
+                sql,
+                this::mapRowToTag,
+                limit);
+    }
+
+    // Search for active tags by their name.
+    // ILIKE allows case-insensitive searching.
+    public List<Tag> searchActiveByName(String keyword) {
+
+        String sql = """
+                SELECT *
+                FROM tags
+                WHERE is_active = TRUE
+                AND name ILIKE ?
+                ORDER BY LOWER(name) ASC
+                """;
+
+        return jdbcTemplate.query(
+                sql,
+                this::mapRowToTag,
+                "%" + keyword + "%");
+    }
+
     @Transactional
     @Override
     public int update(Tag tag) {

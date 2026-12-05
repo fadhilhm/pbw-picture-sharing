@@ -1,6 +1,7 @@
 package com.tubes.picturesharing;
 
 import com.tubes.picturesharing.account.Account;
+import com.tubes.picturesharing.tag.Tag;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,6 +27,7 @@ public class HomeController {
         if (loggedInUser != null) {
             model.addAttribute("currentUser", loggedInUser);
         }
+        model.addAttribute("popularTag", new Tag(5,"john", true));
 
         model.addAttribute("keyword", keyword);
         return "home";
