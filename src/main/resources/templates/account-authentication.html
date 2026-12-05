@@ -10,7 +10,7 @@
     <main>
         <div class="forms-container">
             <div class="form-card">
-                <form class="form-group font-normal" method="post" th:action="@{/login}">
+                <form class="form-group" method="post" th:action="@{/login}">
                     <div class="form-title font-bold">
                         <p>Log In</p>
                     </div>
@@ -20,12 +20,12 @@
                          th:if="${!#strings.isEmpty(loginError)}"
                          th:text="${loginError}">
                     </div>
-                    <button class="submit-btn font-normal" type="submit">Log In</button>
+                    <button class="submit-btn" type="submit">Log In</button>
                 </form>
             </div>
 
             <div class="form-card">
-                <form class="form-group font-normal" method="post" th:action="@{/signup}" th:object="${account}">
+                <form class="form-group" method="post" th:action="@{/signup}" th:object="${account}">
                     <div class="form-title font-bold">
                         <p>Sign Up</p>
                     </div>
