@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
-    <div th:fragment="tabItem(label, tabName, userId)" class="tab-item font-normal">
+    <div th:fragment="tabItem(label, tabName, userId)" class="tab-item">
         <a  th:href="@{/{id}/{tabName}(id=${userId}, tabName=${tabName})}"
             th:text="${label}">
         </a>
     </div>
 
-    <div th:fragment="activeTabItem(label, tabName, userId)" class="tab-item active-tab font-normal">
+    <div th:fragment="activeTabItem(label, tabName, userId)" class="tab-item active-tab">
         <a  th:href="@{/{id}/{tabName}(id=${userId}, tabName=${tabName})}"
             th:text="${label}">
         </a>

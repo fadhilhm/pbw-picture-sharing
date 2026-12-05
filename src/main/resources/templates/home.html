@@ -8,9 +8,13 @@
 </head>
 <body>
 <main>
-    <div class="popular-tag-container">
+    <div class="container">
         <h2>Popular Tags</h2>
-        <div th:replace="~{fragments/tag :: tagObject(${popularTag})}"></div>
+        <div class="tag-container">
+            <th:block th:each="tag : ${popularTags}">
+                <div th:replace="~{fragments/tag :: tagObject(${tag})}"></div>
+            </th:block>
+        </div>
     </div>
 </main>
 </body>
