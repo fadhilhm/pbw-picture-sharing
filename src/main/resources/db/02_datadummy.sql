@@ -1,15 +1,15 @@
 -- 1. ACCOUNTS (10 rows -> IDs 1 to 10)
 INSERT INTO accounts (username, name, email, password, url_pfp, is_active, created_at, role) VALUES
-('arief_dev', 'Arief Pratama', 'arief.pratama@example.com', 'P@ssw0rdArief01', 'https://i.pravatar.cc/200?img=1', TRUE, '2025-01-05 08:15:00', 'admin'),
-('nadia_k', 'Nadia Kusuma', 'nadia.kusuma@example.com', 'P@ssw0rdNadia02', 'https://i.pravatar.cc/200?img=2', TRUE, '2025-01-08 10:22:00', 'admin'),
-('dimas_photo', 'Dimas Saputra', 'dimas.saputra@example.com', 'P@ssw0rdDimas03', 'https://i.pravatar.cc/200?img=3', TRUE, '2025-01-12 14:05:00', 'user'),
-('clara_w', 'Clara Wijaya', 'clara.wijaya@example.com', 'P@ssw0rdClara04', 'https://i.pravatar.cc/200?img=4', TRUE, '2025-01-15 09:40:00', 'user'),
-('reza_h', 'Reza Hakim', 'reza.hakim@example.com', 'P@ssw0rdReza05', 'https://i.pravatar.cc/200?img=5', TRUE, '2025-01-19 16:30:00', 'user'),
-('sinta_m', 'Sinta Maharani', 'sinta.maharani@example.com', 'P@ssw0rdSinta06', 'https://i.pravatar.cc/200?img=6', TRUE, '2025-01-23 11:12:00', 'user'),
-('bima_s', 'Bima Santoso', 'bima.santoso@example.com', 'P@ssw0rdBima07', 'https://i.pravatar.cc/200?img=7', TRUE, '2025-01-27 19:45:00', 'user'),
-('tari_l', 'Tari Lestari', 'tari.lestari@example.com', 'P@ssw0rdTari08', 'https://i.pravatar.cc/200?img=8', FALSE, '2025-02-01 07:50:00', 'user'),
-('fajar_n', 'Fajar Nugroho', 'fajar.nugroho@example.com', 'P@ssw0rdFajar09', 'https://i.pravatar.cc/200?img=9', TRUE, '2025-02-04 13:18:00', 'user'),
-('maya_p', 'Maya Putri', 'maya.putri@example.com', 'P@ssw0rdMaya10', 'https://i.pravatar.cc/200?img=10', TRUE, '2025-02-09 17:00:00', 'user');
+('admin', 'Super Admin', 'admin@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-01-12 08:15:42', 'admin'),
+('sarah_admin', 'Sarah Connor', 'sarah@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-02-03 14:27:19', 'admin'),
+('john_doe', 'John Doe', 'john@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-03-18 19:44:05', 'user'),
+('jane_smith', 'Jane Smith', 'jane@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-04-25 11:09:53', 'user'),
+('alex_wong', 'Alex Wong', 'alex@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-05-30 16:51:28', 'user'),
+('maya_lin', 'Maya Lin', 'maya@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-07-14 09:33:11', 'user'),
+('david_kim', 'David Kim', 'david@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-08-22 21:18:47', 'user'),
+('emma_davis', 'Emma Davis', 'emma@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-09-09 13:05:36', 'user'),
+('lucas_brown', 'Lucas Brown', 'lucas@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-10-27 17:42:09', 'user'),
+('nina_patel', 'Nina Patel', 'nina@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', false, '2026-11-19 10:58:24', 'user');
 
 -- 2. POSTS (50 rows: 5 posts per account -> IDs 1 to 50)
 INSERT INTO posts (account_id, url_image, title, description, created_at) VALUES

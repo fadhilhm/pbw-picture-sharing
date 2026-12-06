@@ -1,5 +1,6 @@
 package com.tubes.picturesharing.account;
 
+import com.tubes.picturesharing.annotation.RequireSelf;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,11 +13,6 @@ import org.springframework.web.bind.annotation.*;
 public class AccountController {
     @Autowired
     AccountService accountService;
-
-    @ModelAttribute("keyword")
-    public String globalKeyword(@RequestParam(required = false) String keyword) {
-        return keyword;
-    }
 
     @GetMapping("/authenticate")
     public String getAuthenticationPage(
@@ -45,7 +41,7 @@ public class AccountController {
             return "account-authentication";
         }
 
-        accountService.registerUserAccount(account);
+        account = accountService.registerUserAccount(account);
 
         session.setAttribute("loggedInUser", account);
         return "redirect:/home";
@@ -76,52 +72,27 @@ public class AccountController {
         return "redirect:/home";
     }
 
-    // home is basically dashboard..
+    @RequireSelf
     @GetMapping("/{userId}/dashboard")
     public String showUserDashboard(
-            @PathVariable Integer userId,
-            HttpSession session,
-            Model model
+            @PathVariable Integer userId
     ) {
-        Account loggedInUser = (Account) session.getAttribute("loggedInUser");
-
-        if (loggedInUser == null) return "redirect:/authenticate";
-
-        if ( !loggedInUser.getId().equals(userId)) return "redirect:/" + loggedInUser.getId() + "/dashboard";
-
-        model.addAttribute("currentUser", loggedInUser);
         return "account-dashboard";
     }
 
+    @RequireSelf
     @GetMapping("/{userId}/posts")
     public String showUserPosts(
-            @PathVariable Integer userId,
-            HttpSession session,
-            Model model
+            @PathVariable Integer userId
     ) {
-        Account loggedInUser = (Account) session.getAttribute("loggedInUser");
-
-        if (loggedInUser == null) return "redirect:/authenticate";
-
-        if ( !loggedInUser.getId().equals(userId)) return "redirect:/" + loggedInUser.getId() + "/dashboard";
-
-        model.addAttribute("currentUser", loggedInUser);
         return "account-posts";
     }
 
+    @RequireSelf
     @GetMapping("/{userId}/reactions")
     public String showUserReactions(
-            @PathVariable Integer userId,
-            HttpSession session,
-            Model model
+            @PathVariable Integer userId
     ) {
-        Account loggedInUser = (Account) session.getAttribute("loggedInUser");
-
-        if (loggedInUser == null) return "redirect:/authenticate";
-
-        if ( !loggedInUser.getId().equals(userId)) return "redirect:/" + loggedInUser.getId() + "/dashboard";
-
-        model.addAttribute("currentUser", loggedInUser);
         return "account-reactions";
     }
 }

@@ -4,14 +4,14 @@
 >
 <head>
     <meta charset="UTF-8">
-    <title th:text="${session.loggedInUser.getUsername() + ' - Posts'}"></title>
+    <title th:text="${currentUser.getUsername() + ' - Posts'}"></title>
 </head>
 <body>
 <main>
     <nav class="tab-menu">
-        <div th:replace="~{fragments/tab :: tabItem('Dashboard', 'dashboard', ${session.loggedInUser.getId()})}"></div>
-        <div th:replace="~{fragments/tab :: activeTabItem('Posts', 'posts', ${session.loggedInUser.getId()})}"></div>
-        <div th:replace="~{fragments/tab :: tabItem('Reactions', 'reactions', ${session.loggedInUser.getId()})}"></div>
+        <div th:replace="~{fragments/tab :: tabItem('Dashboard', 'dashboard', ${currentUser.getId()})}"></div>
+        <div th:replace="~{fragments/tab :: activeTabItem('Posts', 'posts', ${currentUser.getId()})}"></div>
+        <div th:replace="~{fragments/tab :: tabItem('Reactions', 'reactions', ${currentUser.getId()})}"></div>
     </nav>
 </main>
 </body>

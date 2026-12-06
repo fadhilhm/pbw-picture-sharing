@@ -17,7 +17,7 @@
                     <div th:replace="~{fragments/form :: plainInputField('login', 'Username', 'username', 'text', 'Type your username..')}"></div>
                     <div th:replace="~{fragments/form :: plainInputField('login', 'Password', 'password', 'password', 'Type your password..')}"></div>
                     <div class="error"
-                         th:if="${!#strings.isEmpty(loginError)}"
+                         th:if="${ !#strings.isEmpty(loginError)}"
                          th:text="${loginError}">
                     </div>
                     <button class="submit-btn" type="submit">Log In</button>
@@ -27,7 +27,7 @@
             <div class="form-card">
                 <form class="form-group" method="post" th:action="@{/signup}" th:object="${account}">
                     <div class="form-title font-bold">
-                        <p>Sign Up</p>
+                        <p >Sign Up</p>
                     </div>
                     <div th:replace="~{fragments/form :: objectInputField('sign-up','Username', 'username', 'text', 'Type your username..')}"></div>
                     <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Email', 'email', 'text', 'Type your email..')}"></div>
