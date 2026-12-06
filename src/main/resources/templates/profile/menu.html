@@ -11,7 +11,7 @@
         </nav>
     </div>
 
-    <nav th:if="${activeTab == 'manage'}" class="tab-menu">
+    <nav th:if="${activeTab == 'manage' && currentUser.role == 'admin'}" class="tab-menu">
         <div th:replace="~{fragments/tab :: tabItem('Account', @{/{id}/manage/account(id=${currentUser.id})}, ${activeSubtab == 'account'})}"></div>
         <div th:replace="~{fragments/tab :: tabItem('Tags', @{/{id}/manage/tags(id=${currentUser.id})}, ${activeSubtab == 'tags'})}"></div>
     </nav>

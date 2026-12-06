@@ -11,9 +11,15 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
+@ControllerAdvice
 public class AccountController {
     @Autowired
     AccountService accountService;
+
+    @ModelAttribute("currentUser")
+    public Account globalCurrentUser(HttpSession session) {
+        return (Account) session.getAttribute("loggedInUser");
+    }
 
     @GetMapping("/authenticate")
     public String getAuthenticationPage(
@@ -107,10 +113,13 @@ public class AccountController {
     @GetMapping("/{userId}/manage/account")
     public String showUserManageAccount(
             @PathVariable Integer userId,
+            HttpSession session,
             Model model
     ) {
+        Account currentAccount =  (Account) session.getAttribute("loggedInUser");
         model.addAttribute("activeTab", "manage");
         model.addAttribute("activeSubtab", "account");
+        model.addAttribute("account", currentAccount);
         return "profile/manage_account";
     }
 

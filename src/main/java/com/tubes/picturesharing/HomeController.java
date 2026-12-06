@@ -26,11 +26,6 @@ public class HomeController {
         return keyword;
     }
 
-    @ModelAttribute("currentUser")
-    public Account globalCurrentUser(HttpSession session) {
-        return (Account) session.getAttribute("loggedInUser");
-    }
-
     @GetMapping({"/", "/home"})
     public String showHomePage(
             @RequestParam(required = false) String keyword,

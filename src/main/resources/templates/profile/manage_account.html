@@ -6,10 +6,26 @@
 </head>
 <body>
 <main>
-    <div th:replace="~{profile/menu :: tabMenu}"></div>
+<div th:replace="~{profile/menu :: tabMenu}"></div>
 
-    <section>
-    </section>
+<section>
+    <div class="forms-container">
+        <div class="form-card">
+            <form class="form-group" method="post" th:action="@{/signup}" th:object="${account}">
+                <div class="form-title font-bold">
+                    <p>Your Account</p>
+                </div>
+                <div th:replace="~{fragments/form :: imageInputField('update', 'Profile Picture', 'image', ${account.urlPfp}, false)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('update', 'Username', 'username', 'text', 'Type your username..', true)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('update', 'Email', 'email', 'text', 'Type your email..', true)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('update', 'Name', 'name', 'text', 'Type your name..', true)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('update', 'Password', 'password', 'password', 'Type your password..', true)}"></div>
+                <div th:replace="~{fragments/form :: inputField('update', 'Confirm Password', 'confirmPassword', 'password', 'Re-type your password..', null, true)}"></div>
+                <button class="submit-btn" type="submit">Update</button>
+            </form>
+        </div>
+    </div>
+</section>
 </main>
 </body>
 </html>
