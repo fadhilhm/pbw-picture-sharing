@@ -7,6 +7,6 @@ import java.lang.annotation.Target;
 
 @Target({ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface RequireSelf {
-    String getId() default "userId";
+public @interface RequiredSelf {
+    String id() default "userId";
 }

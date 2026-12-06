@@ -7,6 +7,6 @@ import java.lang.annotation.Target;
 
 @Target({ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface RequireRole {
-    String[] getRoles();
+public @interface RequiredRoles {
+    String[] roles();
 }

@@ -1,7 +1,7 @@
 package com.tubes.picturesharing.account;
 
-import com.tubes.picturesharing.annotation.RequireRole;
-import com.tubes.picturesharing.annotation.RequireSelf;
+import com.tubes.picturesharing.annotation.RequiredRoles;
+import com.tubes.picturesharing.annotation.RequiredSelf;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,7 +73,7 @@ public class AccountController {
         return "redirect:/home";
     }
 
-    @RequireSelf
+    @RequiredSelf
     @GetMapping("/{userId}/dashboard")
     public String showUserDashboard(
             @PathVariable Integer userId,
@@ -83,7 +83,7 @@ public class AccountController {
         return "profile/dashboard";
     }
 
-    @RequireSelf
+    @RequiredSelf
     @GetMapping("/{userId}/posts")
     public String showUserPosts(
             @PathVariable Integer userId,
@@ -93,7 +93,7 @@ public class AccountController {
         return "profile/posts";
     }
 
-    @RequireSelf
+    @RequiredSelf
     @GetMapping("/{userId}/reactions")
     public String showUserReactions(
             @PathVariable Integer userId,
@@ -103,7 +103,7 @@ public class AccountController {
         return "profile/reactions";
     }
 
-    @RequireSelf
+    @RequiredSelf
     @GetMapping("/{userId}/manage/account")
     public String showUserManageAccount(
             @PathVariable Integer userId,
@@ -114,8 +114,8 @@ public class AccountController {
         return "profile/manage_account";
     }
 
-    @RequireSelf
-    @RequireRole(getRoles = "admin")
+    @RequiredSelf
+    @RequiredRoles(roles = "admin")
     @GetMapping("/{userId}/manage/tags")
     public String showAdminManageTags(
             @PathVariable Integer userId,

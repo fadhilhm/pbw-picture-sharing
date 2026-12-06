@@ -1,7 +1,7 @@
 package com.tubes.picturesharing.account;
 
-import com.tubes.picturesharing.annotation.RequireRole;
-import com.tubes.picturesharing.annotation.RequireSelf;
+import com.tubes.picturesharing.annotation.RequiredRoles;
+import com.tubes.picturesharing.annotation.RequiredSelf;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.aspectj.lang.JoinPoint;
@@ -21,9 +21,9 @@ public class AccountAspect {
     private HttpServletRequest request;
 
     // compares link ../{userId}/.. and sessions {userId} to see if you are... you? 🗿
-    @Before("@annotation(requireSelf)")
-    public void checkSelf(JoinPoint joinPoint, RequireSelf requireSelf) {
-        HttpSession session = request.getSession();
+    @Before("@annotation(requiredSelf)")
+    public void checkSelf(JoinPoint joinPoint, RequiredSelf requiredSelf) {
+        HttpSession session = request.getSession(false);
 
         Account loggedInUser = (session != null) ? (Account) session.getAttribute("loggedInUser") : null;
 
@@ -32,7 +32,7 @@ public class AccountAspect {
         }
 
         Integer sessionId = loggedInUser.getId();
-        Object linkId = getParameter(joinPoint, requireSelf.getId());
+        Object linkId = getParameter(joinPoint, requiredSelf.id());
 
         boolean isYou = String.valueOf(sessionId)
                 .equals(String.valueOf(linkId));
@@ -44,9 +44,9 @@ public class AccountAspect {
     }
 
     // checks if you are admin
-    @Before("@annotation(requireRole)")
-    public void checkAdmin(JoinPoint joinPoint, RequireRole requireRole) {
-        HttpSession session = request.getSession();
+    @Before("@annotation(requiredRoles)")
+    public void checkAdmin(JoinPoint joinPoint, RequiredRoles requiredRoles) {
+        HttpSession session = request.getSession(false);
 
         Account loggedInUser = (Account) session.getAttribute("loggedInUser");
 
@@ -56,7 +56,7 @@ public class AccountAspect {
 
         boolean hasMatchingRole = false;
 
-        for (String role : requireRole.getRoles()) {
+        for (String role : requiredRoles.roles()) {
             if (loggedInUser.getRole().equals(role)) {
                 hasMatchingRole = true;
                 break;
