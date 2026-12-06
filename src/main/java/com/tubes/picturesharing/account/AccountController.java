@@ -1,5 +1,7 @@
 package com.tubes.picturesharing.account;
 
+import com.tubes.picturesharing.annotation.RequiredRoles;
+import com.tubes.picturesharing.annotation.RequiredSelf;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,15 +9,17 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @Controller
+@ControllerAdvice
 public class AccountController {
     @Autowired
-    AccountService accountService;
+    private AccountService accountService;
 
-    @ModelAttribute("keyword")
-    public String globalKeyword(@RequestParam(required = false) String keyword) {
-        return keyword;
+    @ModelAttribute("currentUser")
+    public Account globalCurrentUser(HttpSession session) {
+        return (Account) session.getAttribute("loggedInUser");
     }
 
     @GetMapping("/authenticate")
@@ -27,7 +31,7 @@ public class AccountController {
         }
 
         model.addAttribute("account", new Account());
-        return "account-authentication";
+        return "authentication";
     }
 
     @PostMapping("/signup")
@@ -42,10 +46,10 @@ public class AccountController {
         }
 
         if (result.hasErrors()) {
-            return "account-authentication";
+            return "authentication";
         }
 
-        accountService.registerUserAccount(account);
+        account = accountService.registerUserAccount(account);
 
         session.setAttribute("loggedInUser", account);
         return "redirect:/home";
@@ -63,7 +67,7 @@ public class AccountController {
         if (account == null) {
             model.addAttribute("account", new Account());
             model.addAttribute("loginError", "Invalid username or password");
-            return "account-authentication";
+            return "authentication";
         }
 
         session.setAttribute("loggedInUser", account);
@@ -76,52 +80,99 @@ public class AccountController {
         return "redirect:/home";
     }
 
-    // home is basically dashboard..
+    @RequiredSelf
     @GetMapping("/{userId}/dashboard")
     public String showUserDashboard(
             @PathVariable Integer userId,
-            HttpSession session,
             Model model
     ) {
-        Account loggedInUser = (Account) session.getAttribute("loggedInUser");
-
-        if (loggedInUser == null) return "redirect:/authenticate";
-
-        if ( !loggedInUser.getId().equals(userId)) return "redirect:/" + loggedInUser.getId() + "/dashboard";
-
-        model.addAttribute("currentUser", loggedInUser);
-        return "account-dashboard";
+        model.addAttribute("activeTab", "dashboard");
+        return "profile/dashboard";
     }
 
+    @RequiredSelf
     @GetMapping("/{userId}/posts")
     public String showUserPosts(
             @PathVariable Integer userId,
-            HttpSession session,
             Model model
     ) {
-        Account loggedInUser = (Account) session.getAttribute("loggedInUser");
-
-        if (loggedInUser == null) return "redirect:/authenticate";
-
-        if ( !loggedInUser.getId().equals(userId)) return "redirect:/" + loggedInUser.getId() + "/dashboard";
-
-        model.addAttribute("currentUser", loggedInUser);
-        return "account-posts";
+        model.addAttribute("activeTab", "posts");
+        return "profile/posts";
     }
 
+    @RequiredSelf
     @GetMapping("/{userId}/reactions")
     public String showUserReactions(
+            @PathVariable Integer userId,
+            Model model
+    ) {
+        model.addAttribute("activeTab", "reactions");
+        return "profile/reactions";
+    }
+
+    @RequiredSelf
+    @GetMapping("/{userId}/manage/account")
+    public String showUserManageAccount(
             @PathVariable Integer userId,
             HttpSession session,
             Model model
     ) {
-        Account loggedInUser = (Account) session.getAttribute("loggedInUser");
+        Account currentAccount =  (Account) session.getAttribute("loggedInUser");
+        model.addAttribute("activeTab", "manage");
+        model.addAttribute("activeSubtab", "account");
+        model.addAttribute("account", currentAccount);
+        return "profile/manage_account";
+    }
 
-        if (loggedInUser == null) return "redirect:/authenticate";
+    @RequiredSelf
+    @PostMapping("/{userId}/manage/account/update")
+    public String updateAccount(
+            @PathVariable Integer userId,
+            @RequestParam(required = false) MultipartFile image,
+            @ModelAttribute("account") Account newAccount,
+            BindingResult result,
+            @RequestParam(required = false) String confirmPassword,
+            HttpSession session,
+            Model model
+    ) {
+        Account oldAccount = (Account) session.getAttribute("loggedInUser");
 
-        if ( !loggedInUser.getId().equals(userId)) return "redirect:/" + loggedInUser.getId() + "/dashboard";
+        if (newAccount.getEmail() == null || newAccount.getEmail().isBlank()) {
+            result.rejectValue("email", "error.account", "Email is required");
+        }
+        if (newAccount.getName() == null || newAccount.getName().isBlank()) {
+            result.rejectValue("name", "error.account", "Name is required");
+        }
 
-        model.addAttribute("currentUser", loggedInUser);
-        return "account-reactions";
+        String newPassword = newAccount.getPassword();
+        if (newPassword != null && !newPassword.isBlank() && !newPassword.equals(confirmPassword)) {
+            result.rejectValue("password", "error.account", "Passwords do not match");
+        }
+
+        if (result.hasErrors()) {
+            newAccount.setUsername(oldAccount.getUsername());
+            newAccount.setUrlPfp(oldAccount.getUrlPfp());
+            model.addAttribute("activeTab", "manage");
+            model.addAttribute("activeSubtab", "account");
+            return "profile/manage_account";
+        }
+
+        int rowAffected = accountService.updateAccount(oldAccount, newAccount, image);
+
+        model.addAttribute("activeTab", "manage");
+        model.addAttribute("activeSubtab", "account");
+        return "redirect:/" + userId + "/manage/account";
+    }
+
+    @RequiredSelf
+    @RequiredRoles(roles = "admin")
+    @GetMapping("/{userId}/manage/tags")
+    public String showAdminManageTags(
+            @PathVariable Integer userId,
+            Model model
+    ) {
+        model.addAttribute("activeTab", "manage");
+        model.addAttribute("activeSubtab", "tags");
+        return "profile/manage_account";
     }
 }

@@ -21,9 +21,11 @@ public class AccountRepository implements EntityRepository<Account> {
         account.setId(rs.getInt("id"));
         account.setUsername(rs.getString("username"));
         account.setName(rs.getString("name"));
+        account.setEmail(rs.getString("email"));
         account.setPassword(rs.getString("password"));
         account.setUrlPfp(rs.getString("url_pfp"));
         account.setActive(rs.getBoolean("is_active"));
+        account.setRole(rs.getString("role"));
         account.setCreatedAt(rs.getTimestamp("created_at").toInstant());
 
         return account;
@@ -163,7 +165,6 @@ public class AccountRepository implements EntityRepository<Account> {
                     password = ?,
                     url_pfp = ?,
                     is_active = ?,
-                    created_at = ?,
                     role = ?
                 WHERE
                     id = ?
@@ -176,7 +177,6 @@ public class AccountRepository implements EntityRepository<Account> {
                 updatedAccount.getPassword(),
                 updatedAccount.getUrlPfp(),
                 updatedAccount.isActive(),
-                updatedAccount.getCreatedAt(),
                 updatedAccount.getRole(),
                 updatedAccount.getId()
         );
