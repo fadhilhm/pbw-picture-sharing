@@ -165,7 +165,6 @@ public class AccountRepository implements EntityRepository<Account> {
                     password = ?,
                     url_pfp = ?,
                     is_active = ?,
-                    created_at = ?,
                     role = ?
                 WHERE
                     id = ?
@@ -178,7 +177,6 @@ public class AccountRepository implements EntityRepository<Account> {
                 updatedAccount.getPassword(),
                 updatedAccount.getUrlPfp(),
                 updatedAccount.isActive(),
-                updatedAccount.getCreatedAt(),
                 updatedAccount.getRole(),
                 updatedAccount.getId()
         );

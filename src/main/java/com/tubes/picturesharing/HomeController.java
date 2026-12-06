@@ -38,6 +38,7 @@ public class HomeController {
             model.addAttribute("currentUser", loggedInUser);
         }
         List<Tag> popularTags = tagService.getPopularTags();
+        System.out.println(loggedInUser);
         model.addAttribute("popularTags", popularTags);
         model.addAttribute("keyword", keyword);
         return "home";

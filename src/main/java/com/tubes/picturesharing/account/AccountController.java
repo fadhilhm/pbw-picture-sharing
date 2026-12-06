@@ -9,12 +9,13 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @Controller
 @ControllerAdvice
 public class AccountController {
     @Autowired
-    AccountService accountService;
+    private AccountService accountService;
 
     @ModelAttribute("currentUser")
     public Account globalCurrentUser(HttpSession session) {
@@ -121,6 +122,46 @@ public class AccountController {
         model.addAttribute("activeSubtab", "account");
         model.addAttribute("account", currentAccount);
         return "profile/manage_account";
+    }
+
+    @RequiredSelf
+    @PostMapping("/{userId}/manage/account/update")
+    public String updateAccount(
+            @PathVariable Integer userId,
+            @RequestParam(required = false) MultipartFile image,
+            @ModelAttribute("account") Account newAccount,
+            BindingResult result,
+            @RequestParam(required = false) String confirmPassword,
+            HttpSession session,
+            Model model
+    ) {
+        Account oldAccount = (Account) session.getAttribute("loggedInUser");
+
+        if (newAccount.getEmail() == null || newAccount.getEmail().isBlank()) {
+            result.rejectValue("email", "error.account", "Email is required");
+        }
+        if (newAccount.getName() == null || newAccount.getName().isBlank()) {
+            result.rejectValue("name", "error.account", "Name is required");
+        }
+
+        String newPassword = newAccount.getPassword();
+        if (newPassword != null && !newPassword.isBlank() && !newPassword.equals(confirmPassword)) {
+            result.rejectValue("password", "error.account", "Passwords do not match");
+        }
+
+        if (result.hasErrors()) {
+            newAccount.setUsername(oldAccount.getUsername());
+            newAccount.setUrlPfp(oldAccount.getUrlPfp());
+            model.addAttribute("activeTab", "manage");
+            model.addAttribute("activeSubtab", "account");
+            return "profile/manage_account";
+        }
+
+        int rowAffected = accountService.updateAccount(oldAccount, newAccount, image);
+
+        model.addAttribute("activeTab", "manage");
+        model.addAttribute("activeSubtab", "account");
+        return "redirect:/" + userId + "/manage/account";
     }
 
     @RequiredSelf

@@ -28,7 +28,7 @@ public class AccountAspect {
         Account loggedInUser = (session != null) ? (Account) session.getAttribute("loggedInUser") : null;
 
         if (loggedInUser == null) {
-            throw new SecurityException("NOT LOGGED IN");
+            throw new SecurityException("Not logged in");
         }
 
         Integer sessionId = loggedInUser.getId();
@@ -39,7 +39,7 @@ public class AccountAspect {
 
         if ( !isYou) {
             // you are not you... 💀💀
-            throw new SecurityException("USER ID MISMATCH");
+            throw new SecurityException("User ID mismatch");
         }
     }
 
@@ -64,7 +64,7 @@ public class AccountAspect {
         }
 
         if ( !hasMatchingRole) {
-            throw new SecurityException("FORBIDDEN");
+            throw new SecurityException("Forbidden");
         }
     }
 

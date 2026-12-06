@@ -1,15 +1,15 @@
 -- 1. ACCOUNTS (10 rows -> IDs 1 to 10)
 INSERT INTO accounts (username, name, email, password, url_pfp, is_active, created_at, role) VALUES
-('admin', 'Super Admin', 'admin@example.com', '$2a$10$Rq687a/XPo2UgQYNPHc1HOtja7wkCRSf9iahAey/2MFL0xP9aH/ya', '/images/pfp/default.png', true, '2026-01-12 08:15:42', 'admin'),
-('sarah_admin', 'Sarah Connor', 'sarah@example.com', '$2a$10$Rq687a/XPo2UgQYNPHc1HOtja7wkCRSf9iahAey/2MFL0xP9aH/ya', '/images/pfp/default.png', true, '2026-02-03 14:27:19', 'admin'),
-('john_doe', 'John Doe', 'john@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-03-18 19:44:05', 'user'),
-('jane_smith', 'Jane Smith', 'jane@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-04-25 11:09:53', 'user'),
-('alex_wong', 'Alex Wong', 'alex@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-05-30 16:51:28', 'user'),
-('maya_lin', 'Maya Lin', 'maya@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-07-14 09:33:11', 'user'),
-('david_kim', 'David Kim', 'david@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-08-22 21:18:47', 'user'),
-('emma_davis', 'Emma Davis', 'emma@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-09-09 13:05:36', 'user'),
-('lucas_brown', 'Lucas Brown', 'lucas@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-10-27 17:42:09', 'user'),
-('nina_patel', 'Nina Patel', 'nina@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', false, '2026-11-19 10:58:24', 'user');
+('admin', 'Super Admin', 'admin@example.com', '$2a$10$Rq687a/XPo2UgQYNPHc1HOtja7wkCRSf9iahAey/2MFL0xP9aH/ya', '/images/profiles/default.png', true, '2026-01-12 08:15:42', 'admin'),
+('sarah_admin', 'Sarah Connor', 'sarah@example.com', '$2a$10$Rq687a/XPo2UgQYNPHc1HOtja7wkCRSf9iahAey/2MFL0xP9aH/ya', '/images/profiles/default.png', true, '2026-02-03 14:27:19', 'admin'),
+('john_doe', 'John Doe', 'john@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/profiles/default.png', true, '2026-03-18 19:44:05', 'user'),
+('jane_smith', 'Jane Smith', 'jane@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/profiles/default.png', true, '2026-04-25 11:09:53', 'user'),
+('alex_wong', 'Alex Wong', 'alex@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/profiles/default.png', true, '2026-05-30 16:51:28', 'user'),
+('maya_lin', 'Maya Lin', 'maya@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/profiles/default.png', true, '2026-07-14 09:33:11', 'user'),
+('david_kim', 'David Kim', 'david@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/profiles/default.png', true, '2026-08-22 21:18:47', 'user'),
+('emma_davis', 'Emma Davis', 'emma@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/profiles/default.png', true, '2026-09-09 13:05:36', 'user'),
+('lucas_brown', 'Lucas Brown', 'lucas@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/profiles/default.png', true, '2026-10-27 17:42:09', 'user'),
+('nina_patel', 'Nina Patel', 'nina@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/profiles/default.png', false, '2026-11-19 10:58:24', 'user');
 
 -- 2. POSTS (50 rows: 5 posts per account -> IDs 1 to 50)
 INSERT INTO posts (account_id, url_image, title, description, created_at) VALUES
