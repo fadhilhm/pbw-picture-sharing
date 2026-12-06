@@ -1,7 +1,7 @@
 -- 1. ACCOUNTS (10 rows -> IDs 1 to 10)
 INSERT INTO accounts (username, name, email, password, url_pfp, is_active, created_at, role) VALUES
-('admin', 'Super Admin', 'admin@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-01-12 08:15:42', 'admin'),
-('sarah_admin', 'Sarah Connor', 'sarah@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-02-03 14:27:19', 'admin'),
+('admin', 'Super Admin', 'admin@example.com', '$2a$10$Rq687a/XPo2UgQYNPHc1HOtja7wkCRSf9iahAey/2MFL0xP9aH/ya', '/images/pfp/default.png', true, '2026-01-12 08:15:42', 'admin'),
+('sarah_admin', 'Sarah Connor', 'sarah@example.com', '$2a$10$Rq687a/XPo2UgQYNPHc1HOtja7wkCRSf9iahAey/2MFL0xP9aH/ya', '/images/pfp/default.png', true, '2026-02-03 14:27:19', 'admin'),
 ('john_doe', 'John Doe', 'john@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-03-18 19:44:05', 'user'),
 ('jane_smith', 'Jane Smith', 'jane@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-04-25 11:09:53', 'user'),
 ('alex_wong', 'Alex Wong', 'alex@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '/images/pfp/default.png', true, '2026-05-30 16:51:28', 'user'),

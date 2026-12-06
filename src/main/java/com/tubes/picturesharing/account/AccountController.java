@@ -1,5 +1,6 @@
 package com.tubes.picturesharing.account;
 
+import com.tubes.picturesharing.annotation.RequireRole;
 import com.tubes.picturesharing.annotation.RequireSelf;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -23,7 +24,7 @@ public class AccountController {
         }
 
         model.addAttribute("account", new Account());
-        return "account-authentication";
+        return "authentication";
     }
 
     @PostMapping("/signup")
@@ -38,7 +39,7 @@ public class AccountController {
         }
 
         if (result.hasErrors()) {
-            return "account-authentication";
+            return "authentication";
         }
 
         account = accountService.registerUserAccount(account);
@@ -59,7 +60,7 @@ public class AccountController {
         if (account == null) {
             model.addAttribute("account", new Account());
             model.addAttribute("loginError", "Invalid username or password");
-            return "account-authentication";
+            return "authentication";
         }
 
         session.setAttribute("loggedInUser", account);
@@ -75,24 +76,53 @@ public class AccountController {
     @RequireSelf
     @GetMapping("/{userId}/dashboard")
     public String showUserDashboard(
-            @PathVariable Integer userId
+            @PathVariable Integer userId,
+            Model model
     ) {
-        return "account-dashboard";
+        model.addAttribute("activeTab", "dashboard");
+        return "profile/dashboard";
     }
 
     @RequireSelf
     @GetMapping("/{userId}/posts")
     public String showUserPosts(
-            @PathVariable Integer userId
+            @PathVariable Integer userId,
+            Model model
     ) {
-        return "account-posts";
+        model.addAttribute("activeTab", "posts");
+        return "profile/posts";
     }
 
     @RequireSelf
     @GetMapping("/{userId}/reactions")
     public String showUserReactions(
-            @PathVariable Integer userId
+            @PathVariable Integer userId,
+            Model model
     ) {
-        return "account-reactions";
+        model.addAttribute("activeTab", "reactions");
+        return "profile/reactions";
+    }
+
+    @RequireSelf
+    @GetMapping("/{userId}/manage/account")
+    public String showUserManageAccount(
+            @PathVariable Integer userId,
+            Model model
+    ) {
+        model.addAttribute("activeTab", "manage");
+        model.addAttribute("activeSubtab", "account");
+        return "profile/manage_account";
+    }
+
+    @RequireSelf
+    @RequireRole(getRoles = "admin")
+    @GetMapping("/{userId}/manage/tags")
+    public String showAdminManageTags(
+            @PathVariable Integer userId,
+            Model model
+    ) {
+        model.addAttribute("activeTab", "manage");
+        model.addAttribute("activeSubtab", "tags");
+        return "profile/manage_account";
     }
 }
