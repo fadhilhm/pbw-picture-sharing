@@ -74,4 +74,42 @@ public class PostRepository implements EntityRepository<Post> {
                 rs.getTimestamp("created_at").toInstant()
         );
     }
+
+    public boolean postLikedByUser(int postId, int accountId){
+        String sql="SELECT COUNT(*) FROM likes WHERE post_id = ? and account_id = ?";
+        Integer count = jdbcTemplate.queryForObject(sql,Integer.class,postId,accountId);
+        return count!=null && count>0;
+    }
+
+    public int getViewCount(int postId){
+        String sql="SELECT COUNT(*) FROM views WHERE post_id = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, postId);
+        return count!=null ? count:0;
+    }
+
+    public int getLikeCount(int postId){
+        String sql= "SELECT COUNT(*) FROM likes WHERE post_id = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, postId);
+        return count!=null ? count:0;
+    }
+
+    public int getCommentCount(int postId){
+        String sql= "SELECT COUNT(*) FROM comments WHERE post_id = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, postId);
+        return count!=null ? count:0;
+    }
+
+    public void recordView(int postId, int accountId){
+        String sql="INSERT INTO views (account_id, post_id) VALUES (?,?) ON CONFLICT DO NOTHING";
+        jdbcTemplate.update(sql,accountId,postId);
+    }
+
+    public void addLike(int postId, int accountId){
+        String sql= "INSERT INTO likes (account_id,post_id) VALUES (?,?)";
+        jdbcTemplate.update(sql,accountId,postId);
+    }
+    public void removeLike(int postId, int accountId){
+        String sql="DELETE FROM likes WHERE account_id = ? AND post_id = ?";
+        jdbcTemplate.update(sql,accountId,postId);
+    }
 }

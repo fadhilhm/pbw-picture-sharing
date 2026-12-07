@@ -6,19 +6,20 @@
     </head>
     <body>
         <div th:fragment="card-view" class="post">
-            <img th:src="post.urlImage" alt="Post image" />
+            <img th:src="${post.urlImage}" alt="Post image" />
             <div class="post-header">
-            <h2 th:text="post.title"></h2>
-            <button type="button" 
-            class="heart-btn" 
-            th:classappend="${post.liked} ? 'is-liked'"
-            aria-label="Like Post"
-            onclick="this.classList.toggle('is-liked')"
-            ></button>
+            <h2 th:text="${post.title}"></h2>
+            <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
+                    <button type="submit" 
+                            class="heart-btn" 
+                            th:classappend="${@postService.postLikedByUser(post.id, currentUser)} ? 'is-liked'"
+                            aria-label="Like Post">
+                    </button>
+            </form>
             </div>
             <div>
-                <img th:src="account.urlPfp" alt="Profile picture" />
-                <span th:text="account.username"></span>
+                <img th:src="${account.urlPfp}" alt="Profile picture" />
+                <span th:text="${account.username}"></span>
             </div>
         </div>
     </body>

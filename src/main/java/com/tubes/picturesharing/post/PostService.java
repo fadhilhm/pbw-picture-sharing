@@ -1,0 +1,89 @@
+package com.tubes.picturesharing.post;
+
+import java.time.Instant;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.tubes.picturesharing.account.Account;
+import com.tubes.picturesharing.file.FileService;
+
+@Service 
+public class PostService {
+    @Autowired 
+    private PostRepository postRepository;
+
+    @Autowired 
+    private FileService fileService;
+
+    public Post createPost(Post newPost,Account currentUser, MultipartFile image){
+        newPost.setAccountId(currentUser.getId());
+        newPost.setCreatedAt(Instant.now());
+        String newUrlImage = fileService.saveImage(newPost, image, "posts");
+        newPost.setUrlImage(newUrlImage);
+
+        newPost=postRepository.save(newPost);
+
+        return newPost;
+    }
+
+    public int updatePost(Post oldPost,Post newPost,MultipartFile image){
+        oldPost.setTitle(newPost.getTitle());
+        oldPost.setDescription(newPost.getDescription());
+
+        if (image != null && !image.isEmpty()) {
+            fileService.deleteImage(oldPost.getUrlImage());
+            String newUrlImage = fileService.saveImage(oldPost, image, "posts");
+            oldPost.setUrlImage(newUrlImage);
+        }
+
+        return postRepository.update(oldPost);
+    }
+
+    public int deletePost(Post post){
+        return postRepository.deleteById(post.getId());
+    }
+
+    public boolean postLikedByUser(int postId, Account currentUser){
+        if (currentUser==null){
+            return false;
+        }
+        return postRepository.postLikedByUser(postId, currentUser.getId());
+    }
+
+    public int getViewCount(int postId){
+        return postRepository.getViewCount(postId);
+    }
+
+    public int getLikeCount(int postId){
+        return postRepository.getLikeCount(postId);
+
+    }
+
+    public int getCommentCount(int postId){
+        return postRepository.getCommentCount(postId);
+    }
+
+    public List<Post> findAll(){
+        return postRepository.findAll();
+    }
+
+    public Post findById(int postId){
+        return postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found with id: " + postId));
+    }
+
+    public void recordView(int postId,int accountId){
+        postRepository.recordView(postId,accountId);
+    }
+
+    public void toggleLike(int postId, Account currentUser){
+        if(postRepository.postLikedByUser(postId, currentUser.getId())){
+            postRepository.removeLike(postId,currentUser.getId());
+        }
+        else{
+            postRepository.addLike(postId,currentUser.getId());
+        }
+    }
+}
