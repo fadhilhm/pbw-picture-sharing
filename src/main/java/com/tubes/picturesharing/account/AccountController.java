@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @ControllerAdvice
@@ -44,13 +45,18 @@ public class AccountController {
         if (!account.getPassword().equals(confirmPassword)) {
             result.rejectValue("password", "error.account", "Passwords do not match");
         }
+        if (accountService.isUsernameTaken(account.getUsername())) {
+            result.rejectValue("username", "error.account", "Username is already taken");
+        }
+        if (accountService.isEmailTaken(account.getEmail())) {
+            result.rejectValue("email", "error.account", "Email is already taken");
+        }
 
         if (result.hasErrors()) {
             return "authentication";
         }
 
         account = accountService.registerUserAccount(account);
-
         session.setAttribute("loggedInUser", account);
         return "redirect:/home";
     }
@@ -133,13 +139,28 @@ public class AccountController {
             BindingResult result,
             @RequestParam(required = false) String confirmPassword,
             HttpSession session,
+            RedirectAttributes redirectAttributes,
             Model model
     ) {
         Account oldAccount = (Account) session.getAttribute("loggedInUser");
 
+        // username
+        if (newAccount.getUsername() == null || newAccount.getUsername().isBlank()) {
+            result.rejectValue("username", "error.account", "Username is required");
+        } else if (!oldAccount.getUsername().equalsIgnoreCase(newAccount.getUsername())
+                && accountService.isUsernameTaken(newAccount.getUsername())) {
+            result.rejectValue("username", "error.account", "Username is already taken");
+        }
+
+        // email
         if (newAccount.getEmail() == null || newAccount.getEmail().isBlank()) {
             result.rejectValue("email", "error.account", "Email is required");
+        } else if (!oldAccount.getEmail().equalsIgnoreCase(newAccount.getEmail())
+                && accountService.isEmailTaken(newAccount.getEmail())) {
+            result.rejectValue("email", "error.account", "Email is already taken");
         }
+
+        // name
         if (newAccount.getName() == null || newAccount.getName().isBlank()) {
             result.rejectValue("name", "error.account", "Name is required");
         }
@@ -150,17 +171,13 @@ public class AccountController {
         }
 
         if (result.hasErrors()) {
-            newAccount.setUsername(oldAccount.getUsername());
-            newAccount.setUrlPfp(oldAccount.getUrlPfp());
             model.addAttribute("activeTab", "manage");
             model.addAttribute("activeSubtab", "account");
             return "profile/manage_account";
         }
 
         int rowAffected = accountService.updateAccount(oldAccount, newAccount, image);
-
-        model.addAttribute("activeTab", "manage");
-        model.addAttribute("activeSubtab", "account");
+        redirectAttributes.addFlashAttribute("success", rowAffected == 1);
         return "redirect:/" + userId + "/manage/account";
     }
 

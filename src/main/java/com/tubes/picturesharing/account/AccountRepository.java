@@ -45,9 +45,9 @@ public class AccountRepository implements EntityRepository<Account> {
 
         Integer generatedId = jdbcTemplate.queryForObject(query,
                 Integer.class,
-                newAccount.getUsername(),
+                newAccount.getUsername().toLowerCase(),
                 newAccount.getName(),
-                newAccount.getEmail(),
+                newAccount.getEmail().toLowerCase(),
                 newAccount.getPassword(),
                 newAccount.getUrlPfp(),
                 newAccount.isActive(),
@@ -89,15 +89,15 @@ public class AccountRepository implements EntityRepository<Account> {
         return accounts;
     }
 
-    public List<Account> findByUsername(String username) {
+    public List<Account> findLikeUsername(String username) {
         List<Account> accounts = null;
         String parameter = "%" + username + "%";
 
         String query = """
                 SELECT * 
                 FROM accounts
-                WHERE username 
-                ILIKE ?
+                WHERE LOWER(username) 
+                ILIKE LOWER(?)
                 """;
 
         accounts = jdbcTemplate.query(query, rowMapper, parameter);
@@ -105,17 +105,32 @@ public class AccountRepository implements EntityRepository<Account> {
         return accounts;
     }
 
-    public Optional<Account> findByExactUsername(String username) {
+    public Optional<Account> findByUsername(String username) {
         List<Account> accounts = null;
 
         String query = """
                 SELECT * 
                 FROM accounts
-                WHERE username 
-                LIKE ?
+                WHERE LOWER(username) 
+                LIKE LOWER(?)
                 """;
 
         accounts = jdbcTemplate.query(query, rowMapper, username);
+
+        return accounts.isEmpty() ? Optional.empty() : Optional.of(accounts.getFirst());
+    }
+
+    public Optional<Account> findByEmail(String email) {
+        List<Account> accounts = null;
+
+        String query = """
+                SELECT * 
+                FROM accounts
+                WHERE LOWER(email) 
+                LIKE LOWER(?)
+                """;
+
+        accounts = jdbcTemplate.query(query, rowMapper, email);
 
         return accounts.isEmpty() ? Optional.empty() : Optional.of(accounts.getFirst());
     }
@@ -171,9 +186,9 @@ public class AccountRepository implements EntityRepository<Account> {
                 """;
 
         return jdbcTemplate.update(query,
-                updatedAccount.getUsername(),
+                updatedAccount.getUsername().toLowerCase(),
                 updatedAccount.getName(),
-                updatedAccount.getEmail(),
+                updatedAccount.getEmail().toLowerCase(),
                 updatedAccount.getPassword(),
                 updatedAccount.getUrlPfp(),
                 updatedAccount.isActive(),

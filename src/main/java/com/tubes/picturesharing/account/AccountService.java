@@ -21,6 +21,11 @@ public class AccountService {
     private FileService fileService;
 
     public Account registerUserAccount(Account newAccount) {
+        boolean isDuplicate = isEmailTaken(newAccount.getEmail())
+                            || isUsernameTaken(newAccount.getUsername());
+
+        if (isDuplicate) return null;
+
         newAccount.setPassword(passwordEncoder.encode(newAccount.getPassword()));
         newAccount.setActive(true);
         newAccount.setRole("user");
@@ -33,7 +38,7 @@ public class AccountService {
     }
 
     public Account loginUserAccount(String username, String password) {
-        Account resultAccount = accountRepository.findByExactUsername(username).orElse(null);
+        Account resultAccount = accountRepository.findByUsername(username).orElse(null);
 
         if (resultAccount == null) return null;
 
@@ -44,6 +49,15 @@ public class AccountService {
     }
 
     public int updateAccount(Account oldAccount, Account updatedAccount, MultipartFile image) {
+        boolean isDuplicate = false;
+
+        if (!oldAccount.getEmail().equals(updatedAccount.getEmail()))
+            isDuplicate = isEmailTaken(updatedAccount.getEmail());
+        if (!oldAccount.getUsername().equals(updatedAccount.getUsername()))
+            isDuplicate = isDuplicate | isUsernameTaken(updatedAccount.getUsername());
+        if (isDuplicate)
+            return 0;
+
         oldAccount.setEmail(updatedAccount.getEmail());
         oldAccount.setUsername(updatedAccount.getUsername());
         oldAccount.setName(updatedAccount.getName());
@@ -60,5 +74,17 @@ public class AccountService {
         }
 
         return accountRepository.update(oldAccount);
+    }
+
+    public boolean isUsernameTaken(String username) {
+        Account account = accountRepository.findByUsername(username).orElse(null);
+
+        return account != null;
+    }
+
+    public boolean isEmailTaken(String email) {
+        Account account = accountRepository.findByEmail(email).orElse(null);
+
+        return account != null;
     }
 }
