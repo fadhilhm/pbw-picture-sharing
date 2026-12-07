@@ -98,7 +98,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 SELECT * 
                 FROM accounts
                 WHERE LOWER(username) 
-                ILIKE LOWER(?)
+                ILIKE LOWER(?) AND is_active = TRUE
                 """;
 
         accounts = jdbcTemplate.query(query, rowMapper, parameter);
@@ -114,7 +114,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 SELECT * 
                 FROM accounts
                 WHERE LOWER(name) 
-                ILIKE LOWER(?)
+                ILIKE LOWER(?) AND is_active = TRUE
                 """;
 
         accounts = jdbcTemplate.query(query, rowMapper, parameter);
@@ -129,7 +129,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 SELECT * 
                 FROM accounts
                 WHERE LOWER(username) 
-                LIKE LOWER(?)
+                LIKE LOWER(?) AND is_active = TRUE
                 """;
 
         accounts = jdbcTemplate.query(query, rowMapper, username);
@@ -144,7 +144,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 SELECT * 
                 FROM accounts
                 WHERE LOWER(email) 
-                LIKE LOWER(?)
+                LIKE LOWER(?) AND is_active = TRUE
                 """;
 
         accounts = jdbcTemplate.query(query, rowMapper, email);
@@ -160,7 +160,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 SELECT * 
                 FROM accounts
                 WHERE name 
-                ILIKE ?
+                ILIKE ? AND is_active = TRUE
                 """;
 
         accounts = jdbcTemplate.query(query, rowMapper, parameter);
@@ -177,7 +177,7 @@ public class AccountRepository implements EntityRepository<Account> {
         String query = """
                 SELECT * 
                 FROM accounts
-                WHERE role = ?
+                WHERE role = ? AND is_active = TRUE
                 """;
 
         accounts = jdbcTemplate.query(query, rowMapper, role);

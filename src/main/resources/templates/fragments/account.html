@@ -2,6 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
 <div th:fragment="card(account)" class="account-card">
+    <span th:text="${account.id}"></span>
     <img th:src="${account.urlPfp}"
          width="24"
          height="24"
