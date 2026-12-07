@@ -7,6 +7,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.Timestamp;
 import java.util.*;
 
 @Repository
@@ -20,9 +21,11 @@ public class AccountRepository implements EntityRepository<Account> {
         account.setId(rs.getInt("id"));
         account.setUsername(rs.getString("username"));
         account.setName(rs.getString("name"));
+        account.setEmail(rs.getString("email"));
         account.setPassword(rs.getString("password"));
         account.setUrlPfp(rs.getString("url_pfp"));
         account.setActive(rs.getBoolean("is_active"));
+        account.setRole(rs.getString("role"));
         account.setCreatedAt(rs.getTimestamp("created_at").toInstant());
 
         return account;
@@ -35,19 +38,20 @@ public class AccountRepository implements EntityRepository<Account> {
                 INSERT INTO
                     accounts (username, name, email, password, url_pfp, is_active, created_at, role)
                 VALUES 
-                    (?, ?, ?, ?, ?, ?, ?)
+                    (?, ?, ?, ?, ?, ?, ?, ?)
                 RETURNING
                     id
                 """;
 
-        Integer generatedId = jdbcTemplate.queryForObject(query, Integer.class,
+        Integer generatedId = jdbcTemplate.queryForObject(query,
+                Integer.class,
                 newAccount.getUsername(),
                 newAccount.getName(),
                 newAccount.getEmail(),
                 newAccount.getPassword(),
                 newAccount.getUrlPfp(),
                 newAccount.isActive(),
-                newAccount.getCreatedAt(),
+                Timestamp.from(newAccount.getCreatedAt()),
                 newAccount.getRole()
         );
 
@@ -101,6 +105,21 @@ public class AccountRepository implements EntityRepository<Account> {
         return accounts;
     }
 
+    public Optional<Account> findByExactUsername(String username) {
+        List<Account> accounts = null;
+
+        String query = """
+                SELECT * 
+                FROM accounts
+                WHERE username 
+                LIKE ?
+                """;
+
+        accounts = jdbcTemplate.query(query, rowMapper, username);
+
+        return accounts.isEmpty() ? Optional.empty() : Optional.of(accounts.getFirst());
+    }
+
     public List<Account> findByName(String name) {
         List<Account> accounts = null;
         String parameter = "%" + name + "%";
@@ -146,7 +165,6 @@ public class AccountRepository implements EntityRepository<Account> {
                     password = ?,
                     url_pfp = ?,
                     is_active = ?,
-                    created_at = ?,
                     role = ?
                 WHERE
                     id = ?
@@ -159,7 +177,6 @@ public class AccountRepository implements EntityRepository<Account> {
                 updatedAccount.getPassword(),
                 updatedAccount.getUrlPfp(),
                 updatedAccount.isActive(),
-                updatedAccount.getCreatedAt(),
                 updatedAccount.getRole(),
                 updatedAccount.getId()
         );

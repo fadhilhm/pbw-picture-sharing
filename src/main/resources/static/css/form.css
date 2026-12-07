@@ -1,0 +1,78 @@
+.forms-container {
+    display: flex;
+    gap: 12rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.form-card {
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background: white;
+    border-radius: 0.5rem;
+}
+
+.form-title {
+    width: fit-content;
+    padding: 0 0.8rem 0.5rem 0.8rem;
+    border-bottom: 2px solid black;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.field input {
+    padding: 0.5rem 0.75rem;
+}
+
+.submit-btn {
+    background: black;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.error {
+    color: red;
+}
+
+input[disabled] {
+    color: black;
+    border: 1px solid darkgrey;
+}
+
+.field input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid black;
+    color: #374151;
+    cursor: pointer;
+}
+
+.field input[type="file"]::file-selector-button {
+    padding: 0.25rem 0.5rem;
+    background-color: white;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+
+}
+
+.field input[type="file"]::file-selector-button:hover {
+    background-color: lightgrey;
+}
+
+.field .image-preview {
+    width: 12rem;
+    height: 12rem;
+    border-radius: 50%;
+    object-fit: cover;
+}

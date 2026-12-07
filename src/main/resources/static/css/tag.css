@@ -1,0 +1,11 @@
+.tag{
+    border-radius: 4px;
+    background-color: lightgray;
+    width: fit-content;
+    padding: 0.5rem;
+}
+
+.tag-container{
+    display: flex;
+    gap: 1rem;
+}

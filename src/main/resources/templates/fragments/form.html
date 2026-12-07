@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="objectInputField(idPrefix, label, name, type, placeholder, required)" class="field">
+    <label th:for="${idPrefix + '-' + name}" th:text="${label}">Label</label>
+    <input th:id="${idPrefix + '-' + name}"
+           th:field="*{__${name}__}"
+           th:type="${type}"
+           th:placeholder="${placeholder}"
+           th:required="${required}">
+    <span class="error"
+          th:if="${#fields.hasErrors(name)}"
+          th:errors="*{__${name}__}">Error</span>
+</div>
+
+<div th:fragment="inputField(idPrefix, label, name, type, placeholder, value, required)" class="field">
+    <label th:for="${idPrefix + '-' + name}" th:text="${label}">Label</label>
+    <input th:id="${idPrefix + '-' + name}"
+           th:name="${name}"
+           th:type="${type}"
+           th:value="${value}"
+           th:placeholder="${placeholder}"
+           th:required="${required}">
+</div>
+
+<div th:fragment="imageInputField(idPrefix, label, name, currentUrl, required)" class="field">
+    <label th:for="${idPrefix + '-' + name}" th:text="${label}">Label</label>
+    <input th:id="${idPrefix + '-' + name}"
+           th:name="${name}"
+           type="file"
+           accept="image/*"
+           th:required="${required}"
+           onchange="previewImage(this)">
+    <img class="image-preview"
+         th:src="${currentUrl}"
+         th:data-original-src="${currentUrl}"
+         th:hidden="${#strings.isEmpty(currentUrl)}"
+         alt="Image preview">
+</div>
+
+<div th:fragment="displayField(label, value, placeholder)" class="field">
+    <label th:text="${label}">Label</label>
+    <input type="text"
+           th:placeholder="${placeholder}"
+           th:value="${value}"
+           disabled>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(~{::title}, ~{::main}, ~{})}"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+<main>
+    <section>
+        <h2>Popular Tags</h2>
+        <div class="tag-container">
+            <th:block th:each="tag : ${popularTags}">
+                <div th:replace="~{fragments/tag :: tagObject(${tag})}"></div>
+            </th:block>
+        </div>
+    </section>
+</main>
+</body>
+</html>
