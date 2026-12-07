@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layout :: page(~{::title}, ~{::main}, ~{})}">
 <head>
-    <title th:text="${currentUser.username + ' - Manage Account'}"></title>
+    <title th:text="${currentUser.username + ' - Manage My Account'}"></title>
 </head>
 <body>
 <main>
@@ -12,7 +12,7 @@
     <div class="forms-container">
         <div class="form-card">
             <form class="form-group" method="post" th:object="${account}"
-                  th:action="@{/{userId}/manage/account/update(userId=${account.id})}"
+                  th:action="@{/{userId}/manage/my-account/update(userId=${account.id})}"
                   enctype="multipart/form-data">
                 <div class="form-title font-bold">
                     <p>Your Account</p>

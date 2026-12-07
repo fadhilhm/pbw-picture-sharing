@@ -2,13 +2,25 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layout :: page(~{::title}, ~{::main}, ~{})}">
 <head>
-    <title th:text="${currentUser.username + ' - Manage Tags'}"></title>
+    <title th:text="${currentUser.username + ' - Manage Accounts'}"></title>
 </head>
 <body>
 <main>
     <div th:replace="~{profile/menu :: tabMenu}"></div>
 
     <section>
+        <div class="form-title font-bold">
+            <p>Manage Tags</p>
+        </div>
+        <div class="form-group">
+            <th:block th:each="tagInstance : ${tagList}">
+                <div class="card">
+                    <div th:replace="~{fragments/tag :: tagObject(${tagInstance})}"></div>
+                    <button class="submit-btn">Update</button>
+                    <button class="submit-btn">Delete</button>
+                </div>
+            </th:block>
+        </div>
     </section>
 </main>
 </body>

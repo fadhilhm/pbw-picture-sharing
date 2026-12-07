@@ -41,15 +41,10 @@
             <th:block th:if="${currentUser != null}">
                 <button class="dropdown-trigger">
                     <!-- Have PFP -->
-                    <img th:if="${!#strings.isEmpty(currentUser.getUrlPfp())}"
-                        th:src="${currentUser.getUrlPfp()}"
-                        width="48"
-                        height="48"
-                        class="profile-picture">
-
-                    <!-- Don't have PFP -->
-<!--                    <span th:if="${#strings.isEmpty(currentUser.getUrlPfp())}"-->
-<!--                          class="navbar-item font-bold">none</span>-->
+                    <img th:src="${currentUser.getUrlPfp()}"
+                         width="48"
+                         height="48"
+                         class="profile-picture">
                 </button>
             </th:block>
 

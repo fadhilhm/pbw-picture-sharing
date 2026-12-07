@@ -82,6 +82,7 @@ public class AccountRepository implements EntityRepository<Account> {
         String query = """
                 SELECT * 
                 FROM accounts
+                ORDER BY id
                 """;
 
         accounts = jdbcTemplate.query(query, rowMapper);
@@ -97,6 +98,22 @@ public class AccountRepository implements EntityRepository<Account> {
                 SELECT * 
                 FROM accounts
                 WHERE LOWER(username) 
+                ILIKE LOWER(?)
+                """;
+
+        accounts = jdbcTemplate.query(query, rowMapper, parameter);
+
+        return accounts;
+    }
+
+    public List<Account> findLikeName(String name) {
+        List<Account> accounts = null;
+        String parameter = "%" + name + "%";
+
+        String query = """
+                SELECT * 
+                FROM accounts
+                WHERE LOWER(name) 
                 ILIKE LOWER(?)
                 """;
 

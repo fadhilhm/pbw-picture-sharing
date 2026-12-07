@@ -2,6 +2,7 @@ package com.tubes.picturesharing.account;
 
 import com.tubes.picturesharing.annotation.RequiredRoles;
 import com.tubes.picturesharing.annotation.RequiredSelf;
+import com.tubes.picturesharing.tag.TagService;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,11 +13,17 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Controller
 @ControllerAdvice
 public class AccountController {
     @Autowired
     private AccountService accountService;
+
+    @Autowired
+    private TagService tagService;
 
     @ModelAttribute("currentUser")
     public Account globalCurrentUser(HttpSession session) {
@@ -117,22 +124,22 @@ public class AccountController {
     }
 
     @RequiredSelf
-    @GetMapping("/{userId}/manage/account")
-    public String showUserManageAccount(
+    @GetMapping("/{userId}/manage/my-account")
+    public String showUserManageSelfAccount(
             @PathVariable Integer userId,
             HttpSession session,
             Model model
     ) {
         Account currentAccount =  (Account) session.getAttribute("loggedInUser");
         model.addAttribute("activeTab", "manage");
-        model.addAttribute("activeSubtab", "account");
+        model.addAttribute("activeSubtab", "my account");
         model.addAttribute("account", currentAccount);
-        return "profile/manage_account";
+        return "profile/manage_my_account";
     }
 
     @RequiredSelf
-    @PostMapping("/{userId}/manage/account/update")
-    public String updateAccount(
+    @PostMapping("/{userId}/manage/my-account/update")
+    public String updateSelfAccount(
             @PathVariable Integer userId,
             @RequestParam(required = false) MultipartFile image,
             @ModelAttribute("account") Account newAccount,
@@ -172,13 +179,30 @@ public class AccountController {
 
         if (result.hasErrors()) {
             model.addAttribute("activeTab", "manage");
-            model.addAttribute("activeSubtab", "account");
-            return "profile/manage_account";
+            model.addAttribute("activeSubtab", "my account");
+            return "profile/manage_my_account";
         }
 
         int rowAffected = accountService.updateAccount(oldAccount, newAccount, image);
         redirectAttributes.addFlashAttribute("success", rowAffected == 1);
-        return "redirect:/" + userId + "/manage/account";
+        return "redirect:/" + userId + "/manage/my-account";
+    }
+
+    @RequiredSelf
+    @RequiredRoles(roles = "admin")
+    @GetMapping("/{userId}/manage/accounts")
+    public String showAdminManageAccounts(
+            @PathVariable Integer userId,
+            @RequestParam(required = false) String query,
+            Model model
+    ) {
+        List<Account> accounts = accountService.getUsersLikeName(query);
+
+        model.addAttribute("accountList", accounts);
+        model.addAttribute("query", query);
+        model.addAttribute("activeTab", "manage");
+        model.addAttribute("activeSubtab", "accounts");
+        return "profile/manage_accounts";
     }
 
     @RequiredSelf
@@ -188,8 +212,10 @@ public class AccountController {
             @PathVariable Integer userId,
             Model model
     ) {
+//        tagService.
+
         model.addAttribute("activeTab", "manage");
         model.addAttribute("activeSubtab", "tags");
-        return "profile/manage_account";
+        return "profile/manage_tags";
     }
 }

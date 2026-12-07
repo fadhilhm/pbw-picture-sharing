@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(~{::title}, ~{::main}, ~{})}">
+<head>
+    <title th:text="${currentUser.username + ' - Manage Accounts'}"></title>
+</head>
+<body>
+<main>
+<div th:replace="~{profile/menu :: tabMenu}"></div>
+
+<section>
+    <div class="form-title font-bold">
+        <p>Manage Accounts</p>
+    </div>
+    <form th:action="@{/{userId}/manage/accounts(userId=${currentUser.id})}" method="get" class="search-bar">
+        <input type="text" name="query" th:value="${query}" placeholder="Search...">
+        <button type="submit" aria-label="Search">
+            <img th:src="@{/images/icons/search.svg}">
+        </button>
+    </form>
+    <div class="form-group">
+        <th:block th:each="accountInstance : ${accountList}">
+            <th:block th:if="${currentUser.id != accountInstance.id && accountInstance.active}">
+                <div class="card">
+                    <div th:replace="~{fragments/account :: card(${accountInstance})}"></div>
+                    <button class="submit-btn">Delete</button>
+                </div>
+            </th:block>
+        </th:block>
+    </div>
+</section>
+</main>
+</body>
+</html>

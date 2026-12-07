@@ -7,6 +7,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class AccountService {
@@ -86,5 +90,28 @@ public class AccountService {
         Account account = accountRepository.findByEmail(email).orElse(null);
 
         return account != null;
+    }
+
+    public List<Account> getALlUsers() {
+        return accountRepository.findAll();
+    }
+
+    public List<Account> getUsersLikeName(String query) {
+        if (query == null || query.isBlank()) return getALlUsers();
+
+        Map<Integer, Account> uniqueAccounts = new HashMap<>();
+
+        List<Account> accountsByUsername = accountRepository.findLikeUsername(query);
+        List<Account> accountsByName = accountRepository.findLikeName(query);
+
+        for (Account acc : accountsByUsername) {
+            uniqueAccounts.putIfAbsent(acc.getId(), acc);
+        }
+
+        for (Account acc : accountsByName) {
+            uniqueAccounts.putIfAbsent(acc.getId(), acc);
+        }
+
+        return new ArrayList<>(uniqueAccounts.values());
     }
 }
