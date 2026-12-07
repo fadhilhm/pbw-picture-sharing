@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
     <head>
-        <title>Thymeleaf fragment: post</title>
-        <link rel="stylesheet" href="../../static/css/post.css" th:href="@{/css/style.css}" />
+        <title>Thymeleaf fragment: Post</title>
+        <!-- <link rel="stylesheet" href="../../static/css/post.css"> -->
     </head>
     <body>
         <div th:fragment="card-view" class="post">
@@ -11,7 +11,7 @@
             <h2 th:text="post.title"></h2>
             <button type="button" 
             class="heart-btn" 
-            th:classappend="${post.liked} ? 'is-liked"
+            th:classappend="${post.liked} ? 'is-liked'"
             aria-label="Like Post"
             onclick="this.classList.toggle('is-liked')"
             ></button>

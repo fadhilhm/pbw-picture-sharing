@@ -17,11 +17,11 @@
         background-position:center;
         border:none;
         cursor:pointer;
-        background-image:url(../../images/heart-unliked.png);
+        background-image:url(../images/icons/heart-unliked.png);
         padding: 0;
     }
 
     .heart-btn.is-liked{
-        background-image:url(../../images/heart-liked.png);
+        background-image:url(../images/icons/heart-liked.png);
     }
 }
