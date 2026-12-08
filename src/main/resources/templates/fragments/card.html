@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
-<div th:fragment="card(account)" class="account-card">
-    <span th:text="${account.id}"></span>
+<div th:fragment="accountCard(account)" class="account-card">
+    <span th:text="'#' + ${account.id}"></span>
     <img th:src="${account.urlPfp}"
          width="24"
          height="24"
          class="profile-picture">
-    <span th:text="${account.username}"></span>
+    <span th:text="'@' + ${account.username}"></span>
     <span th:text="${account.name}"></span>
 </div>
 </body>

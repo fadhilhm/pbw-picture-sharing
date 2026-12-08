@@ -1,16 +1,15 @@
 package com.tubes.picturesharing.account;
 
+import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.file.FileService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class AccountService {
@@ -24,7 +23,7 @@ public class AccountService {
     @Autowired
     private FileService fileService;
 
-    public Account registerUserAccount(Account newAccount) {
+    public Account register(Account newAccount) {
         boolean isDuplicate = isEmailTaken(newAccount.getEmail())
                             || isUsernameTaken(newAccount.getUsername());
 
@@ -41,7 +40,7 @@ public class AccountService {
         return newAccount;
     }
 
-    public Account loginUserAccount(String username, String password) {
+    public Account login(String username, String password) {
         Account resultAccount = accountRepository.findByUsername(username).orElse(null);
 
         if (resultAccount == null) return null;
@@ -52,7 +51,7 @@ public class AccountService {
         return  passwordEquals ? resultAccount : null ;
     }
 
-    public int updateAccount(Account oldAccount, Account updatedAccount, MultipartFile image) {
+    public int update(Account oldAccount, Account updatedAccount, MultipartFile image) {
         boolean isDuplicate = false;
 
         if (!oldAccount.getEmail().equals(updatedAccount.getEmail()))
@@ -92,26 +91,26 @@ public class AccountService {
         return account != null;
     }
 
-    public List<Account> getALlUsers() {
-        return accountRepository.findAll();
+    public PageResult<Account> getUsers(String query, int page, int limit) {
+        int totalItems = accountRepository.count(query);
+        PageResult<Account> pageResult = PageResult.of(page, limit, totalItems);
+
+        List<Account> accounts = accountRepository.find(query, pageResult.getLimit(), pageResult.getOffset());
+        return pageResult.withContent(accounts);
     }
 
-    public List<Account> getUsersLikeName(String query) {
-        if (query == null || query.isBlank()) return getALlUsers();
+    public String toggleAccountStatus(int targetAccountId) {
+        Account target = accountRepository.findById(targetAccountId).orElse(null);
+        if (target == null) return "Account not found";
 
-        Map<Integer, Account> uniqueAccounts = new HashMap<>();
-
-        List<Account> accountsByUsername = accountRepository.findLikeUsername(query);
-        List<Account> accountsByName = accountRepository.findLikeName(query);
-
-        for (Account acc : accountsByUsername) {
-            uniqueAccounts.putIfAbsent(acc.getId(), acc);
+        // If currently inactive, make sure username wasn't claimed while not active
+        if ( !target.isActive()) {
+            if (isUsernameTaken(target.getUsername())) return "Username '" + target.getUsername() + "' is now taken by another active account.";
+            if (isEmailTaken(target.getEmail())) return "Email '" + target.getEmail() + "' is now used by another active account.";
         }
 
-        for (Account acc : accountsByName) {
-            uniqueAccounts.putIfAbsent(acc.getId(), acc);
-        }
-
-        return new ArrayList<>(uniqueAccounts.values());
+        target.setActive(!target.isActive());
+        accountRepository.update(target);
+        return null;
     }
 }

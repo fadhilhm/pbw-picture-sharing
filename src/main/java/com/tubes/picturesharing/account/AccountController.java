@@ -1,5 +1,6 @@
 package com.tubes.picturesharing.account;
 
+import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.annotation.RequiredRoles;
 import com.tubes.picturesharing.annotation.RequiredSelf;
 import com.tubes.picturesharing.tag.TagService;
@@ -13,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -63,7 +63,7 @@ public class AccountController {
             return "authentication";
         }
 
-        account = accountService.registerUserAccount(account);
+        account = accountService.register(account);
         session.setAttribute("loggedInUser", account);
         return "redirect:/home";
     }
@@ -75,7 +75,7 @@ public class AccountController {
             HttpSession session,
             Model model
     ) {
-        Account account = accountService.loginUserAccount(username, password);
+        Account account = accountService.login(username, password);
 
         if (account == null) {
             model.addAttribute("account", new Account());
@@ -183,7 +183,7 @@ public class AccountController {
             return "profile/manage_my_account";
         }
 
-        int rowAffected = accountService.updateAccount(oldAccount, newAccount, image);
+        int rowAffected = accountService.update(oldAccount, newAccount, image);
         redirectAttributes.addFlashAttribute("success", rowAffected == 1);
         return "redirect:/" + userId + "/manage/my-account";
     }
@@ -194,15 +194,35 @@ public class AccountController {
     public String showAdminManageAccounts(
             @PathVariable Integer userId,
             @RequestParam(required = false) String query,
+            @RequestParam(defaultValue = "1") Integer page,
             Model model
     ) {
-        List<Account> accounts = accountService.getUsersLikeName(query);
+        PageResult<Account> accounts = accountService.getUsers(query, page, 10);
 
         model.addAttribute("accountList", accounts);
         model.addAttribute("query", query);
         model.addAttribute("activeTab", "manage");
         model.addAttribute("activeSubtab", "accounts");
         return "profile/manage_accounts";
+    }
+
+    @RequiredSelf
+    @RequiredRoles(roles = "admin")
+    @PostMapping("/{userId}/manage/accounts/{targetId}/toggle")
+    public String toggleAccountStatus(
+            @PathVariable Integer userId,
+            @PathVariable Integer targetId,
+            @RequestParam(required = false) String query,
+            @RequestParam(defaultValue = "1") Integer page,
+            RedirectAttributes redirectAttributes
+    ) {
+        String error = accountService.toggleAccountStatus(targetId);
+        if (error != null) redirectAttributes.addFlashAttribute("errorMessage", error);
+        else redirectAttributes.addFlashAttribute("successMessage", "Account status updated");
+
+        redirectAttributes.addAttribute("page", page);
+        if (query != null && !query.isBlank()) redirectAttributes.addAttribute("query", query);
+        return "redirect:/{userId}/manage/accounts";
     }
 
     @RequiredSelf

@@ -19,14 +19,9 @@ function previewImage(input) {
     const file = input.files && input.files[0];
 
     if (file) {
-        preview.src = URL.createObjectURL(file); // create temp URL to hide real path
-        preview.hidden = false;
-        preview.onload =  () => URL.revokeObjectURL(preview.src); // remove temp URL after loaded
-    } else if (preview.dataset.originalSrc) {
-        preview.src = preview.dataset.originalSrc;
-        preview.hidden = false;
+        preview.src = URL.createObjectURL(file);
+        preview.onload =  () => URL.revokeObjectURL(preview.src);
     } else {
-        preview.src = '';
-        preview.hidden = true;
+        preview.src = preview.dataset.originalSrc;
     }
 }

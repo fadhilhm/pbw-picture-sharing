@@ -151,13 +151,26 @@ section {
 .card {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    background: white;
     border: 1px solid var(--primary-bg-color);
     padding: 0.5rem 1rem;
+}
+
+#pagination {
     align-items: center;
 }
 
-.account-card {
+.pagination {
     display: flex;
-    align-items: center;
-    gap: 1rem;
+    width: fit-content;
+    border: 1px solid var(--primary-bg-color);
+}
+
+.pagination span {
+    padding: 0.5rem 1rem;
+}
+
+.pagination .active {
+    background-color: var(--primary-bg-color);
 }
