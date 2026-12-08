@@ -86,4 +86,12 @@ public class PostService {
             postRepository.addLike(postId,currentUser.getId());
         }
     }
+
+    public List<Post> findByAccountId(int accountId){
+        return postRepository.findByAccountId(accountId);
+    }
+
+    public List<Post> findByKeyword(String keyword){
+        return postRepository.findByKeyword(keyword);
+    }
 }

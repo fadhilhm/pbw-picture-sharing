@@ -43,6 +43,16 @@ public class PostRepository implements EntityRepository<Post> {
         return jdbcTemplate.query(sql,this::mapRowToPost,"%"+description+"%");
     }
 
+    public List<Post> findByAccountId(int accountId){
+        String sql="SELECT * FROM posts WHERE account_id = ?";
+        return jdbcTemplate.query(sql,this::mapRowToPost,accountId);
+    }
+
+    public List<Post> findByKeyword(String keyword){
+        String sql="SELECT * FROM posts WHERE title ILIKE ? OR description ILIKE ?";
+        return jdbcTemplate.query(sql,this::mapRowToPost,"%"+keyword+"%","%"+keyword+"%");
+    }
+
     @Transactional
     @Override
     public int update(Post updatedPost) {

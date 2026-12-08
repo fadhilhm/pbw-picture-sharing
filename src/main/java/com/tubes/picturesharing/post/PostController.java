@@ -19,8 +19,12 @@ public class PostController {
     private PostService postService;
 
     @GetMapping("/home")
-    public String listPosts(Model model){
-        model.addAttribute("posts", postService.findAll());
+    public String listPosts(@RequestParam (value="keyword", required=false) String keyword, Model model){
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            model.addAttribute("posts", postService.findByKeyword(keyword));
+        } else {
+            model.addAttribute("posts", postService.findAll());
+        }
         return "index";
     }
 
@@ -114,5 +118,25 @@ public class PostController {
         }
         postService.toggleLike(id,user);
         return "redirect:" + (referer != null ? referer : "/home");
+    }
+
+    @GetMapping("/accounts/{accountId}/posts")
+    public String listPostsByAccount(@PathVariable("accountId") int accountId, Model model) {
+        Account user = (Account) model.getAttribute("currentUser");
+        if(user==null){
+            return "redirect:/login";
+        }
+        model.addAttribute("posts", postService.findByAccountId(accountId));
+        return "accounts/posts";
+    }
+
+    @GetMapping("/my-posts")
+    public String listMyPosts(Model model) {
+        Account user = (Account) model.getAttribute("currentUser");
+        if (user == null) {
+            return "redirect:/login";
+        }
+        model.addAttribute("posts", postService.findByAccountId(user.getId()));
+        return "posts/my-posts"; 
     }
 }
