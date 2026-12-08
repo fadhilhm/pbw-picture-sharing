@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <article th:fragment="commentCard(comment)" class="comment-card">
+        <img th:if="${!#strings.isEmpty(comment.urlPfp)}"
+             class="comment-avatar"
+             th:src="${comment.urlPfp}"
+             th:alt="${comment.username} + ' profile picture'"
+             alt="Profile picture">
+        <i th:if="${#strings.isEmpty(comment.urlPfp)}"
+           class="bxr2 bx-user-circle comment-avatar-icon"></i>
+        <div class="comment-body">
+            <p class="comment-username" th:text="${comment.username}">Commenter</p>
+            <p class="comment-text" th:text="${comment.text}">
+                Lorem ipsum blablabla this is the comment text/comment content.
+            </p>
+        </div>
+    </article>
+
+    <section th:fragment="commentList(comments)" class="comment-list">
+        <th:block th:each="comment : ${comments}">
+            <div th:replace="~{fragments/comment :: commentCard(${comment})}"></div>
+        </th:block>
+        <p class="comment-empty" th:if="${#lists.isEmpty(comments)}">No comments yet. Woopsie :/</p>
+    </section>
+</body>
+</html>
