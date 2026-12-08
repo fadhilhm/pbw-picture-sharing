@@ -131,7 +131,7 @@ public class AccountService {
     }
 
     public PageResult<Account> getUsers(String query, int page, int limit) {
-        int totalItems = accountRepository.count(query);
+        int totalItems = accountRepository.countWithRole(query, "user");
         PageResult<Account> pageResult = PageResult.of(page, limit, totalItems);
 
         List<Account> accounts = accountRepository.findByRole(query, "user", pageResult.getLimit(), pageResult.getOffset());

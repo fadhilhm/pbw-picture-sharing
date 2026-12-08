@@ -63,6 +63,12 @@ main {
 button {
     border: none;
     background: none;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    cursor: pointer;
+    background-color: var(--primary-bg-color);
 }
 
 input:focus {

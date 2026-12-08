@@ -179,7 +179,7 @@ public class AccountController {
 
         redirectAttributes.addAttribute("page", page);
         if (query != null && !query.isBlank()) redirectAttributes.addAttribute("query", query);
-        return "redirect:/{userId}/manage/accounts";
+        return "redirect:/{userId}/manage/users";
     }
 
     @RequiredSelf

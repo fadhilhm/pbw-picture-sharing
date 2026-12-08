@@ -201,4 +201,19 @@ public class AccountRepository implements EntityRepository<Account> {
         Integer count = jdbcTemplate.queryForObject(sql, Integer.class, pattern, pattern);
         return count == null ? 0 : count;
     }
+
+    public int countWithRole(String query, String role) {
+        if (query == null) query = "";
+
+        String sql = """
+                SELECT COUNT(*)
+                FROM accounts
+                WHERE (username ILIKE ? OR name ILIKE ?)
+                AND role = ?
+                """;
+
+        String pattern = "%" + query.trim() + "%";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, pattern, pattern, role);
+        return count == null ? 0 : count;
+    }
 }
