@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:fragment="page(title, content, pagination)">
+      th:fragment="page(title, content)">
 <head>
     <meta charset="UTF-8">
     <title th:replace="${title}">Default Title</title>
@@ -9,7 +9,8 @@
     <link rel="stylesheet" th:href="@{/css/dropdown.css}">
     <link rel="stylesheet" th:href="@{/css/layout.css}">
     <link rel="stylesheet" th:href="@{/css/tag.css}">
-    <script th:src="@{/js/layout.js}" defer></script>
+    <link rel="stylesheet" th:href="@{/css/account.css}">
+    <script th:src="@{/js/index.js}" defer></script>
 </head>
 <body class="font-normal">
     <header class="navbar">
@@ -41,15 +42,10 @@
             <th:block th:if="${currentUser != null}">
                 <button class="dropdown-trigger">
                     <!-- Have PFP -->
-                    <img th:if="${!#strings.isEmpty(currentUser.getUrlPfp())}"
-                        th:src="${currentUser.getUrlPfp()}"
-                        width="48"
-                        height="48"
-                        class="profile-picture">
-
-                    <!-- Don't have PFP -->
-<!--                    <span th:if="${#strings.isEmpty(currentUser.getUrlPfp())}"-->
-<!--                          class="navbar-item font-bold">none</span>-->
+                    <img th:src="${currentUser.getUrlPfp()}"
+                         width="48"
+                         height="48"
+                         class="profile-picture">
                 </button>
             </th:block>
 
@@ -58,8 +54,8 @@
                    class="dropdown-item">Dashboard</a>
                 <a th:href="@{/{id}/posts(id=${currentUser.getId()})}"
                    class="dropdown-item">Posts</a>
-                <a th:href="@{/{id}/reactions(id=${currentUser.getId()})}"
-                   class="dropdown-item">Reactions</a>
+                <a th:href="@{/{id}/manage/my-account(id=${currentUser.getId()})}"
+                   class="dropdown-item">Manage</a>
                 <form th:action="@{/logout}" method="post" class="dropdown-item">
                     <button type="submit">Log Out</button>
                 </form>
@@ -70,7 +66,5 @@
     <main th:replace="${content}">
         <p>Default body content</p>
     </main>
-
-    <th:block th:if="${pagination != null}" th:replace="${pagination}" />
 </body>
 </html>

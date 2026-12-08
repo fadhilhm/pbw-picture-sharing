@@ -34,7 +34,7 @@ public class AccountRepository implements EntityRepository<Account> {
     @Transactional
     @Override
     public Account save(Account newAccount) {
-        String query = """
+        String sql = """
                 INSERT INTO
                     accounts (username, name, email, password, url_pfp, is_active, created_at, role)
                 VALUES 
@@ -43,11 +43,11 @@ public class AccountRepository implements EntityRepository<Account> {
                     id
                 """;
 
-        Integer generatedId = jdbcTemplate.queryForObject(query,
+        Integer generatedId = jdbcTemplate.queryForObject(sql,
                 Integer.class,
-                newAccount.getUsername(),
+                newAccount.getUsername().toLowerCase(),
                 newAccount.getName(),
-                newAccount.getEmail(),
+                newAccount.getEmail().toLowerCase(),
                 newAccount.getPassword(),
                 newAccount.getUrlPfp(),
                 newAccount.isActive(),
@@ -55,108 +55,88 @@ public class AccountRepository implements EntityRepository<Account> {
                 newAccount.getRole()
         );
 
-        if (generatedId != null) {
-            newAccount.setId(generatedId);
-        }
-
+        newAccount.setId(generatedId);
         return newAccount;
     }
 
+    @Override
     public Optional<Account> findById(int id) {
-        List<Account> accounts = null;
-
-        String query = """
+        String sql = """
                 SELECT * 
                 FROM accounts
                 WHERE id = ?
                 """;
 
-        accounts = jdbcTemplate.query(query, rowMapper, id);
-
+        List<Account> accounts = jdbcTemplate.query(sql, rowMapper, id);
         return accounts.isEmpty() ? Optional.empty() : Optional.of(accounts.getFirst());
     }
 
+    @Override
     public List<Account> findAll() {
-        List<Account> accounts = null;
-
-        String query = """
+        String sql = """
                 SELECT * 
                 FROM accounts
+                ORDER BY id
                 """;
 
-        accounts = jdbcTemplate.query(query, rowMapper);
-
-        return accounts;
+        return jdbcTemplate.query(sql, rowMapper);
     }
 
-    public List<Account> findByUsername(String username) {
-        List<Account> accounts = null;
-        String parameter = "%" + username + "%";
-
-        String query = """
-                SELECT * 
+    public List<Account> find(String query, int limit, int offset) {
+        if (query == null) query = "";
+        String sql = """
+                SELECT *
                 FROM accounts
-                WHERE username 
-                ILIKE ?
+                WHERE (username ILIKE ? OR name ILIKE ?)
+                ORDER BY id
+                LIMIT ? OFFSET ?
                 """;
 
-        accounts = jdbcTemplate.query(query, rowMapper, parameter);
-
-        return accounts;
+        String pattern = "%" + query.trim() + "%";
+        return jdbcTemplate.query(sql, rowMapper, pattern, pattern, limit, offset);
     }
 
-    public Optional<Account> findByExactUsername(String username) {
-        List<Account> accounts = null;
-
-        String query = """
+    public Optional<Account> findByUsername(String username) {
+        String sql = """
                 SELECT * 
                 FROM accounts
-                WHERE username 
-                LIKE ?
+                WHERE username ILIKE ? 
+                AND is_active = TRUE
                 """;
 
-        accounts = jdbcTemplate.query(query, rowMapper, username);
+        List<Account> accounts = jdbcTemplate.query(sql, rowMapper, username);
+        return accounts.isEmpty() ? Optional.empty() : Optional.of(accounts.getFirst());
+    }
 
+    public Optional<Account> findByEmail(String email) {
+        String sql = """
+                SELECT * 
+                FROM accounts
+                WHERE email ILIKE ? 
+                AND is_active = TRUE
+                """;
+
+        List<Account> accounts = jdbcTemplate.query(sql, rowMapper, email);
         return accounts.isEmpty() ? Optional.empty() : Optional.of(accounts.getFirst());
     }
 
     public List<Account> findByName(String name) {
-        List<Account> accounts = null;
-        String parameter = "%" + name + "%";
+        String pattern = "%" + name + "%";
 
-        String query = """
+        String sql = """
                 SELECT * 
                 FROM accounts
-                WHERE name 
-                ILIKE ?
+                WHERE name ILIKE ? 
+                AND is_active = TRUE
                 """;
 
-        accounts = jdbcTemplate.query(query, rowMapper, parameter);
-
-        return accounts;
-    }
-
-    public List<Account> findByRole(String role) {
-        List<Account> accounts = null;
-
-        String[] roles = {"admin", "user"};
-        if (!Arrays.asList(roles).contains(role)) return new ArrayList<>();
-
-        String query = """
-                SELECT * 
-                FROM accounts
-                WHERE role = ?
-                """;
-
-        accounts = jdbcTemplate.query(query, rowMapper, role);
-
-        return accounts;
+        return jdbcTemplate.query(sql, rowMapper, pattern);
     }
 
     @Transactional
     @Override
     public int update(Account updatedAccount) {
-        String query = """
+        String sql = """
                 UPDATE accounts
                 SET 
                     username = ?,
@@ -170,10 +150,10 @@ public class AccountRepository implements EntityRepository<Account> {
                     id = ?
                 """;
 
-        return jdbcTemplate.update(query,
-                updatedAccount.getUsername(),
+        return jdbcTemplate.update(sql,
+                updatedAccount.getUsername().toLowerCase(),
                 updatedAccount.getName(),
-                updatedAccount.getEmail(),
+                updatedAccount.getEmail().toLowerCase(),
                 updatedAccount.getPassword(),
                 updatedAccount.getUrlPfp(),
                 updatedAccount.isActive(),
@@ -185,11 +165,25 @@ public class AccountRepository implements EntityRepository<Account> {
     @Transactional
     @Override
     public int deleteById(int id) {
-        String query = """
+        String sql = """
                 DELETE FROM accounts
                 WHERE id = ?
                 """;
 
-        return jdbcTemplate.update(query, id);
+        return jdbcTemplate.update(sql, id);
+    }
+
+    public int count(String query) {
+        if (query == null) query = "";
+
+        String sql = """
+                SELECT COUNT(*)
+                FROM accounts
+                WHERE (username ILIKE ? OR name ILIKE ?)
+                """;
+
+        String pattern = "%" + query.trim() + "%";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, pattern, pattern);
+        return count == null ? 0 : count;
     }
 }
