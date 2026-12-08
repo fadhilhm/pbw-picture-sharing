@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.List;
+import java.util.Objects;
 
 @Controller
 @ControllerAdvice
@@ -49,21 +49,13 @@ public class AccountController {
             @RequestParam String confirmPassword,
             HttpSession session
     ) {
-        if (!account.getPassword().equals(confirmPassword)) {
-            result.rejectValue("password", "error.account", "Passwords do not match");
-        }
-        if (accountService.isUsernameTaken(account.getUsername())) {
-            result.rejectValue("username", "error.account", "Username is already taken");
-        }
-        if (accountService.isEmailTaken(account.getEmail())) {
-            result.rejectValue("email", "error.account", "Email is already taken");
-        }
+        accountService.validateRegistration(account, confirmPassword, result);
 
         if (result.hasErrors()) {
             return "authentication";
         }
 
-        account = accountService.register(account);
+        account = accountService.register(account, "user");
         session.setAttribute("loggedInUser", account);
         return "redirect:/home";
     }
@@ -99,7 +91,6 @@ public class AccountController {
             @PathVariable Integer userId,
             Model model
     ) {
-        model.addAttribute("activeTab", "dashboard");
         return "profile/dashboard";
     }
 
@@ -109,7 +100,6 @@ public class AccountController {
             @PathVariable Integer userId,
             Model model
     ) {
-        model.addAttribute("activeTab", "posts");
         return "profile/posts";
     }
 
@@ -119,7 +109,6 @@ public class AccountController {
             @PathVariable Integer userId,
             Model model
     ) {
-        model.addAttribute("activeTab", "reactions");
         return "profile/reactions";
     }
 
@@ -130,9 +119,7 @@ public class AccountController {
             HttpSession session,
             Model model
     ) {
-        Account currentAccount =  (Account) session.getAttribute("loggedInUser");
-        model.addAttribute("activeTab", "manage");
-        model.addAttribute("activeSubtab", "my account");
+        Account currentAccount = (Account) session.getAttribute("loggedInUser");
         model.addAttribute("account", currentAccount);
         return "profile/manage_my_account";
     }
@@ -146,40 +133,12 @@ public class AccountController {
             BindingResult result,
             @RequestParam(required = false) String confirmPassword,
             HttpSession session,
-            RedirectAttributes redirectAttributes,
-            Model model
+            RedirectAttributes redirectAttributes
     ) {
         Account oldAccount = (Account) session.getAttribute("loggedInUser");
-
-        // username
-        if (newAccount.getUsername() == null || newAccount.getUsername().isBlank()) {
-            result.rejectValue("username", "error.account", "Username is required");
-        } else if (!oldAccount.getUsername().equalsIgnoreCase(newAccount.getUsername())
-                && accountService.isUsernameTaken(newAccount.getUsername())) {
-            result.rejectValue("username", "error.account", "Username is already taken");
-        }
-
-        // email
-        if (newAccount.getEmail() == null || newAccount.getEmail().isBlank()) {
-            result.rejectValue("email", "error.account", "Email is required");
-        } else if (!oldAccount.getEmail().equalsIgnoreCase(newAccount.getEmail())
-                && accountService.isEmailTaken(newAccount.getEmail())) {
-            result.rejectValue("email", "error.account", "Email is already taken");
-        }
-
-        // name
-        if (newAccount.getName() == null || newAccount.getName().isBlank()) {
-            result.rejectValue("name", "error.account", "Name is required");
-        }
-
-        String newPassword = newAccount.getPassword();
-        if (newPassword != null && !newPassword.isBlank() && !newPassword.equals(confirmPassword)) {
-            result.rejectValue("password", "error.account", "Passwords do not match");
-        }
+        accountService.validateProfileUpdate(oldAccount, newAccount, confirmPassword, result);
 
         if (result.hasErrors()) {
-            model.addAttribute("activeTab", "manage");
-            model.addAttribute("activeSubtab", "my account");
             return "profile/manage_my_account";
         }
 
@@ -190,8 +149,8 @@ public class AccountController {
 
     @RequiredSelf
     @RequiredRoles(roles = "admin")
-    @GetMapping("/{userId}/manage/accounts")
-    public String showAdminManageAccounts(
+    @GetMapping("/{userId}/manage/users")
+    public String showManageUsersPage(
             @PathVariable Integer userId,
             @RequestParam(required = false) String query,
             @RequestParam(defaultValue = "1") Integer page,
@@ -199,16 +158,14 @@ public class AccountController {
     ) {
         PageResult<Account> accounts = accountService.getUsers(query, page, 10);
 
-        model.addAttribute("accountList", accounts);
+        model.addAttribute("userList", accounts);
         model.addAttribute("query", query);
-        model.addAttribute("activeTab", "manage");
-        model.addAttribute("activeSubtab", "accounts");
-        return "profile/manage_accounts";
+        return "profile/manage_user";
     }
 
     @RequiredSelf
     @RequiredRoles(roles = "admin")
-    @PostMapping("/{userId}/manage/accounts/{targetId}/toggle")
+    @PostMapping("/{userId}/manage/users/{targetId}/toggle")
     public String toggleAccountStatus(
             @PathVariable Integer userId,
             @PathVariable Integer targetId,
@@ -228,14 +185,44 @@ public class AccountController {
     @RequiredSelf
     @RequiredRoles(roles = "admin")
     @GetMapping("/{userId}/manage/tags")
-    public String showAdminManageTags(
+    public String showManageTagsPage(
             @PathVariable Integer userId,
             Model model
     ) {
 //        tagService.
 
-        model.addAttribute("activeTab", "manage");
-        model.addAttribute("activeSubtab", "tags");
         return "profile/manage_tags";
+    }
+
+    @RequiredSelf
+    @RequiredRoles(roles = "admin")
+    @GetMapping("/{userId}/manage/admins")
+    public String showManageAdminsPage(
+            @PathVariable Integer userId,
+            Model model
+    ) {
+        model.addAttribute("account", new Account());
+        return "profile/manage_admin";
+    }
+
+    @RequiredSelf
+    @RequiredRoles(roles = "admin")
+    @PostMapping("/{userId}/manage/admins/register")
+    public String registerAdmin(
+            @PathVariable Integer userId,
+            @Valid @ModelAttribute("account") Account account,
+            BindingResult result,
+            @RequestParam String confirmPassword,
+            RedirectAttributes redirectAttributes
+    ) {
+        accountService.validateRegistration(account, confirmPassword, result);
+
+        if (result.hasErrors()) {
+            return "profile/manage_admin";
+        }
+
+        account = accountService.register(account, "admin");
+        redirectAttributes.addFlashAttribute("success", account != null);
+        return "redirect:/" + userId + "/manage/admins";
     }
 }

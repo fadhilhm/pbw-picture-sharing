@@ -133,6 +133,21 @@ public class AccountRepository implements EntityRepository<Account> {
         return jdbcTemplate.query(sql, rowMapper, pattern);
     }
 
+    public List<Account> findByRole(String query, String role, int limit, int offset) {
+        if (query == null) query = "";
+        String sql = """
+                SELECT *
+                FROM accounts
+                WHERE (username ILIKE ? OR name ILIKE ?)
+                AND role = ?
+                ORDER BY id
+                LIMIT ? OFFSET ?
+                """;
+
+        String pattern = "%" + query.trim() + "%";
+        return jdbcTemplate.query(sql, rowMapper, pattern, pattern, role, limit, offset);
+    }
+
     @Transactional
     @Override
     public int update(Account updatedAccount) {

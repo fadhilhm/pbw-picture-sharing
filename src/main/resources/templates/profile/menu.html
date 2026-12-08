@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
-<th:block th:fragment="tabMenu">
+<th:block th:fragment="tabMenu(activeTab, activeSubtab)">
     <div class="container">
         <nav class="tab-menu">
             <div th:replace="~{fragments/tab :: tabItem('Dashboard', @{/{id}/dashboard(id=${currentUser.id})}, ${activeTab == 'dashboard'})}"></div>
@@ -13,7 +13,8 @@
     <nav th:if="${activeTab == 'manage'}" class="tab-menu">
         <div th:replace="~{fragments/tab :: tabItem('My Account', @{/{id}/manage/my-account(id=${currentUser.id})}, ${activeSubtab == 'my account'})}"></div>
         <th:block th:if="${currentUser.role == 'admin'}">
-            <div th:replace="~{fragments/tab :: tabItem('Accounts', @{/{id}/manage/accounts(id=${currentUser.id})}, ${activeSubtab == 'accounts'})}"></div>
+            <div th:replace="~{fragments/tab :: tabItem('Users', @{/{id}/manage/users(id=${currentUser.id})}, ${activeSubtab == 'users'})}"></div>
+            <div th:replace="~{fragments/tab :: tabItem('Admins', @{/{id}/manage/admins(id=${currentUser.id})}, ${activeSubtab == 'admins'})}"></div>
             <div th:replace="~{fragments/tab :: tabItem('Tags', @{/{id}/manage/tags(id=${currentUser.id})}, ${activeSubtab == 'tags'})}"></div>
         </th:block>
     </nav>
