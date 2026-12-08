@@ -6,10 +6,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class AccountService {
@@ -23,7 +25,7 @@ public class AccountService {
     @Autowired
     private FileService fileService;
 
-    public Account register(Account newAccount) {
+    public Account register(Account newAccount, String role) {
         boolean isDuplicate = isEmailTaken(newAccount.getEmail())
                             || isUsernameTaken(newAccount.getUsername());
 
@@ -31,7 +33,7 @@ public class AccountService {
 
         newAccount.setPassword(passwordEncoder.encode(newAccount.getPassword()));
         newAccount.setActive(true);
-        newAccount.setRole("user");
+        newAccount.setRole(role);
         newAccount.setCreatedAt(Instant.now());
         newAccount.setUrlPfp("/images/profiles/default.png");
 
@@ -79,6 +81,43 @@ public class AccountService {
         return accountRepository.update(oldAccount);
     }
 
+    public void validateRegistration(Account account, String confirmPassword, BindingResult result) {
+        if (!Objects.equals(account.getPassword(), confirmPassword)) {
+            result.rejectValue("password", "error.account", "Passwords do not match");
+        }
+        if (isUsernameTaken(account.getUsername())) {
+            result.rejectValue("username", "error.account", "Username is already taken");
+        }
+        if (isEmailTaken(account.getEmail())) {
+            result.rejectValue("email", "error.account", "Email is already taken");
+        }
+    }
+
+    public void validateProfileUpdate(Account oldAccount, Account newAccount, String confirmPassword, BindingResult result) {
+        if (newAccount.getUsername() == null || newAccount.getUsername().isBlank()) {
+            result.rejectValue("username", "error.account", "Username is required");
+        } else if (!oldAccount.getUsername().equalsIgnoreCase(newAccount.getUsername())
+                && isUsernameTaken(newAccount.getUsername())) {
+            result.rejectValue("username", "error.account", "Username is already taken");
+        }
+
+        if (newAccount.getEmail() == null || newAccount.getEmail().isBlank()) {
+            result.rejectValue("email", "error.account", "Email is required");
+        } else if (!oldAccount.getEmail().equalsIgnoreCase(newAccount.getEmail())
+                && isEmailTaken(newAccount.getEmail())) {
+            result.rejectValue("email", "error.account", "Email is already taken");
+        }
+
+        if (newAccount.getName() == null || newAccount.getName().isBlank()) {
+            result.rejectValue("name", "error.account", "Name is required");
+        }
+
+        String newPassword = newAccount.getPassword();
+        if (newPassword != null && !newPassword.isBlank() && !newPassword.equals(confirmPassword)) {
+            result.rejectValue("password", "error.account", "Passwords do not match");
+        }
+    }
+
     public boolean isUsernameTaken(String username) {
         Account account = accountRepository.findByUsername(username).orElse(null);
 
@@ -95,7 +134,7 @@ public class AccountService {
         int totalItems = accountRepository.count(query);
         PageResult<Account> pageResult = PageResult.of(page, limit, totalItems);
 
-        List<Account> accounts = accountRepository.find(query, pageResult.getLimit(), pageResult.getOffset());
+        List<Account> accounts = accountRepository.findByRole(query, "user", pageResult.getLimit(), pageResult.getOffset());
         return pageResult.withContent(accounts);
     }
 
