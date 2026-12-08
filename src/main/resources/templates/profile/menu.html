@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="tabMenu(activeTab, activeSubtab)">
+    <div class="container">
+        <nav class="tab-menu">
+            <div th:replace="~{fragments/tab :: tabItem('Dashboard', @{/{id}/dashboard(id=${currentUser.id})}, ${activeTab == 'dashboard'})}"></div>
+            <div th:replace="~{fragments/tab :: tabItem('Posts', @{/{id}/posts(id=${currentUser.id})}, ${activeTab == 'posts'})}"></div>
+            <div th:replace="~{fragments/tab :: tabItem('Manage', @{/{id}/manage/my-account(id=${currentUser.id})}, ${activeTab == 'manage'})}"></div>
+        </nav>
+    </div>
+
+    <nav th:if="${activeTab == 'manage'}" class="tab-menu">
+        <div th:replace="~{fragments/tab :: tabItem('My Account', @{/{id}/manage/my-account(id=${currentUser.id})}, ${activeSubtab == 'my account'})}"></div>
+        <th:block th:if="${currentUser.role == 'admin'}">
+            <div th:replace="~{fragments/tab :: tabItem('Users', @{/{id}/manage/users(id=${currentUser.id})}, ${activeSubtab == 'users'})}"></div>
+            <div th:replace="~{fragments/tab :: tabItem('Admins', @{/{id}/manage/admins(id=${currentUser.id})}, ${activeSubtab == 'admins'})}"></div>
+            <div th:replace="~{fragments/tab :: tabItem('Tags', @{/{id}/manage/tags(id=${currentUser.id})}, ${activeSubtab == 'tags'})}"></div>
+        </th:block>
+    </nav>
+</th:block>
+</body>
+</html>

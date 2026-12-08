@@ -1,0 +1,25 @@
+.dropdown-container {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 0.75rem;
+    background-color: white;
+    border: 1px solid black;
+}
+
+.dropdown-container.active-dropdown .dropdown-menu {
+    display: flex;
+}
+
+.dropdown-item {
+    padding: 0.5rem 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: lightgrey;
+}

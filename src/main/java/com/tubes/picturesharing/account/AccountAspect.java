@@ -1,0 +1,79 @@
+package com.tubes.picturesharing.account;
+
+import com.tubes.picturesharing.annotation.RequiredRoles;
+import com.tubes.picturesharing.annotation.RequiredSelf;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.reflect.MethodSignature;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.Arrays;
+
+@Component
+@Aspect
+public class AccountAspect {
+
+    @Autowired
+    private HttpServletRequest request;
+
+    // compares link ../{userId}/.. and sessions {userId} to see if you are... you? 🗿
+    @Before("@annotation(requiredSelf)")
+    public void checkSelf(JoinPoint joinPoint, RequiredSelf requiredSelf) {
+        HttpSession session = request.getSession(false);
+
+        Account loggedInUser = (session != null) ? (Account) session.getAttribute("loggedInUser") : null;
+
+        if (loggedInUser == null) {
+            throw new SecurityException("Not logged in");
+        }
+
+        Integer sessionId = loggedInUser.getId();
+        Object linkId = getParameter(joinPoint, requiredSelf.id());
+
+        boolean isYou = String.valueOf(sessionId)
+                .equals(String.valueOf(linkId));
+
+        if ( !isYou) {
+            // you are not you... 💀💀
+            throw new SecurityException("User ID mismatch");
+        }
+    }
+
+    // checks if you are admin
+    @Before("@annotation(requiredRoles)")
+    public void checkAdmin(JoinPoint joinPoint, RequiredRoles requiredRoles) {
+        HttpSession session = request.getSession(false);
+
+        Account loggedInUser = (Account) session.getAttribute("loggedInUser");
+
+        if (loggedInUser == null) {
+            throw new SecurityException("NOT LOGGED IN");
+        }
+
+        boolean hasMatchingRole = false;
+
+        for (String role : requiredRoles.roles()) {
+            if (loggedInUser.getRole().equals(role)) {
+                hasMatchingRole = true;
+                break;
+            }
+        }
+
+        if ( !hasMatchingRole) {
+            throw new SecurityException("Forbidden");
+        }
+    }
+
+    // gets a parameter from the method by using the parameter name
+    private Object getParameter(JoinPoint joinPoint, String parameterName) {
+        MethodSignature signature = (MethodSignature) joinPoint.getSignature();
+        String[] parameters = signature.getParameterNames();
+        int index = (parameterName == null) ? -1 : Arrays.asList(parameters).indexOf(parameterName);
+
+        return (index == -1) ? null : joinPoint.getArgs()[index];
+    }
+}

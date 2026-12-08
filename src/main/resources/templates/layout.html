@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="page(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="${title}">Default Title</title>
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+    <link rel="stylesheet" th:href="@{/css/tab.css}">
+    <link rel="stylesheet" th:href="@{/css/dropdown.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/tag.css}">
+    <link rel="stylesheet" th:href="@{/css/account.css}">
+    <script th:src="@{/js/index.js}" defer></script>
+</head>
+<body class="font-normal">
+    <header class="navbar">
+        <a th:href="@{/home}" class="navbar-link font-bold">
+            <span class="navbar-item">P</span>
+        </a>
+        <form th:action="@{/}" method="get" class="search-bar">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Search...">
+            <button type="submit" aria-label="Search">
+                <img th:src="@{/images/icons/search.svg}">
+            </button>
+        </form>
+
+        <button class="create-btn navbar-item">
+            <img th:src="@{/images/icons/add_post.svg}" alt="Create a Post">
+        </button>
+
+        <button th:if="${currentUser != null && 'admin'.equals(currentUser.getRole())}" class="create-btn navbar-item">
+            <img th:src="@{/images/icons/add_tag.svg}" alt="Create a Tag">
+        </button>
+
+        <div class="dropdown-container">
+            <!-- Not Logged In -->
+            <a th:if="${currentUser == null}" th:href="@{/authenticate}">
+                <span class="navbar-item">?</span>
+            </a>
+
+            <!-- Logged In -->
+            <th:block th:if="${currentUser != null}">
+                <button class="dropdown-trigger">
+                    <!-- Have PFP -->
+                    <img th:src="${currentUser.getUrlPfp()}"
+                         width="48"
+                         height="48"
+                         class="profile-picture">
+                </button>
+            </th:block>
+
+            <div class="dropdown-menu" th:if="${currentUser != null}">
+                <a th:href="@{/{id}/dashboard(id=${currentUser.getId()})}"
+                   class="dropdown-item">Dashboard</a>
+                <a th:href="@{/{id}/posts(id=${currentUser.getId()})}"
+                   class="dropdown-item">Posts</a>
+                <a th:href="@{/{id}/manage/my-account(id=${currentUser.getId()})}"
+                   class="dropdown-item">Manage</a>
+                <form th:action="@{/logout}" method="post" class="dropdown-item">
+                    <button type="submit">Log Out</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main th:replace="${content}">
+        <p>Default body content</p>
+    </main>
+</body>
+</html>

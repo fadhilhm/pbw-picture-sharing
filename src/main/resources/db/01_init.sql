@@ -1,32 +1,34 @@
-CREATE TABLE account(
+CREATE TABLE accounts (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username VARCHAR(30) NOT NULL,
     name VARCHAR(100) NOT NULL,
-    email VARCHAR(80) NOT NULL,
-    url_pfp VARCHAR(50),
+    email VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    url_pfp VARCHAR(255),
     is_active BOOLEAN NOT NULL,
     created_at TIMESTAMP NOT NULL,
-    role VARCHAR NOT NULL,
+    role VARCHAR(10) NOT NULL,
 
     CONSTRAINT role_values
         CHECK ( role IN ('admin', 'user') )
 );
 
-CREATE TABLE post(
+CREATE TABLE posts (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     account_id INT NOT NULL,
     url_image VARCHAR(50) NOT NULL,
+    title VARCHAR(60) NOT NULL,
     description VARCHAR(120) NOT NULL,
     created_at TIMESTAMP NOT NULL,
 
     CONSTRAINT fk_account_id
-        FOREIGN KEY (account_id) REFERENCES account(id)
+        FOREIGN KEY (account_id) REFERENCES accounts(id)
 );
 
-CREATE TABLE tag(
+CREATE TABLE tags (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name VARCHAR(25),
-    is_active BOOLEAN
+    name VARCHAR(25) NOT NULL,
+    is_active BOOLEAN NOT NULL
 );
 
 CREATE TABLE has_tag(
@@ -36,12 +38,12 @@ CREATE TABLE has_tag(
     CONSTRAINT pk_composite_has_tag
         PRIMARY KEY (post_id, tag_id),
     CONSTRAINT fk_post
-        FOREIGN KEY (post_id) REFERENCES post(id),
+        FOREIGN KEY (post_id) REFERENCES posts(id),
     CONSTRAINT fk_tag
-        FOREIGN KEY (tag_id) REFERENCES tag(id)
+        FOREIGN KEY (tag_id) REFERENCES tags(id)
 );
 
-CREATE TABLE comment(
+CREATE TABLE comments (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     account_id INT NOT NULL,
     post_id INT NOT NULL,
@@ -49,31 +51,31 @@ CREATE TABLE comment(
     created_at TIMESTAMP,
 
     CONSTRAINT fk_account_id
-        FOREIGN KEY (account_id) REFERENCES account(id),
+        FOREIGN KEY (account_id) REFERENCES accounts(id),
     CONSTRAINT fk_post
-        FOREIGN KEY (post_id) REFERENCES post(id)
+        FOREIGN KEY (post_id) REFERENCES posts(id)
 );
 
-CREATE TABLE views(
+CREATE TABLE views (
     account_id INT NOT NULL,
     post_id INT NOT NULL,
 
     CONSTRAINT pk_composite_views
         PRIMARY KEY (account_id, post_id),
     CONSTRAINT fk_account_id
-        FOREIGN KEY (account_id) REFERENCES account(id),
+        FOREIGN KEY (account_id) REFERENCES accounts(id),
     CONSTRAINT fk_post
-        FOREIGN KEY (post_id) REFERENCES post(id)
+        FOREIGN KEY (post_id) REFERENCES posts(id)
 );
 
-CREATE TABLE likes(
+CREATE TABLE likes (
     account_id INT NOT NULL,
     post_id INT NOT NULL,
 
     CONSTRAINT pk_composite_likes
         PRIMARY KEY (account_id, post_id),
     CONSTRAINT fk_account_id
-        FOREIGN KEY (account_id) REFERENCES account(id),
+        FOREIGN KEY (account_id) REFERENCES accounts(id),
     CONSTRAINT fk_post
-        FOREIGN KEY (post_id) REFERENCES post(id)
+        FOREIGN KEY (post_id) REFERENCES posts(id)
 );
