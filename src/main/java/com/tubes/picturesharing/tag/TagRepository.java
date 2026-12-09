@@ -51,6 +51,25 @@ public class TagRepository implements EntityRepository<Tag> {
                 : Optional.of(tags.get(0));
     }
 
+    public List<Tag> findByPostId(int postId) {
+        String sql = """
+                SELECT
+                    t.id,
+                    t.name,
+                    t.is_active
+                FROM tags t
+                JOIN has_tag ht ON ht.tag_id = t.id
+                WHERE ht.post_id = ?
+                AND t.is_active = TRUE
+                ORDER BY LOWER(t.name) ASC
+                """;
+
+        return jdbcTemplate.query(
+                sql,
+                this::mapRowToTag,
+                postId);
+    }
+
     @Override
     public List<Tag> findAll() {
         String sql = "SELECT * FROM tags";

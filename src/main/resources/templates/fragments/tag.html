@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
-   <div th:fragment="tagObject(tag)"
+   <a   th:fragment="tagObject(tag)"
         class="tag"
-        th:text="${tag.name}"></div>
+        th:href="@{/(keyword='#' + ${tag.name})}"
+        th:text="${tag.name}"></a>
 </body>
 </html>
 
