@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${currentUser.username + ' - Admin'}"></title>
+</head>
+<body>
+<main>
+<div th:replace="~{profile/menu :: tabMenu('manage', 'admins')}"></div>
+<section>
+    <div class="forms-container">
+        <div class="form-card">
+            <form class="form-group" method="post" th:action="@{/{userId}/manage/admins/register(userId = ${currentUser.id})}" th:object="${account}">
+                <div class="form-title font-bold">
+                    <p>Register Admin Account</p>
+                </div>
+                <span th:if="${success != null}"
+                      th:classappend="${success ? 'success' : 'error'}"
+                      th:text="${success ? 'Admin account registered' : 'Admin account failed to register'}"></span>
+                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Username', 'username', 'text', 'Type your username..', true)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Email', 'email', 'text', 'Type your email..', true)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Name', 'name', 'text', 'Type your name..', true)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Password', 'password', 'password', 'Type your password..', true)}"></div>
+                <div th:replace="~{fragments/form :: inputField('sign-up', 'Confirm Password', 'confirmPassword', 'password', 'Re-type your password..', null, true)}"></div>
+                <button class="submit-btn" type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+</section>
+</main>
+</body>
+</html>

@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout :: page(~{::title}, ~{::main}, ~{})}">
+      th:replace="~{layout :: page(~{::title}, ~{::main})}">
 <head>
-    <title th:text="${currentUser.username + ' - Manage Account'}"></title>
+    <title th:text="${currentUser.username + ' - Manage My Account'}"></title>
 </head>
 <body>
 <main>
-<div th:replace="~{profile/menu :: tabMenu}"></div>
+<div th:replace="~{profile/menu :: tabMenu('manage', 'my account')}"></div>
 
 <section>
     <div class="forms-container">
         <div class="form-card">
             <form class="form-group" method="post" th:object="${account}"
-                  th:action="@{/{userId}/manage/account/update(userId=${account.id})}"
+                  th:action="@{/{userId}/manage/my-account/update(userId=${account.id})}"
                   enctype="multipart/form-data">
                 <div class="form-title font-bold">
                     <p>Your Account</p>
                 </div>
+                <span th:if="${success != null}"
+                     th:classappend="${success ? 'success' : 'error'}"
+                     th:text="${success ? 'Account updated' : 'Account failed to update'}"></span>
 
                 <div th:replace="~{fragments/form :: imageInputField('update', 'Profile Picture', 'image', ${account.urlPfp}, false)}"></div>
                 <div th:replace="~{fragments/form :: objectInputField('update', 'Username', 'username', 'text', 'Type your new username..', true)}"></div>
@@ -24,9 +27,8 @@
                 <div th:replace="~{fragments/form :: objectInputField('update', 'Name', 'name', 'text', 'Type your new name..', true)}"></div>
 
                 <div th:replace="~{fragments/form :: inputField('update', 'Password', 'password', 'password', 'Leave blank to keep your current password..', null, false)}"></div>
-                <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
-
                 <div th:replace="~{fragments/form :: inputField('update', 'Confirm Password', 'confirmPassword', 'password', 'Re-type your new password..', null, false)}"></div>
+                <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
 
                 <button class="submit-btn" type="submit">Update</button>
             </form>

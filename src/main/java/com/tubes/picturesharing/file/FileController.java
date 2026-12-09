@@ -1,7 +1,7 @@
 package com.tubes.picturesharing.file;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.UrlResource;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -9,28 +9,23 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import java.net.MalformedURLException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
 @Controller
 public class FileController {
 
-    @GetMapping("/uploads/{folder}/{filename:.+}")
+    @Autowired
+    private FileService fileService;
+
+    @GetMapping("/uploads/{folder}/{image:.+}")
     @ResponseBody
-    public ResponseEntity<Resource> serveImage(
+    public ResponseEntity<Resource> serveFile(
             @PathVariable String folder,
-            @PathVariable String filename
-    ) throws MalformedURLException {
-        Path file = Paths.get("uploads", folder, filename).normalize();
-        Resource resource = new UrlResource(file.toUri());
+            @PathVariable String image
+    ) {
+        Resource file = fileService.loadImageAsResource(folder, image);
 
-        if (!resource.exists() || !resource.isReadable()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok()
+        if (file == null) return ResponseEntity.notFound().build();
+        else return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType("image/webp"))
-                .body(resource);
+                .body(file);
     }
 }
