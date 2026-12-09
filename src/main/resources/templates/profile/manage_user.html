@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${currentUser.username + ' - Manage Accounts'}"></title>
+</head>
+<body>
+<main>
+<div th:replace="~{profile/menu :: tabMenu('manage', 'users')}"></div>
+<section>
+    <div class="form-title font-bold">
+        <p>Manage User Accounts</p>
+    </div>
+    <form th:action="@{/{userId}/manage/users(userId = ${currentUser.id})}" method="get" class="search-bar">
+        <input type="text" name="query" th:value="${query}" placeholder="Search...">
+        <button type="submit" aria-label="Search">
+            <img th:src="@{/images/icons/search.svg}">
+        </button>
+    </form>
+    <div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <div class="success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="account-list">
+        <div class="card">
+            <div class="account-card">
+                <span>ID</span>
+                <span>Avatar</span>
+                <span>Username</span>
+                <span>Name</span>
+            </div>
+
+            <div>
+                <button type="button" class="submit-btn">Action</button>
+            </div>
+        </div>
+
+        <th:block th:each="userInstance : ${userList.getContent()}">
+            <th:block th:if="${currentUser.id != userInstance.id}">
+                <div class="card">
+                    <div th:replace="~{fragments/card :: accountCard(${userInstance})}"></div>
+                    <form method="post"
+                          th:action="@{/{userId}/manage/users/{targetId}/toggle(userId=${currentUser.id}, targetId=${userInstance.id})}"
+                          th:data-confirm="${userInstance.active}
+                              ? 'Are you sure you want to deactivate @' + ${userInstance.username} + '?'
+                              : 'Are you sure you want to reactivate @' + ${userInstance.username} + '?'"
+                          onsubmit="return confirm(this.dataset.confirm);">
+                        <input type="hidden" name="page" th:value="${userList.getCurrentPage()}">
+                        <input type="hidden" name="query" th:value="${query}">
+
+                        <button type="submit"
+                                th:text="${userInstance.active} ? 'Deactivate' : 'Reactivate'"
+                                th:class="${userInstance.active} ? 'delete-btn' : 'add-btn'">
+                        </button>
+                    </form>
+                </div>
+            </th:block>
+        </th:block>
+
+        <div th:if="${#lists.isEmpty(userList.getContent())}" class="card">
+            No accounts found.
+        </div>
+    </div>
+</section>
+<section id="pagination">
+    <div th:replace="~{fragments/layout :: pagination(@{/{userId}/manage/users(userId=${currentUser.id})}, ${userList}, ${query})}"></div>
+</section>
+</main>
+</body>
+</html>

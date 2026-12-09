@@ -13,3 +13,15 @@ if (dropdownTrigger) {
         }
     });
 }
+
+function previewImage(input) {
+    const preview = input.parentElement.querySelector('.image-preview');
+    const file = input.files && input.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.onload =  () => URL.revokeObjectURL(preview.src);
+    } else {
+        preview.src = preview.dataset.originalSrc;
+    }
+}

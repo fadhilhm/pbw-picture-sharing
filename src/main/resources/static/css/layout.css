@@ -56,7 +56,7 @@ main {
 
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
 }
 
@@ -86,8 +86,10 @@ a:active {
 
 .search-bar {
     display: flex;
+    width: fit-content;
     align-items: center;
     background-color: white;
+    border: 1px solid var(--primary-bg-color);
     border-radius: 1rem;
     padding: 0.5rem 0.8rem;
     gap: 0.5rem
@@ -133,9 +135,42 @@ a:active {
 
 .container {
     display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+section {
+    display: flex;
     flex-direction: column;
     width: 100%;
     padding: 2rem 4rem;
     gap: 1rem;
     background-color: white;
+}
+
+.card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border: 1px solid var(--primary-bg-color);
+    padding: 0.5rem 1rem;
+}
+
+#pagination {
+    align-items: center;
+}
+
+.pagination {
+    display: flex;
+    width: fit-content;
+    border: 1px solid var(--primary-bg-color);
+}
+
+.pagination span {
+    padding: 0.5rem 1rem;
+}
+
+.pagination .active {
+    background-color: var(--primary-bg-color);
 }

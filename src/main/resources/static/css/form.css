@@ -1,19 +1,18 @@
 .forms-container {
     display: flex;
-    gap: 1.5rem;
+    gap: 12rem;
     justify-content: center;
     width: 100%;
 }
 
 .form-card {
-    width: 25%;
+    width: 100%;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    padding: 1.5rem;
     background: white;
     border-radius: 0.5rem;
 }
@@ -41,6 +40,59 @@
     border-radius: 0.5rem;
 }
 
+.add-btn {
+    background: green;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+}
+
 .error {
     color: red;
+}
+
+.success {
+    color: green;
+}
+
+input[disabled] {
+    color: black;
+    border: 1px solid darkgrey;
+}
+
+.field input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid black;
+    color: #374151;
+    cursor: pointer;
+}
+
+.field input[type="file"]::file-selector-button {
+    padding: 0.25rem 0.5rem;
+    background-color: white;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+
+}
+
+.field input[type="file"]::file-selector-button:hover {
+    background-color: lightgrey;
+}
+
+.field .image-preview {
+    width: 12rem;
+    height: 12rem;
+    border-radius: 50%;
+    object-fit: cover;
 }

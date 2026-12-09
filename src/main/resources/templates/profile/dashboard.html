@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${currentUser.username + ' - Dashboard'}"></title>
+</head>
+<body>
+<main>
+    <div th:replace="~{profile/menu :: tabMenu('dashboard', null)}"></div>
+
+    <section>
+    </section>
+</main>
+</body>
+</html>

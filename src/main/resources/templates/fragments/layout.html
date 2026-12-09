@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="pagination(url, pageResult, query)"
+     class="pagination"
+     th:if="${pageResult.totalPages > 1}">
+
+    <span th:if="${pageResult.hasPrevious()}">
+        <a th:href="@{${url}(page=${pageResult.currentPage - 1}, query=${query})}">
+            &laquo; Prev
+        </a>
+    </span>
+
+    <th:block th:each="pageNum : ${#numbers.sequence(1, pageResult.totalPages)}">
+        <span th:classappend="${pageNum == pageResult.currentPage} ? 'active'">
+            <a th:href="@{${url}(page=${pageNum}, query=${query})}"
+               th:text="${pageNum}">
+            </a>
+        </span>
+    </th:block>
+
+    <span th:if="${pageResult.hasNext()}">
+        <a th:href="@{${url}(page=${pageResult.currentPage + 1}, query=${query})}">
+            Next &raquo;
+        </a>
+    </span>
+</div>
+</body>
+</html>
