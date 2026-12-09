@@ -7,13 +7,14 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
+import com.tubes.picturesharing.account.Account;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class Comment {
     private int id;
-    private int accountId;
+    private Account poster;
     private int postId;
 
     @NotBlank

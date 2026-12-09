@@ -12,19 +12,22 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.List;
 import java.util.Optional;
+import com.tubes.picturesharing.account.AccountRepository;
 
 @Repository
 public class CommentRepository implements EntityRepository<Comment> {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    @Autowired 
+    private AccountRepository accountRepository;
+
     public RowMapper<Comment> rowMapper = (rs, rowNum) -> {
         Comment comment = new Comment();
-
         Timestamp createdAt = rs.getTimestamp("created_at");
 
         comment.setId(rs.getInt("id"));
-        comment.setAccountId(rs.getInt("account_id"));
+        comment.setPoster(accountRepository.findById(rs.getInt("account_id")).orElse(null));
         comment.setPostId(rs.getInt("post_id"));
         comment.setText(rs.getString("comment"));
         comment.setCreatedAt(createdAt == null ? null : createdAt.toInstant());
@@ -45,7 +48,7 @@ public class CommentRepository implements EntityRepository<Comment> {
                 """;
 
         Integer generatedId = jdbcTemplate.queryForObject(sql, Integer.class,
-                newComment.getAccountId(),
+                newComment.getPoster().getId(),
                 newComment.getPostId(),
                 newComment.getText(),
                 Timestamp.from(newComment.getCreatedAt())
@@ -136,7 +139,7 @@ public class CommentRepository implements EntityRepository<Comment> {
                 """;
 
         return jdbcTemplate.update(sql,
-                updatedComment.getAccountId(),
+                updatedComment.getPoster().getId(),
                 updatedComment.getPostId(),
                 updatedComment.getText(),
                 Timestamp.from(updatedComment.getCreatedAt()),

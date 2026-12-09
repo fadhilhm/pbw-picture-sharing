@@ -1,6 +1,8 @@
 package com.tubes.picturesharing.comment;
 
 import com.tubes.picturesharing.PageResult;
+import com.tubes.picturesharing.account.Account;
+
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -12,7 +14,6 @@ public class CommentService {
 
     private final CommentRepository commentRepository;
 
-    // (Constructor injection) CommentRepository is provided by Spring
     public CommentService(CommentRepository commentRepository) {
         this.commentRepository = commentRepository;
     }
@@ -22,11 +23,12 @@ public class CommentService {
         PageResult<CommentView> result = PageResult.of(page, COMMENTS_PER_PAGE, total);
 
         return result.withContent(
-            // fixes out of range pages
+            // (fixes out of range pages)
             commentRepository.findByPostId(postId, result.getLimit(), result.getOffset(), newestFirst));
     }
 
-    public PageResult<CommentView> getReceivedComments(int accountId, int page, boolean newestFirst) {
+    public PageResult<CommentView> getReceivedComments(Account poster, int page, boolean newestFirst) {
+        int accountId = poster.getId();
         int total = commentRepository.countReceivedByAccountId(accountId);
         PageResult<CommentView> result = PageResult.of(page, COMMENTS_PER_PAGE, total);
 
@@ -34,7 +36,7 @@ public class CommentService {
                 commentRepository.findReceivedByAccountId(accountId, result.getLimit(), result.getOffset(), newestFirst));
     }
 
-    public Comment addComment(int accountId, int postId, String text) {
+    public Comment addComment(Account poster, int postId, String text) {
         if (text == null || text.isBlank()) {
             throw new IllegalArgumentException("Comment cannot be empty");
         }
@@ -44,7 +46,7 @@ public class CommentService {
             throw new IllegalArgumentException("Comment cannot be longer than " + MAX_COMMENT_LENGTH + " characters");
         }
 
-        Comment comment = new Comment(0, accountId, postId, trimmed, Instant.now());
+        Comment comment = new Comment(0, poster, postId, trimmed, Instant.now());
         return commentRepository.save(comment);
     }
 }
