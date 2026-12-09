@@ -16,6 +16,19 @@
             </th:block>
         </div>
     </section>
+    <section>
+        <div class="dropdown">
+            <button id="menu-btn">Options</button>
+            <div id="menu-list" class="menu">
+                <p>Newest</p>
+            </div>
+        </div>
+        <div class="post-container">
+            <th:block th:each="post : ${posts}">
+                <div th:replace="~{fragments/post :: card-view(${post})}"></div>
+            </th:block>
+        </div>
+    </section>
 </main>
 </body>
 </html>

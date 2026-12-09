@@ -1,0 +1,70 @@
+.post{
+    text-align: center;
+    display: inline-block;
+    width:240px;
+    height:349px;
+    padding: 20px;
+    box-sizing:border-box;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    margin: 10px;
+
+    .postImage{
+        padding:0;
+        margin:0;
+        width: 192px;
+        height: 192px;
+        box-sizing:border-box;
+    }
+
+    .profilePicture{
+        padding:0px;
+        margin:0px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        box-sizing:border-box
+    }
+
+    .post-header{
+        display:flex;
+        align-items: center;
+        justify-content: space-between;
+        gap:10px;
+    }
+    .heart-btn{
+        position:relative;
+        width: 29px;
+        height: 29px;
+        background-color: transparent;
+        background-size:contain;
+        background-repeat:no-repeat;
+        background-position:center;
+        border:none;
+        cursor:pointer;
+        background-image:url(../images/icons/heart-unliked.png);
+        padding: 0;
+    }
+
+    .heart-btn.is-liked{
+        background-image:url(../images/icons/heart-liked.png);
+    }
+    span{
+        color:darkgray;
+    }
+    h2{
+        text-align: left;
+        font-size: 16px;
+        margin: 10px 0;
+        height:58px;
+        overflow-x:hidden;
+        overflow-y:hidden;
+    }
+    .post-user{
+        display:flex;
+        align-items:center;
+        text-align:left;
+        justify-content: flex-start;
+        gap:10px;
+    }
+}
