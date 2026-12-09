@@ -3,6 +3,8 @@
     background-color: lightgray;
     width: fit-content;
     padding: 0.5rem;
+    text-decoration: none;
+    color: black;
 }
 
 .tag-container{
