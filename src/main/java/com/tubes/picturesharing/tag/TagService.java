@@ -76,4 +76,10 @@ public class TagService {
         return normalized;
     }
 
+    //Get tags by post id
+    //retrives all active tags attached to a specific post.
+    public List<Tag> getTagsByPostId(int postId){
+        return tagRepository.findByPostId(postId);
+    }
+
 }
