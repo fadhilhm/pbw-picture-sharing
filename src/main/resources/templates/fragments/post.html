@@ -5,7 +5,7 @@
         <!-- <link rel="stylesheet" href="../../static/css/post.css"> -->
     </head>
     <body>
-        <div th:fragment="card-view" class="post">
+        <div th:fragment="card-view(post, account)" class="post">
             <img th:src="${post.urlImage}" alt="Post image" />
             <div class="post-header">
             <h2 th:text="${post.title}"></h2>

@@ -120,7 +120,7 @@ public class PostController {
         return "redirect:" + (referer != null ? referer : "/home");
     }
 
-    @GetMapping("/accounts/{accountId}/posts")
+    @GetMapping("/{accountId}/posts")
     public String listPostsByAccount(@PathVariable("accountId") int accountId, Model model) {
         Account user = (Account) model.getAttribute("currentUser");
         if(user==null){
