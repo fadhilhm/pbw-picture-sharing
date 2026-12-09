@@ -1,6 +1,7 @@
 package com.tubes.picturesharing;
 
 import com.tubes.picturesharing.account.Account;
+import com.tubes.picturesharing.post.PostService;
 import com.tubes.picturesharing.tag.Tag;
 import com.tubes.picturesharing.tag.TagService;
 import jakarta.servlet.http.HttpSession;
@@ -20,6 +21,9 @@ public class HomeController {
 
     @Autowired
     private TagService tagService;
+
+    @Autowired
+    private PostService postService;
 
     @ModelAttribute("keyword")
     public String globalKeyword(@RequestParam(required = false) String keyword) {
@@ -41,7 +45,19 @@ public class HomeController {
         System.out.println(loggedInUser);
         model.addAttribute("popularTags", popularTags);
         model.addAttribute("keyword", keyword);
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            model.addAttribute("posts", postService.findByKeyword(keyword));
+        } else {
+            model.addAttribute("posts", postService.findAll());
+        }
+
+        
+        
+
+
         return "home";
+
+        
     }
 
     @GetMapping("/error")

@@ -18,15 +18,6 @@ public class PostController {
     @Autowired
     private PostService postService;
 
-    @GetMapping("/home")
-    public String listPosts(@RequestParam (value="keyword", required=false) String keyword, Model model){
-        if (keyword != null && !keyword.trim().isEmpty()) {
-            model.addAttribute("posts", postService.findByKeyword(keyword));
-        } else {
-            model.addAttribute("posts", postService.findAll());
-        }
-        return "index";
-    }
 
     @GetMapping ("/posts/{id}")
     public String viewPost(@PathVariable ("id") int id, Model model){
@@ -37,7 +28,7 @@ public class PostController {
         }
         Post post=postService.findById(id);
         model.addAttribute("post",post);
-        return "posts/view";
+        return "viewpost";
     }
 
     @GetMapping ("/posts/new")
@@ -70,7 +61,7 @@ public class PostController {
             return "redirect:/login";
         }
         Post post=postService.findById(id);
-        if(post.getAccountId()!=user.getId()){
+        if(post.getAccount().getId()!=user.getId()){
             return "redirect:/home";
         }
         model.addAttribute("post", post);
@@ -87,7 +78,7 @@ public class PostController {
             return "redirect:/login";
         }
         Post oldPost=postService.findById(id);
-        if(oldPost.getAccountId()!=user.getId()){
+        if(oldPost.getAccount().getId()!=user.getId()){
             return "redirect:/home";
         }
         postService.updatePost(oldPost, updatedPost, image);
@@ -101,7 +92,7 @@ public class PostController {
             return "redirect:/login";
         }
         Post post=postService.findById(id);
-        if(post.getAccountId()!=user.getId()){
+        if(post.getAccount().getId()!=user.getId()){
             return "redirect:/home";
         }
         postService.deletePost(post);
@@ -128,15 +119,5 @@ public class PostController {
         }
         model.addAttribute("posts", postService.findByAccountId(accountId));
         return "accounts/posts";
-    }
-
-    @GetMapping("/my-posts")
-    public String listMyPosts(Model model) {
-        Account user = (Account) model.getAttribute("currentUser");
-        if (user == null) {
-            return "redirect:/login";
-        }
-        model.addAttribute("posts", postService.findByAccountId(user.getId()));
-        return "posts/my-posts"; 
     }
 }

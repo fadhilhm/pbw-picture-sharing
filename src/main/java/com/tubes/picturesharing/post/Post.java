@@ -1,5 +1,10 @@
 package com.tubes.picturesharing.post;
 import java.time.Instant;
+import java.util.List;
+
+import com.tubes.picturesharing.account.Account;
+import com.tubes.picturesharing.comment.Comment;
+import com.tubes.picturesharing.tag.Tag;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotNull;
@@ -14,7 +19,7 @@ public class Post{
     @NotNull
     private int id;
     @NotNull
-    private int accountId;
+    private Account account;
     @NotNull
     private String urlImage;
     @NotNull
@@ -25,4 +30,6 @@ public class Post{
     private String description;
     @NotNull 
     private Instant createdAt;
+    private List<Tag> tags;
+    private List<Comment> comments;
 }

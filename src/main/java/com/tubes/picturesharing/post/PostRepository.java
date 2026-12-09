@@ -10,17 +10,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import com.tubes.picturesharing.account.AccountRepository;
 
 @Repository
 public class PostRepository implements EntityRepository<Post> {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    @Autowired
+    private AccountRepository accountRepository;
+
     @Transactional
     @Override
     public Post save(Post post) {
         String sql = "INSERT INTO posts (account_id, url_image, title, description, created_at) VALUES (?, ?, ?, ?, ?) RETURNING id";
-        Integer generatedId = jdbcTemplate.queryForObject(sql, Integer.class, post.getAccountId(), post.getUrlImage(), post.getTitle(), post.getDescription(), post.getCreatedAt());
+        Integer generatedId = jdbcTemplate.queryForObject(sql, Integer.class, post.getAccount().getId(), post.getUrlImage(), post.getTitle(), post.getDescription(), post.getCreatedAt());
         if (generatedId != null)
             post.setId(generatedId);
         return post;
@@ -58,7 +62,7 @@ public class PostRepository implements EntityRepository<Post> {
     public int update(Post updatedPost) {
         String sql="UPDATE posts SET account_id = ?, url_image = ?, title = ?, description = ?, created_at = ? WHERE id = ?";
         return jdbcTemplate.update(sql,
-                updatedPost.getAccountId(),
+                updatedPost.getAccount().getId(),
                 updatedPost.getUrlImage(),
                 updatedPost.getTitle(),
                 updatedPost.getDescription(),
@@ -75,14 +79,15 @@ public class PostRepository implements EntityRepository<Post> {
     }
 
     private Post mapRowToPost(ResultSet rs,int rowNum) throws SQLException {
-        return new Post(
-                rs.getInt("id"),
-                rs.getInt("account_id"),
-                rs.getString("url_image"),
-                rs.getString("title"),
-                rs.getString("description"),
-                rs.getTimestamp("created_at").toInstant()
-        );
+        Post post=new Post();
+        post.setId(rs.getInt("id"));
+        post.setAccount(accountRepository.findById(rs.getInt("account_id")).orElse(null));
+
+        post.setUrlImage(rs.getString("url_image"));
+        post.setTitle(rs.getString("title"));
+        post.setDescription(rs.getString("description"));
+        post.setCreatedAt(rs.getTimestamp("created_at").toInstant());
+        return post;
     }
 
     public boolean postLikedByUser(int postId, int accountId){
@@ -104,9 +109,11 @@ public class PostRepository implements EntityRepository<Post> {
     }
 
     public int getCommentCount(int postId){
-        String sql= "SELECT COUNT(*) FROM comments WHERE post_id = ?";
-        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, postId);
-        return count!=null ? count:0;
+        Post post = findById(postId).orElse(null);
+        if(post.getComments() == null){
+            return 0;
+        }
+        return post.getComments().size();
     }
 
     public void recordView(int postId, int accountId){

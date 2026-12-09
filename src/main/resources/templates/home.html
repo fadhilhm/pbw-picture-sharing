@@ -25,7 +25,7 @@
         </div>
         <div class="post-container">
             <th:block th:each="post : ${posts}">
-                <div th:replace="~{fragments/post :: card-view(${post}, ${post.account})}"></div>
+                <div th:replace="~{fragments/post :: card-view(${post})}"></div>
             </th:block>
         </div>
     </section>

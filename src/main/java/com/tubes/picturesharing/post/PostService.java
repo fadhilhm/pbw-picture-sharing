@@ -19,7 +19,7 @@ public class PostService {
     private FileService fileService;
 
     public Post createPost(Post newPost,Account currentUser, MultipartFile image){
-        newPost.setAccountId(currentUser.getId());
+        newPost.setAccount(currentUser);
         newPost.setCreatedAt(Instant.now());
         String newUrlImage = fileService.saveImage(newPost, image, "posts");
         newPost.setUrlImage(newUrlImage);
