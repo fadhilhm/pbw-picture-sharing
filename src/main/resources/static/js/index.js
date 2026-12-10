@@ -20,8 +20,16 @@ function previewImage(input) {
 
     if (file) {
         preview.src = URL.createObjectURL(file);
-        preview.onload =  () => URL.revokeObjectURL(preview.src);
-    } else {
+        preview.hidden = false;
+        preview.onload = () => {
+            URL.revokeObjectURL(preview.src);
+            preview.onload = null;
+        };
+    } else if (preview.dataset.originalSrc) {
         preview.src = preview.dataset.originalSrc;
+        preview.hidden = false;
+    } else {
+        preview.removeAttribute('src');
+        preview.hidden = true;
     }
 }

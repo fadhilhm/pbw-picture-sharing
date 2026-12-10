@@ -33,7 +33,8 @@
            onchange="previewImage(this)">
     <img class="image-preview"
          th:src="${currentUrl}"
-         th:data-original-src="${currentUrl}"
+         th:data-original-src="${currentUrl ?: ''}"
+         th:hidden="${#strings.isEmpty(currentUrl)}"
          alt="Image preview">
 </div>
 

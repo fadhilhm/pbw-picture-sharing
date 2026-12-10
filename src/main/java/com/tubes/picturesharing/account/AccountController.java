@@ -95,15 +95,6 @@ public class AccountController {
     }
 
     @RequiredSelf
-    @GetMapping("/{userId}/posts")
-    public String showUserPosts(
-            @PathVariable Integer userId,
-            Model model
-    ) {
-        return "profile/posts";
-    }
-
-    @RequiredSelf
     @GetMapping("/{userId}/reactions")
     public String showUserReactions(
             @PathVariable Integer userId,

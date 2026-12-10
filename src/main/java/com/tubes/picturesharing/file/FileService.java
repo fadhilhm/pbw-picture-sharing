@@ -66,7 +66,7 @@ public class    FileService {
             Path uploadDirectory = Paths.get(UPLOAD_DIR, folder);
             Files.createDirectories(uploadDirectory);
 
-            String fileName = post.getId() + "_" + UUID.randomUUID() + ".webp";
+            String fileName = post.getAccount().getId() + "_" + post.getId() + "_" + UUID.randomUUID() + ".webp";
             Path targetPath = uploadDirectory.resolve(fileName);
 
             boolean writerFound = ImageIO.write(bufferedImage, "webp", targetPath.toFile());

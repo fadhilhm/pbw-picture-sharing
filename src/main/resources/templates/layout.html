@@ -26,13 +26,16 @@
             </button>
         </form>
 
-        <button class="create-btn navbar-item">
+        <a th:href="@{/posts/new}"
+           class="create-btn navbar-item">
             <img th:src="@{/images/icons/add_post.svg}" alt="Create a Post">
-        </button>
+        </a>
 
-        <button th:if="${currentUser != null && 'admin'.equals(currentUser.getRole())}" class="create-btn navbar-item">
+        <a th:if="${currentUser != null && 'admin'.equals(currentUser.role)}"
+           th:href="@{/{id}/manage/tags(id=${currentUser.id})}"
+           class="create-btn navbar-item">
             <img th:src="@{/images/icons/add_tag.svg}" alt="Create a Tag">
-        </button>
+        </a>
 
         <div class="dropdown-container">
             <!-- Not Logged In -->

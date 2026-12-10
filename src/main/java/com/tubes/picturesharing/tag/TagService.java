@@ -81,5 +81,4 @@ public class TagService {
     public List<Tag> getTagsByPostId(int postId){
         return tagRepository.findByPostId(postId);
     }
-
 }

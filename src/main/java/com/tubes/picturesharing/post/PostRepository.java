@@ -2,6 +2,7 @@ package com.tubes.picturesharing.post;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,8 +24,18 @@ public class PostRepository implements EntityRepository<Post> {
     @Transactional
     @Override
     public Post save(Post post) {
-        String sql = "INSERT INTO posts (account_id, url_image, title, description, created_at) VALUES (?, ?, ?, ?, ?) RETURNING id";
-        Integer generatedId = jdbcTemplate.queryForObject(sql, Integer.class, post.getAccount().getId(), post.getUrlImage(), post.getTitle(), post.getDescription(), post.getCreatedAt());
+        String sql = """
+        INSERT INTO posts (account_id, url_image, title, description, created_at) 
+        VALUES (?, ?, ?, ?, ?) 
+        RETURNING id
+        """;
+        Integer generatedId = jdbcTemplate.queryForObject(sql,
+                Integer.class,
+                post.getAccount().getId(),
+                post.getUrlImage(),
+                post.getTitle(),
+                post.getDescription(), Timestamp.from(post.getCreatedAt())
+        );
         if (generatedId != null)
             post.setId(generatedId);
         return post;
@@ -66,7 +77,7 @@ public class PostRepository implements EntityRepository<Post> {
                 updatedPost.getUrlImage(),
                 updatedPost.getTitle(),
                 updatedPost.getDescription(),
-                updatedPost.getCreatedAt(),
+                Timestamp.from(updatedPost.getCreatedAt()),
                 updatedPost.getId()
         );
     }

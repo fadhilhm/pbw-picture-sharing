@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head>
+    <title>Create Post</title>
+</head>
+<body>
+<main>
+    <section>
+        <div class="forms-container">
+            <div class="form-card">
+                <div th:fragment="post-form" class="post-form">
+                    <form class="form-group" th:action="@{/posts}" th:object="${post}" method="post" enctype="multipart/form-data">
+                        <div th:replace="~{fragments/form :: imageInputField('post', 'Image', 'image', ${post.urlImage}, true)}"></div>
+                        <div th:replace="~{fragments/form :: objectInputField('post', 'Title', 'title', 'text', 'Type your title', true)}"></div>
+                        <div class="field font-normal">
+                            <label for="description">Description:</label>
+                            <textarea id="description" name="description" th:field="*{description}" placeholder="Type your description"></textarea>
+                        </div>
+                        <button class="submit-btn" type="submit">Create Post</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>
