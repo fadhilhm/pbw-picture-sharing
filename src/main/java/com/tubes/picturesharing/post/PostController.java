@@ -35,7 +35,7 @@ public class PostController {
     public String createPost(Model model){
         Account user= (Account) model.getAttribute("currentUser");
         if(user==null){
-            return "redirect:/login";
+            return "redirect:/authenticate";
         }
         model.addAttribute("post",new Post());
         return "posts/create";
@@ -47,7 +47,7 @@ public class PostController {
                                 Model model){
         Account user= (Account) model.getAttribute("currentUser");
         if(user==null){
-            return "redirect:/login";
+            return "redirect:/authentication";
 
         }
         postService.createPost(newPost, user, image);
@@ -58,7 +58,7 @@ public class PostController {
     public String editPost(@PathVariable("id") int id, Model model){
         Account user= (Account) model.getAttribute("currentUser");
         if(user==null){
-            return "redirect:/login";
+            return "redirect:/authenticate";
         }
         Post post=postService.findById(id);
         if(post.getAccount().getId()!=user.getId()){
@@ -75,7 +75,7 @@ public class PostController {
                              Model model){
         Account user= (Account) model.getAttribute("currentUser");
         if(user==null){
-            return "redirect:/login";
+            return "redirect:/authenticate";
         }
         Post oldPost=postService.findById(id);
         if(oldPost.getAccount().getId()!=user.getId()){
@@ -89,7 +89,7 @@ public class PostController {
     public String deletePost(@PathVariable("id") int id, Model model){
         Account user= (Account) model.getAttribute("currentUser");
         if(user==null){
-            return "redirect:/login";
+            return "redirect:/authentication";
         }
         Post post=postService.findById(id);
         if(post.getAccount().getId()!=user.getId()){
@@ -105,7 +105,7 @@ public class PostController {
                             @RequestHeader (value="Referer",required=false) String referer){
         Account user= (Account) model.getAttribute("currentUser");
         if(user==null){
-            return "redirect:/login";
+            return "redirect:/authenticate";
         }
         postService.toggleLike(id,user);
         return "redirect:" + (referer != null ? referer : "/home");
@@ -115,7 +115,7 @@ public class PostController {
     public String listPostsByAccount(@PathVariable("accountId") int accountId, Model model) {
         Account user = (Account) model.getAttribute("currentUser");
         if(user==null){
-            return "redirect:/login";
+            return "redirect:/authenticate";
         }
         model.addAttribute("posts", postService.findByAccountId(accountId));
         return "accounts/posts";
