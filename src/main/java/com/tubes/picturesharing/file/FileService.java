@@ -19,6 +19,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.UUID;
 
+// src 1: https://medium.com/@dulanjayasandaruwan1998/uploading-images-in-a-spring-boot-project-a-step-by-step-guide-8a55248ea520
+// src 2: https://github.com/sejda-pdf/webp-imageio
+
 @Service
 public class    FileService {
 
@@ -31,9 +34,6 @@ public class    FileService {
 
         try {
             BufferedImage bufferedImage = ImageIO.read(image.getInputStream());
-            if (bufferedImage == null) {
-                throw new IllegalArgumentException("Unsupported or corrupted image file");
-            }
 
             Path uploadDirectory = Paths.get(UPLOAD_DIR, folder);
             Files.createDirectories(uploadDirectory);
@@ -41,10 +41,7 @@ public class    FileService {
             String fileName = uploader.getId() + "_" + UUID.randomUUID() + ".webp";
             Path targetPath = uploadDirectory.resolve(fileName);
 
-            boolean writerFound = ImageIO.write(bufferedImage, "webp", targetPath.toFile());
-            if (!writerFound) {
-                throw new IOException("No WebP ImageWriter found");
-            }
+            ImageIO.write(bufferedImage, "webp", targetPath.toFile());
 
             return "/" + UPLOAD_DIR + "/" + folder + "/" + fileName;
         } catch (IOException e) {
@@ -59,9 +56,6 @@ public class    FileService {
 
         try {
             BufferedImage bufferedImage = ImageIO.read(image.getInputStream());
-            if (bufferedImage == null) {
-                throw new IllegalArgumentException("Unsupported or corrupted image file");
-            }
 
             Path uploadDirectory = Paths.get(UPLOAD_DIR, folder);
             Files.createDirectories(uploadDirectory);
@@ -69,10 +63,7 @@ public class    FileService {
             String fileName = post.getAccount().getId() + "_" + post.getId() + "_" + UUID.randomUUID() + ".webp";
             Path targetPath = uploadDirectory.resolve(fileName);
 
-            boolean writerFound = ImageIO.write(bufferedImage, "webp", targetPath.toFile());
-            if (!writerFound) {
-                throw new IOException("No WebP ImageWriter found");
-            }
+            ImageIO.write(bufferedImage, "webp", targetPath.toFile());
 
             return "/" + UPLOAD_DIR + "/" + folder + "/" + fileName;
         } catch (IOException e) {

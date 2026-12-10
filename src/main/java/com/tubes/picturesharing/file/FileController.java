@@ -17,7 +17,7 @@ public class FileController {
 
     @GetMapping("/uploads/{folder}/{image:.+}")
     @ResponseBody
-    public ResponseEntity<Resource> serveFile(
+    public ResponseEntity<Resource> serveImage(
             @PathVariable String folder,
             @PathVariable String image
     ) {
@@ -25,7 +25,6 @@ public class FileController {
 
         if (file == null) return ResponseEntity.notFound().build();
         else return ResponseEntity.ok()
-                .contentType(MediaType.parseMediaType("image/webp"))
                 .body(file);
     }
 }

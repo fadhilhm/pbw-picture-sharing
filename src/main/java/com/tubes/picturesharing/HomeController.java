@@ -1,6 +1,7 @@
 package com.tubes.picturesharing;
 
 import com.tubes.picturesharing.account.Account;
+import com.tubes.picturesharing.post.Post;
 import com.tubes.picturesharing.post.PostService;
 import com.tubes.picturesharing.tag.Tag;
 import com.tubes.picturesharing.tag.TagService;
@@ -33,31 +34,15 @@ public class HomeController {
     @GetMapping({"/", "/home"})
     public String showHomePage(
             @RequestParam(required = false) String keyword,
-            HttpSession session,
+            @RequestParam(defaultValue = "1") Integer page,
             Model model) {
+        PageResult<Post> posts = postService.find(keyword, page, 15);
 
-        Account loggedInUser = (Account) session.getAttribute("loggedInUser");
-
-        if (loggedInUser != null) {
-            model.addAttribute("currentUser", loggedInUser);
-        }
-        List<Tag> popularTags = tagService.getPopularTags();
-        System.out.println(loggedInUser);
-        model.addAttribute("popularTags", popularTags);
+        model.addAttribute("popularTags", tagService.getPopularTags());
         model.addAttribute("keyword", keyword);
-        if (keyword != null && !keyword.trim().isEmpty()) {
-            model.addAttribute("posts", postService.findByKeyword(keyword));
-        } else {
-            model.addAttribute("posts", postService.findAll());
-        }
-
-        
-        
-
+        model.addAttribute("posts", posts);
 
         return "home";
-
-        
     }
 
     @GetMapping("/error")

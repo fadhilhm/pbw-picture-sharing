@@ -3,7 +3,6 @@ package com.tubes.picturesharing.account;
 import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.file.FileService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.BindingResult;
@@ -130,7 +129,7 @@ public class AccountService {
         return account != null;
     }
 
-    public PageResult<Account> getUsers(String query, int page, int limit) {
+    public PageResult<Account> findUsers(String query, int page, int limit) {
         int totalItems = accountRepository.countWithRole(query, "user");
         PageResult<Account> pageResult = PageResult.of(page, limit, totalItems);
 

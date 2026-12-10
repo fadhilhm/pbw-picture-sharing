@@ -2,7 +2,9 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
 <div th:fragment="card-view(post)" class="post">
-    <img th:src="${post.urlImage}" alt="Post image" class="postImage"/>
+    <a th:href="@{/posts/{id}(id=${post.id})}">
+        <img th:src="${post.urlImage}" alt="Post image" class="postImage"/>
+    </a>
     <div class="post-header">
         <h2 th:text="${post.title}"></h2>
         <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
@@ -14,12 +16,12 @@
         </form>
     </div>
     <div class="post-user">
-        <div>
-            <a>
+        <div class="user-group">
+            <a th:href="@{/(keyword='@' + ${post.account.username})}">
                 <img th:src="${post.account.urlPfp}" alt="Profile picture" class="profilePicture"/>
             </a>
+            <a th:href="@{/(keyword='@' + ${post.account.username})}" th:text="${post.account.username}"></a>
         </div>
-        <a th:href="@{/(keyword='@' + ${post.account.username})}" th:text="${post.account.username}"></a>
         <a th:if="${showEdit == true && currentUser != null && currentUser.id == post.account.id}"
            th:href="@{/posts/{id}/edit(id=${currentUser.id})}">Edit</a>
     </div>

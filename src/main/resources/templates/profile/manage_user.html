@@ -61,7 +61,8 @@
     </div>
 </section>
 <section id="pagination">
-    <div th:replace="~{fragments/layout :: pagination(@{/{userId}/manage/users(userId=${currentUser.id})}, ${userList}, ${query})}"></div>
+    <div th:replace="~{fragments/layout :: pagination(@{/{id}/manage/users(id=${currentUser.id}, query=${#strings.isEmpty(query) ? null : query})},
+                                                      ${userList})}"></div>
 </section>
 </main>
 </body>
