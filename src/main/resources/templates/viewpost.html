@@ -51,8 +51,15 @@
                 </div>
             </section>
             <section>
-                <!-- <h3>Comments</h3>
-                <div th:replace="~{fragments/comment :: comment-section(${post.id})}"></div> -->
+                <h3>Comments</h3>
+                <form th:if="${currentUser!=null}" class="comment-form" method="post"
+                    th:action="@{/posts/{id}/comments(id=${post.id})}">
+                    <textarea name="text" maxlength="150" placeholder="Write a comment here..." required></textarea>
+                    <button type="submit">Comment</button>
+                </form>
+                <p class="comment-error" th:if="${commentError!=null}" th:text="${commentError}"></p>
+
+                <div th:replace="~{fragments/comment :: commentList(${comments})}"></div> 
             </section>
         </main>
     </body>

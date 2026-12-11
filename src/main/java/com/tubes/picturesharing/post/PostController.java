@@ -19,6 +19,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.account.Account;
+import com.tubes.picturesharing.comment.CommentService;
+import com.tubes.picturesharing.comment.CommentView;
 import com.tubes.picturesharing.tag.Tag;
 import com.tubes.picturesharing.tag.TagService;
 
@@ -28,11 +30,14 @@ public class PostController {
     private PostService postService;
 
     @Autowired
+    private CommentService commentService;
+    
+    @Autowired
     private TagService tagService;
 
 
     @GetMapping ("/posts/{id}")
-    public String viewPost(@PathVariable ("id") int id, Model model){
+    public String viewPost(@PathVariable ("id") int id, @RequestParam(defaultValue="1") int page, Model model){
         Account user= (Account) model.getAttribute("currentUser");
 
         if(user!=null){
@@ -40,6 +45,11 @@ public class PostController {
         }
         Post post=postService.findById(id);
         model.addAttribute("post",post);
+
+        PageResult<CommentView> comments = commentService.getCommentsForPost(id, page, true);
+        model.addAttribute("comments",comments.getContent());
+        model.addAttribute("commentPage",comments);
+
         return "viewpost";
     }
 
