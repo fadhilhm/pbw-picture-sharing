@@ -11,6 +11,25 @@
         <div class="form-title font-bold">
             <p>Manage Tags</p>
         </div>
+
+        <form method="post"
+              th:object="${tag}"
+              th:action="@{/{userId}/manage/tags/create(userId=${currentUser.id})}"
+              style="margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <input type="text"
+                       th:field="*{name}"
+                       maxlength="25"
+                       placeholder="New tag name..."
+                       class="search-bar"
+                       required>
+                <button type="submit" class="submit-btn">Create</button>
+            </div>
+            <span class="error"
+                  th:if="${#fields.hasErrors('name')}"
+                  th:errors="*{name}">Error</span>
+        </form>
+
         <form th:action="@{/{userId}/manage/tags(userId = ${currentUser.id})}" method="get" class="search-bar">
             <input type="text" name="query" th:value="${query}" placeholder="Search...">
             <button type="submit" aria-label="Search">

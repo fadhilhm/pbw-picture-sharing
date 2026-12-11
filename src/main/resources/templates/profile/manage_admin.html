@@ -17,11 +17,11 @@
                 <span th:if="${success != null}"
                       th:classappend="${success ? 'success' : 'error'}"
                       th:text="${success ? 'Admin account registered' : 'Admin account failed to register'}"></span>
-                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Username', 'username', 'text', 'Type your username..', true)}"></div>
-                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Email', 'email', 'text', 'Type your email..', true)}"></div>
-                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Name', 'name', 'text', 'Type your name..', true)}"></div>
-                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Password', 'password', 'password', 'Type your password..', true)}"></div>
-                <div th:replace="~{fragments/form :: inputField('sign-up', 'Confirm Password', 'confirmPassword', 'password', 'Re-type your password..', null, true)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Username', 'username', 'text', 'Type your username..', true, 30)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Email', 'email', 'text', 'Type your email..', true, 256)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Name', 'name', 'text', 'Type your name..', true, 100)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('sign-up', 'Password', 'password', 'password', 'Type your password..', true, 256)}"></div>
+                <div th:replace="~{fragments/form :: inputField('sign-up', 'Confirm Password', 'confirmPassword', 'password', 'Re-type your password..', null, true, 256)}"></div>
                 <button class="submit-btn" type="submit">Sign Up</button>
             </form>
         </div>

@@ -89,6 +89,8 @@ public class AccountController {
             @PathVariable Integer userId,
             Model model
     ) {
+        AccountStatistic stats = accountService.findUserStatistics(userId);
+        model.addAttribute("stats", stats);
         return "profile/dashboard";
     }
 

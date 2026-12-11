@@ -503,6 +503,29 @@ INSERT INTO has_tag (post_id, tag_id) VALUES
 (191, 3), (191, 9), (192, 1), (193, 3), (194, 2), (195, 5), (195, 8),
 (196, 2), (197, 4), (197, 8), (198, 1), (198, 9), (199, 5), (200, 1), (200, 9);
 
+-- 2C. POSTS (20 additional rows for Account ID 1)
+INSERT INTO posts (account_id, url_image, title, description, created_at) VALUES
+(1, 'https://picsum.photos/id/244/800/600', 'Harbor Pelicans at Dawn', 'Seabirds perched quietly along weathered wooden pilings in soft morning light.', '2025-03-01 06:45:00'),
+(1, 'https://picsum.photos/id/247/800/600', 'Desert Cactus Under Clear Sky', 'Tall saguaro silhouettes standing against a crisp arid horizon.', '2025-03-02 09:15:00'),
+(1, 'https://picsum.photos/id/248/800/600', 'Succulent Garden Close-Up', 'Geometric rosette leaves catching warm afternoon sunlight on the patio.', '2025-03-03 14:20:00'),
+(1, 'https://picsum.photos/id/249/800/600', 'Suspension Bridge in Evening Fog', 'Steel towers rising through low coastal mist at twilight.', '2025-03-04 18:50:00'),
+(1, 'https://picsum.photos/id/250/800/600', 'Retro Instant Camera on Desk', 'Classic analog instant camera resting beside printed snapshots.', '2025-03-05 11:10:00'),
+(1, 'https://picsum.photos/id/251/800/600', 'Rolling Green Valley Mist', 'Low clouds drifting gently across terraced highland pastures.', '2025-03-06 07:30:00'),
+(1, 'https://picsum.photos/id/252/800/600', 'Minimalist Keyboard & Notebook', 'Clean mechanical keys paired with a fountain pen for morning notes.', '2025-03-07 08:40:00'),
+(1, 'https://picsum.photos/id/253/800/600', 'Sunlit Greenhouse Ferns', 'Lush indoor foliage thriving behind warm glass panes.', '2025-03-08 13:05:00'),
+(1, 'https://picsum.photos/id/254/800/600', 'Alpine Ridge Trail at Noon', 'Rocky footpath winding high above a glacial mountain basin.', '2025-03-09 12:15:00'),
+(1, 'https://picsum.photos/id/255/800/600', 'Country Road Lined with Birches', 'Quiet gravel lane framed by white bark and fresh spring leaves.', '2025-03-10 15:35:00'),
+(1, 'https://picsum.photos/id/256/800/600', 'Snow-Dusted Mountain Pass', 'Crisp morning air and bright sunlight across high-altitude peaks.', '2025-03-11 10:25:00'),
+(1, 'https://picsum.photos/id/257/800/600', 'Historic Canal Bridge Reflection', 'Stone arches mirrored in still water during early dawn.', '2025-03-12 06:55:00'),
+(1, 'https://picsum.photos/id/258/800/600', 'Seabirds Gliding Over Surf', 'Graceful coastal gulls riding sea breezes above rolling waves.', '2025-03-13 16:10:00'),
+(1, 'https://picsum.photos/id/259/800/600', 'Quiet Waterfront Pier at Sunrise', 'Pastel morning colors stretching across a calm harbor.', '2025-03-14 06:20:00'),
+(1, 'https://picsum.photos/id/260/800/600', 'Mossy Forest Creek Cascade', 'Clear woodland water tumbling over smooth river stones.', '2025-03-15 09:50:00'),
+(1, 'https://picsum.photos/id/261/800/600', 'Golden Dunes at Late Afternoon', 'Long shadows curving across wind-sculpted desert sand.', '2025-03-16 17:15:00'),
+(1, 'https://picsum.photos/id/263/800/600', 'City Avenue After Evening Rain', 'Warm streetlights shimmering across wet downtown pavement.', '2025-03-17 20:30:00'),
+(1, 'https://picsum.photos/id/264/800/600', 'Modern Glass Atrium Lines', 'Geometric steel beams framing bright afternoon sky.', '2025-03-18 14:45:00'),
+(1, 'https://picsum.photos/id/265/800/600', 'Wooden Ferry Dock in Fog', 'Minimalist pier disappearing into calm silver morning mist.', '2025-03-19 07:10:00'),
+(1, 'https://picsum.photos/id/266/800/600', 'Sunset Over Coastal Headland', 'Warm amber light glowing along rugged cliffs above the ocean.', '2025-03-20 18:05:00');
+
 -- 3B. TAGS (40 additional rows -> total 50 tags)
 INSERT INTO tags (name, is_active) VALUES
 ('landscape', TRUE),

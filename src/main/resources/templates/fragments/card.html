@@ -10,5 +10,10 @@
     <span th:text="'@' + ${account.username}"></span>
     <span th:text="${account.name}"></span>
 </div>
+
+<div th:fragment="statCard(label, value)" class="card stat-card">
+    <span class="stat-label" th:text="${label}">Label</span>
+    <strong class="stat-value" th:text="${value}">0</strong>
+</div>
 </body>
 </html>

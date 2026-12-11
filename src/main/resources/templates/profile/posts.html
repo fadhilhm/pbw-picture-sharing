@@ -9,7 +9,9 @@
     <div th:replace="~{profile/menu :: tabMenu('posts', null)}"></div>
 
     <section>
-        <h2>Your Posts</h2>
+        <div class="form-title font-bold">
+            <p>Your Posts</p>
+        </div>
         <div class="post-container">
             <th:block th:each="post : ${posts.getContent()}">
                 <div th:replace="~{fragments/post :: card-view(${post})}"></div>

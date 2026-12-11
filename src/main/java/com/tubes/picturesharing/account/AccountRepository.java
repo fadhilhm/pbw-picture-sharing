@@ -216,4 +216,36 @@ public class AccountRepository implements EntityRepository<Account> {
         Integer count = jdbcTemplate.queryForObject(sql, Integer.class, pattern, pattern, role);
         return count == null ? 0 : count;
     }
+
+    public AccountStatistic findStatisticById(int id) {
+        String sql = """
+                SELECT
+                    (SELECT COUNT(*) FROM posts WHERE account_id = ?) AS total_posts,
+                    (SELECT COUNT(*) FROM views v JOIN posts p ON v.post_id = p.id WHERE p.account_id = ?) AS total_views,
+                    (SELECT COUNT(*) FROM likes l JOIN posts p ON l.post_id = p.id WHERE p.account_id = ?) AS likes_received,
+                    (SELECT COUNT(*) FROM comments c JOIN posts p ON c.post_id = p.id WHERE p.account_id = ?) AS comments_received,
+                    (SELECT COUNT(*) FROM likes WHERE account_id = ?) AS likes_given,
+                    (SELECT t.name
+                     FROM tags t
+                     JOIN has_tag ht ON ht.tag_id = t.id
+                     JOIN posts p ON ht.post_id = p.id
+                     WHERE p.account_id = ? AND t.is_active = TRUE
+                     GROUP BY t.id, t.name
+                     ORDER BY COUNT(*) DESC, LOWER(t.name) ASC
+                     LIMIT 1) AS top_tag
+                """;
+
+        return jdbcTemplate.queryForObject(
+                sql,
+                (rs, rowNum) -> new AccountStatistic(
+                    rs.getInt("total_posts"),
+                    rs.getInt("total_views"),
+                    rs.getInt("likes_received"),
+                    rs.getInt("comments_received"),
+                    rs.getInt("likes_given"),
+                    rs.getString("top_tag")
+                ),
+                id, id, id, id, id, id
+        );
+    }
 }

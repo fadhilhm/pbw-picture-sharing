@@ -10,13 +10,11 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor 
 @Data 
 public class Tag {
-    @NotNull
     private  int id;
 
     @NotNull
     @Size(max = 25)
     private String name;
-    
-    @NotNull
+
     private Boolean active;
 }

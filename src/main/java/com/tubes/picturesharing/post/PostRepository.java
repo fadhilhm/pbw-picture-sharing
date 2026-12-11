@@ -178,14 +178,12 @@ public class PostRepository implements EntityRepository<Post> {
 
         for (String tag : criteria.getTags()) {
             conditions.add("""
-                    EXISTS (
-                        SELECT 1
+                    p.id IN (
+                        SELECT ht.post_id
                         FROM has_tag ht
                         JOIN tags t ON ht.tag_id = t.id
-                        WHERE ht.post_id = p.id
-                          AND t.is_active = TRUE
-                          AND t.name ILIKE ?
-                    )
+                        WHERE t.is_active = TRUE 
+                        AND t.name ILIKE ?)
                     """);
             parameter.add("%" + tag + "%");
         }

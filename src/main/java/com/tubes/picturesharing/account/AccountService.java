@@ -151,4 +151,8 @@ public class AccountService {
         accountRepository.update(target);
         return null;
     }
+
+    public AccountStatistic findUserStatistics(int id) {
+        return accountRepository.findStatisticById(id);
+    }
 }

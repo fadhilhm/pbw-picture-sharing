@@ -9,7 +9,89 @@
     <div th:replace="~{profile/menu :: tabMenu('dashboard', null)}"></div>
 
     <section>
+        <div class="form-title font-bold">
+            <p>Your Activity & Performance Overview</p>
+        </div>
+
+        <div class="stats-grid">
+            <div th:replace="~{fragments/card :: statCard('Posts Published', ${stats.totalPosts})}"></div>
+            <div th:replace="~{fragments/card :: statCard('Total Views', ${stats.totalViews})}"></div>
+            <div th:replace="~{fragments/card :: statCard('Likes Received', ${stats.likesReceived})}"></div>
+            <div th:replace="~{fragments/card :: statCard('Comments Received', ${stats.commentsReceived})}"></div>
+            <div th:replace="~{fragments/card :: statCard('Posts Liked', ${stats.likesGiven})}"></div>
+            <div th:replace="~{fragments/card :: statCard('Favorite Tag', ${stats.topTag != null ? '#' + stats.topTag : '-'})}"></div>
+        </div>
     </section>
+
+    <section>
+        <div class="form-title font-bold">
+            <p>Your Activity & Performance Chart</p>
+        </div>
+        <div class="card chart-card">
+            <canvas id="dashboard-chart"></canvas>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:inline="javascript">
+        // https://www.chartjs.org/docs/latest/samples/bar/floating.html
+        // https://www.chartjs.org/docs/latest/general/fonts.html
+        // di edit awooga
+        Chart.defaults.font.size = 16;
+
+        // Setup
+        const labels = ["Account Statistic"]
+        const data = {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Post Published',
+                    data: [ /*[[${stats.totalPosts}]]*/ 0],
+                    backgroundColor: 'red',
+                },
+                {
+                    label: 'Total Views',
+                    data: [ /*[[${stats.totalViews}]]*/ 0],
+                    backgroundColor: 'blue',
+                },
+                {
+                    label: 'Likes Received',
+                    data: [ /*[[${stats.likesReceived}]]*/ 0],
+                    backgroundColor: 'green',
+                },
+                {
+                    label: 'Comments Received',
+                    data: [ /*[[${stats.commentsReceived}]]*/ 0],
+                    backgroundColor: 'yellow',
+                },
+                {
+                    label: 'Post Liked',
+                    data: [ /*[[${stats.likesGiven}]]*/ 0],
+                    backgroundColor: 'purple',
+                },
+            ]
+        };
+
+        // Config
+        const config = {
+            type: 'bar',
+            data: data,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Account Statistic'
+                    }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('dashboard-chart'), config);
+    </script>
 </main>
 </body>
 </html>

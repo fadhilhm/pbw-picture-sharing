@@ -22,12 +22,12 @@
                      th:text="${success ? 'Account updated' : 'Account failed to update'}"></span>
 
                 <div th:replace="~{fragments/form :: imageInputField('update', 'Profile Picture', 'image', ${account.urlPfp}, false)}"></div>
-                <div th:replace="~{fragments/form :: objectInputField('update', 'Username', 'username', 'text', 'Type your new username..', true)}"></div>
-                <div th:replace="~{fragments/form :: objectInputField('update', 'Email', 'email', 'text', 'Type your new email..', true)}"></div>
-                <div th:replace="~{fragments/form :: objectInputField('update', 'Name', 'name', 'text', 'Type your new name..', true)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('update', 'Username', 'username', 'text', 'Type your new username..', true, 30)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('update', 'Email', 'email', 'text', 'Type your new email..', true, 256)}"></div>
+                <div th:replace="~{fragments/form :: objectInputField('update', 'Name', 'name', 'text', 'Type your new name..', true, 100)}"></div>
 
-                <div th:replace="~{fragments/form :: inputField('update', 'Password', 'password', 'password', 'Leave blank to keep your current password..', null, false)}"></div>
-                <div th:replace="~{fragments/form :: inputField('update', 'Confirm Password', 'confirmPassword', 'password', 'Re-type your new password..', null, false)}"></div>
+                <div th:replace="~{fragments/form :: inputField('update', 'Password', 'password', 'password', 'Leave blank to keep your current password..', null, false, 256)}"></div>
+                <div th:replace="~{fragments/form :: inputField('update', 'Confirm Password', 'confirmPassword', 'password', 'Re-type your new password..', null, false, 256)}"></div>
                 <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
 
                 <button class="submit-btn" type="submit">Update</button>

@@ -11,3 +11,30 @@
     gap: 1rem;
     flex: 1;
 }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2rem;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+}
+
+.chart-card {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    height: 36rem;
+    padding: 1rem
+}

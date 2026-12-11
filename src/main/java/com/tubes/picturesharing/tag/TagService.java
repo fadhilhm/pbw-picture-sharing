@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.tubes.picturesharing.PageResult;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BindingResult;
 
 @Service
 public class TagService {
@@ -22,8 +23,6 @@ public class TagService {
         this.tagRepository = tagRepository;
     }
 
-
-    
     // 1. GET POPULAR TAGS
 
     // Retrieves the 15 most popular active tags.
@@ -34,9 +33,11 @@ public class TagService {
         return tagRepository.findPopularTags(POPULAR_TAG_LIMIT);
     }
 
-
-
     // 2. SEARCH TAGS
+
+    public Tag findById(int id) {
+        return tagRepository.findById(id).orElse(null);
+    }
 
     // Searches for tags based on the keyword provided by the user.
     // Example: "Mobile" can return "MobileLegends".
@@ -61,14 +62,21 @@ public class TagService {
         return pageResult.withContent(tags);
     }
 
-    //Update existing tag name
-    public int updateTagName(Tag oldTag, Tag newTag){
-        if(newTag.equals(oldTag)){
-            return 0;
+    public Tag create(Tag newTag) {
+        if (isNameTaken(newTag.getName())) {
+            return null;
         }
+        newTag.setActive(true);
+
+        return tagRepository.save(newTag);
+    }
+
+    //Update existing tag name
+    public int updateTagName(Tag oldTag, Tag newTag) {
         oldTag.setName(newTag.getName());
         return tagRepository.update(oldTag);
     }
+
     public boolean isNameTaken(String name){
         Tag tag = tagRepository.findByName(name).orElse(null);
 
@@ -94,36 +102,42 @@ public class TagService {
         tagRepository.deleteTagsByPostId(postId);
     }
 
-    public String updateTagName(int id, String rawName) {
-        Tag tag = tagRepository.findById(id).orElse(null);
-        if (tag == null) {
-            return "Tag not found.";
+    public String toggleTagStatus(int targetTagId) {
+        Tag target = tagRepository.findById(targetTagId).orElse(null);
+        if (target == null) return "Tag not found";
+
+        if (!target.getActive()) {
+            Tag existing = tagRepository.findByName(target.getName()).orElse(null);
+            if (existing != null && existing.getId() != target.getId()) {
+                return "Tag '" + target.getName() + "' is now taken by another active tag.";
+            }
         }
 
-        String cleanName = (rawName == null) ? "" : rawName.trim().replaceFirst("^#+", "");
-        if (cleanName.isEmpty()) {
-            return "Tag name cannot be empty.";
-        }
-
-        Tag existing = tagRepository.findByName(cleanName).orElse(null);
-        if (existing != null && existing.getId() != id) {
-            return "Tag name is already taken.";
-        }
-
-        tag.setName(cleanName);
-        tagRepository.update(tag);
+        target.setActive(!target.getActive());
+        tagRepository.update(target);
         return null;
     }
 
-    public String toggleTagStatus(int id) {
-        Tag tag = tagRepository.findById(id).orElse(null);
-        if (tag == null) {
-            return "Tag not found.";
+    public void validateCreation(Tag tag, BindingResult result) {
+        if (tag.getName().isEmpty()) {
+            result.rejectValue("name", "error.tag", "Tag name is required");
+        } else if (tag.getName().length() > 25) {
+            result.rejectValue("name", "error.tag", "Tag name cannot exceed 25 characters");
+        } else if (isNameTaken(tag.getName())) {
+            result.rejectValue("name", "error.tag", "Tag name is already taken");
         }
+    }
 
-        tag.setActive(!tag.getActive());
-        tagRepository.update(tag);
-        return null;
+    public void validateUpdate(Tag oldTag, Tag newTag, BindingResult result) {
+        if (!result.hasFieldErrors("name")) {
+            if (newTag.getName().isEmpty()) {
+                result.rejectValue("name", "error.tag", "Tag name is required");
+            } else if (newTag.getName().length() > 25) {
+                result.rejectValue("name", "error.tag", "Tag name cannot exceed 25 characters");
+            } else if (!oldTag.getName().equalsIgnoreCase(newTag.getName()) && isNameTaken(newTag.getName())) {
+                result.rejectValue("name", "error.tag", "Tag name is already taken");
+            }
+        }
     }
 }
 
