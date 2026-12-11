@@ -77,13 +77,13 @@ public class TagRepository implements EntityRepository<Tag> {
         return jdbcTemplate.query(sql, this::mapRowToTag);
     }
 
-    public List<Tag> findByName(String name) {
-        String sql = "SELECT * FROM tags WHERE name ILIKE ?";
+    public List<Tag> find(String name, int limit , int offset) {
+        String sql = "SELECT * FROM tags WHERE name ILIKE ? LIMIT ? OFFSET ?";
 
         return jdbcTemplate.query(
                 sql,
                 this::mapRowToTag,
-                "%" + name + "%");
+                "%" + name + "%", limit, offset);
     }
 
     // Retrieve popular tags based on the number of posts using each tag.
@@ -159,5 +159,28 @@ public class TagRepository implements EntityRepository<Tag> {
                 rs.getInt("id"),
                 rs.getString("name"),
                 rs.getObject("is_active", Boolean.class));
+    }
+    public int count(String keyword){
+        String sql = """
+                SELECT COUNT(*)
+                FROM tags
+                WHERE name ILIKE ?;
+                """;
+        Integer result = jdbcTemplate.queryForObject(
+                sql,
+                Integer.class,
+                "%" + (keyword == null ? "" : keyword.trim()) + "%"
+        );
+        return result == null ? 0: result;
+    }
+    public Optional <Tag> findByName(String name){
+        String sql = """
+                SELECT *
+                FROM tags
+                WHERE name ILIKE ?;
+                """;
+
+        List<Tag> tags = jdbcTemplate.query(sql, this::mapRowToTag, name);
+        return  tags.isEmpty() ? Optional.empty() : Optional.of(tags.getFirst());
     }
 }

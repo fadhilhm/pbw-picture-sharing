@@ -3,6 +3,7 @@ package com.tubes.picturesharing.tag;
 
 import java.util.List;
 
+import com.tubes.picturesharing.PageResult;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -39,41 +40,9 @@ public class TagService {
 
     // Searches for tags based on the keyword provided by the user.
     // Example: "Mobile" can return "MobileLegends".
-    public List<Tag> searchTags(String keyword) {
-
-        // Return an empty list if the search input is empty.
-        if (keyword == null || keyword.isBlank()) {
-            return List.of();
-        }
-
-        // Remove unnecessary spaces and the hashtag symbol.
-        String normalizedKeyword = normalizeTagName(keyword);
-
-        // Make sure the keyword is not empty after normalization.
-        if (normalizedKeyword.isBlank()) {
-            return List.of();
-        }
-
+    public List<Tag> findActiveTags(String keyword) {
         // Ask the repository to find matching active tags.
-        return tagRepository.searchActiveByName(normalizedKeyword);
-    }
-
-
-
-    // 3. NORMALIZE TAG NAME
-
-    // Removes the hashtag symbol (#) if the user includes it.
-    // Example:
-    // "#MobileLegends" becomes "MobileLegends".
-    private String normalizeTagName(String tagName) {
-
-        String normalized = tagName.trim();
-
-        if (normalized.startsWith("#")) {
-            normalized = normalized.substring(1).trim();
-        }
-
-        return normalized;
+        return tagRepository.searchActiveByName(keyword);
     }
 
     //Get tags by post id
@@ -81,4 +50,30 @@ public class TagService {
     public List<Tag> getTagsByPostId(int postId){
         return tagRepository.findByPostId(postId);
     }
+
+    public PageResult<Tag> findTags(String keyword, int page, int limit) {
+        // Remove unnecessary spaces and the hashtag symbol.
+
+        int totalItems = tagRepository.count(keyword);
+        PageResult <Tag> pageResult = PageResult.of(page, limit, totalItems);
+        List <Tag> tags = tagRepository.find(keyword, pageResult.getLimit(), pageResult.getOffset());
+
+        return pageResult.withContent(tags);
+    }
+
+    //Update existing tag name
+    public int updateTagName(Tag oldTag, Tag newTag){
+        if(newTag.equals(oldTag)){
+            return 0;
+        }
+        oldTag.setName(newTag.getName());
+        return tagRepository.update(oldTag);
+    }
+    public boolean isNameTaken(String name){
+        Tag tag = tagRepository.findByName(name).orElse(null);
+
+        return tag != null;
+    }
 }
+
+
