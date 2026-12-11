@@ -173,18 +173,6 @@ public class AccountController {
 
     @RequiredSelf
     @RequiredRoles(roles = "admin")
-    @GetMapping("/{userId}/manage/tags")
-    public String showManageTagsPage(
-            @PathVariable Integer userId,
-            Model model
-    ) {
-//        tagService.
-
-        return "profile/manage_tags";
-    }
-
-    @RequiredSelf
-    @RequiredRoles(roles = "admin")
     @GetMapping("/{userId}/manage/admins")
     public String showManageAdminsPage(
             @PathVariable Integer userId,

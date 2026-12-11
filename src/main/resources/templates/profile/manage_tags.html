@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layout :: page(~{::title}, ~{::main})}">
 <head>
-    <title th:text="${currentUser.username + ' - Manage Accounts'}"></title>
+    <title th:text="${currentUser.username + ' - Manage Tags'}"></title>
 </head>
 <body>
 <main>
@@ -12,15 +12,81 @@
         <div class="form-title font-bold">
             <p>Manage Tags</p>
         </div>
+
         <div class="form-group">
-            <th:block th:each="tagInstance : ${tagList}">
-                <div class="card">
-                    <div th:replace="~{fragments/tag :: tagObject(${tagInstance})}"></div>
-                    <button class="submit-btn">Update</button>
-                    <button class="submit-btn">Delete</button>
+
+            <th:block th:each="tagInstance : ${tagList.getContent()}">
+
+                <div class="card tag-card">
+
+                    <!-- Tag Name -->
+                    <div th:replace="~{
+                fragments/tag :: tagObject(${tagInstance})
+            }"></div>
+
+                    <span>
+                <!-- Update Button -->
+                <button type="button"
+                        class="submit-btn"
+                        onclick="this.closest('.tag-card')
+                            .querySelector('.edit-dialog').showModal()">
+                    Update
+                </button>
+
+                        <!-- Delete Button -->
+                <button type="button" class="submit-btn">
+                    Delete
+                </button>
+            </span>
+
+                    <!-- Edit Popup -->
+                    <dialog class="edit-dialog">
+
+                        <form method="post"
+                              th:action="@{/{userId}/manage/tags/{tagId}/edit(
+                          userId=${currentUser.id},
+                          tagId=${tagInstance.id}
+                      )}">
+
+                            <h2>Edit Tag</h2>
+
+                            <div class="form-group">
+                                <label>Tag Name</label>
+
+                                <input type="text"
+                                       name="name"
+                                       th:value="${tagInstance.name}"
+                                       maxlength="25"
+                                       required>
+                            </div>
+
+                            <div class="dialog-buttons">
+
+                                <button type="button"
+                                        onclick="this.closest('dialog').close()">
+                                    Cancel
+                                </button>
+
+                                <button type="submit">
+                                    Edit
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </dialog>
+
                 </div>
+
             </th:block>
+
         </div>
+
+    </section>
+    <section id="pagination">
+        <div th:replace="~{fragments/pagination :: pagination(@{/{id}/manage/tags(id=${currentUser.id}, query=${#strings.isEmpty(query) ? null : query})},
+                                                          ${tagList})}"></div>
     </section>
 </main>
 </body>
