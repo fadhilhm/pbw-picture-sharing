@@ -24,8 +24,7 @@ public class PageResult<T> {
     }
 
     public PageResult<T> withContent(List<T> content) {
-        this.content = content;
-        return this;
+        return new PageResult<>(content, currentPage, totalPages, totalItems, limit, offset);
     }
 
     public boolean hasPrevious() {

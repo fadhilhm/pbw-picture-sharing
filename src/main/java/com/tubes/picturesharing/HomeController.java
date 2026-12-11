@@ -1,6 +1,7 @@
 package com.tubes.picturesharing;
 
 import com.tubes.picturesharing.account.Account;
+import com.tubes.picturesharing.post.Post;
 import com.tubes.picturesharing.post.PostService;
 import com.tubes.picturesharing.tag.Tag;
 import com.tubes.picturesharing.tag.TagService;
@@ -34,6 +35,8 @@ public class HomeController {
     public String showHomePage(
             @RequestParam(required = false) String keyword,
             HttpSession session,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "8") int limit,
             Model model) {
 
         Account loggedInUser = (Account) session.getAttribute("loggedInUser");
@@ -45,12 +48,16 @@ public class HomeController {
         System.out.println(loggedInUser);
         model.addAttribute("popularTags", popularTags);
         model.addAttribute("keyword", keyword);
-        if (keyword != null && !keyword.trim().isEmpty()) {
-            model.addAttribute("posts", postService.findByKeyword(keyword));
-        } else {
-            model.addAttribute("posts", postService.findAll());
-        }
 
+        PageResult<Post> pageResult;
+        
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            pageResult = postService.findByKeyword(keyword, page, limit);
+        } else {
+            pageResult = postService.findAll(page, limit);
+        }
+        model.addAttribute("pageResult", pageResult);
+        model.addAttribute("posts", pageResult.getContent());
         
         
 

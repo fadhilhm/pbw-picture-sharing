@@ -129,4 +129,79 @@ public class PostRepository implements EntityRepository<Post> {
         String sql="DELETE FROM likes WHERE account_id = ? AND post_id = ?";
         jdbcTemplate.update(sql,accountId,postId);
     }
+
+    public List<Post> findAllPaginated(int limit, int offset) {
+        String sql = "SELECT * FROM posts ORDER BY created_at DESC LIMIT ? OFFSET ?";
+        return jdbcTemplate.query(sql, this::mapRowToPost, limit, offset);
+    }
+
+    public List<Post> findByKeywordPaginated(String keyword, int limit, int offset) {
+        String sql = "SELECT * FROM posts WHERE title ILIKE ? OR description ILIKE ? ORDER BY created_at DESC LIMIT ? OFFSET ?";
+        return jdbcTemplate.query(sql, this::mapRowToPost, "%" + keyword + "%", "%" + keyword + "%", limit, offset);
+    }
+
+    public List<Post> findByAccountIdPaginated(int accountId, int limit, int offset) {
+        String sql = "SELECT * FROM posts WHERE account_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?";
+        return jdbcTemplate.query(sql, this::mapRowToPost, accountId, limit, offset);
+    }
+
+    public List<Post> findPostByLikesPaginated(int limit, int offset) {
+        String sql= """
+                SELECT p.*
+                FROM posts p
+                LEFT JOIN likes l ON p.id = l.post_id
+                GROUP BY p.id
+                ORDER BY COUNT(l.id) DESC,p.id DESC
+                LIMIT ? OFFSET ?
+                """;
+        return jdbcTemplate.query(sql,this::mapRowToPost,limit,offset);
+    }
+
+    public List<Post> findPostByViewsPaginated(int limit, int offset) {
+        String sql= """
+                SELECT p.*
+                FROM posts p
+                LEFT JOIN views v ON p.id = v.post_id
+                GROUP BY p.id
+                ORDER BY COUNT(v.id) DESC,p.id DESC
+                LIMIT ? OFFSET ?
+                """;
+        return jdbcTemplate.query(sql,this::mapRowToPost,limit,offset);
+    }
+
+    public List<Post> findLikedPostsByAccountIdPaginated(int accountId, int limit, int offset) {
+        String sql = """
+                SELECT p.*
+                FROM posts p
+                JOIN likes l ON p.id = l.post_id
+                WHERE l.account_id = ?
+                ORDER BY l.created_at DESC, p.id DESC
+                LIMIT ? OFFSET ?
+                """;
+        return jdbcTemplate.query(sql, this::mapRowToPost, accountId, limit, offset);
+    }
+
+    public int countAllPosts() {
+        String sql = "SELECT COUNT(*) FROM posts";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class);
+        return count != null ? count : 0;
+    }
+
+    public int countByKeyword(String keyword){
+        String sql="SELECT COUNT(*) FROM posts where title ILIKE ? OR description ILIKE ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class,"%" + keyword + "%", "%" + keyword + "%");
+        return count !=null ? count:0;
+    }
+
+    public int countByAccountId(int accountId){
+        String sql="SELECT COUNT(*) FROM posts WHERE account_id = ?";
+        Integer count=jdbcTemplate.queryForObject(sql, Integer.class,accountId);
+        return count != null ? count:0;
+    }
+
+    public int countLikedPostsByAccountId(int accountId){
+        String sql = "SELECT COUNT(*) FROM likes WHERE account_id = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, accountId);
+        return count != null ? count : 0;
+    }
 }
