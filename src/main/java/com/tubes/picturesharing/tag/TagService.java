@@ -121,8 +121,6 @@ public class TagService {
     public void validateCreation(Tag tag, BindingResult result) {
         if (tag.getName().isEmpty()) {
             result.rejectValue("name", "error.tag", "Tag name is required");
-        } else if (tag.getName().length() > 25) {
-            result.rejectValue("name", "error.tag", "Tag name cannot exceed 25 characters");
         } else if (isNameTaken(tag.getName())) {
             result.rejectValue("name", "error.tag", "Tag name is already taken");
         }
@@ -132,8 +130,6 @@ public class TagService {
         if (!result.hasFieldErrors("name")) {
             if (newTag.getName().isEmpty()) {
                 result.rejectValue("name", "error.tag", "Tag name is required");
-            } else if (newTag.getName().length() > 25) {
-                result.rejectValue("name", "error.tag", "Tag name cannot exceed 25 characters");
             } else if (!oldTag.getName().equalsIgnoreCase(newTag.getName()) && isNameTaken(newTag.getName())) {
                 result.rejectValue("name", "error.tag", "Tag name is already taken");
             }

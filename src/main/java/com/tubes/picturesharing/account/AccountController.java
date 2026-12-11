@@ -47,7 +47,7 @@ public class AccountController {
             @RequestParam String confirmPassword,
             HttpSession session
     ) {
-        accountService.validateRegistration(account, confirmPassword, result);
+        accountService.validateDuplicateRegistration(account, confirmPassword, result);
 
         if (result.hasErrors()) {
             return "authentication";
@@ -127,7 +127,7 @@ public class AccountController {
             RedirectAttributes redirectAttributes
     ) {
         Account oldAccount = (Account) session.getAttribute("loggedInUser");
-        accountService.validateProfileUpdate(oldAccount, newAccount, confirmPassword, result);
+        accountService.validateDuplicateUpdate(oldAccount, newAccount, confirmPassword, result);
 
         if (result.hasErrors()) {
             return "profile/manage_my_account";
@@ -194,7 +194,7 @@ public class AccountController {
             @RequestParam String confirmPassword,
             RedirectAttributes redirectAttributes
     ) {
-        accountService.validateRegistration(account, confirmPassword, result);
+        accountService.validateDuplicateRegistration(account, confirmPassword, result);
 
         if (result.hasErrors()) {
             return "profile/manage_admin";

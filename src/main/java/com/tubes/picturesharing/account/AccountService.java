@@ -80,7 +80,7 @@ public class AccountService {
         return accountRepository.update(oldAccount);
     }
 
-    public void validateRegistration(Account account, String confirmPassword, BindingResult result) {
+    public void validateDuplicateRegistration(Account account, String confirmPassword, BindingResult result) {
         if (!Objects.equals(account.getPassword(), confirmPassword)) {
             result.rejectValue("password", "error.account", "Passwords do not match");
         }
@@ -92,7 +92,7 @@ public class AccountService {
         }
     }
 
-    public void validateProfileUpdate(Account oldAccount, Account newAccount, String confirmPassword, BindingResult result) {
+    public void validateDuplicateUpdate(Account oldAccount, Account newAccount, String confirmPassword, BindingResult result) {
         if (newAccount.getUsername() == null || newAccount.getUsername().isBlank()) {
             result.rejectValue("username", "error.account", "Username is required");
         } else if (!oldAccount.getUsername().equalsIgnoreCase(newAccount.getUsername())

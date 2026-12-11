@@ -46,7 +46,7 @@
                     <span style="display: inline-flex; align-items: center; gap: 8px;">
                         <form method="post"
                               style="display: inline-flex; align-items: center; gap: 8px;"
-                              th:action="@{/{userId}/manage/tags/{tagId}/edit(userId=${currentUser.id}, tagId=${tagInstance.id})}">
+                              th:action="@{/{userId}/manage/tags/{tagId}/update(userId=${currentUser.id}, tagId=${tagInstance.id})}">
                             <input type="hidden" name="page" th:value="${tagList.getCurrentPage()}">
                             <input type="hidden" name="query" th:value="${query}">
                             <input type="text"

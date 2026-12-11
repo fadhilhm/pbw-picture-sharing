@@ -30,7 +30,6 @@ public class TagController {
         model.addAttribute("tagList", tags);
         model.addAttribute("query", query);
         model.addAttribute("tag", new Tag());
-        model.addAttribute("editTag", new Tag());
 
         return "profile/manage_tags";
     }
@@ -40,36 +39,33 @@ public class TagController {
     @PostMapping("/{userId}/manage/tags/create")
     public String createTag(
             @PathVariable Integer userId,
-            @Valid @ModelAttribute("tag") Tag newTag,
+            @Valid @ModelAttribute("tag") Tag tag,
             BindingResult result,
-            @RequestParam(required = false) String query,
-            @RequestParam(defaultValue = "1") Integer page,
             Model model,
             RedirectAttributes redirectAttributes
     ) {
-        tagService.validateCreation(newTag, result);
+        tagService.validateCreation(tag, result);
 
         if (result.hasErrors()) {
-            model.addAttribute("tagList", tagService.findTags(query, page, 10));
-            model.addAttribute("query", query);
-            model.addAttribute("editTag", new Tag());
+            model.addAttribute("tagList", tagService.findTags(null, 1, 10));
+            model.addAttribute("newTag", new Tag());
             return "profile/manage_tags";
         }
 
-        Tag savedTag = tagService.create(newTag);
+        Tag savedTag = tagService.create(tag);
         if (savedTag != null) redirectAttributes.addFlashAttribute("successMessage", "Tag created");
         else redirectAttributes.addFlashAttribute("errorMessage", "Failed to create tag");
 
-        return "redirect:/{userId}/manage/tags";
+        return "redirect:/" + userId + "/manage/tags";
     }
 
     @RequiredSelf
     @RequiredRoles(roles = "admin")
-    @PostMapping("/{userId}/manage/tags/{targetId}/edit")
-    public String editTag(
+    @PostMapping("/{userId}/manage/tags/{targetId}/update")
+    public String updateTag(
             @PathVariable Integer userId,
             @PathVariable Integer targetId,
-            @Valid @ModelAttribute("editTag") Tag newTag,
+            @Valid @ModelAttribute Tag newTag,
             BindingResult result,
             @RequestParam(required = false) String query,
             @RequestParam(defaultValue = "1") Integer page,
@@ -81,7 +77,7 @@ public class TagController {
             redirectAttributes.addFlashAttribute("errorMessage", "Tag not found");
             redirectAttributes.addAttribute("page", page);
             if (query != null && !query.isBlank()) redirectAttributes.addAttribute("query", query);
-            return "redirect:/{userId}/manage/tags";
+            return "redirect:/" + userId + "/manage/tags";
         }
 
         tagService.validateUpdate(oldTag, newTag, result);
@@ -90,7 +86,6 @@ public class TagController {
             model.addAttribute("tagList", tagService.findTags(query, page, 10));
             model.addAttribute("query", query);
             model.addAttribute("tag", new Tag());
-            model.addAttribute("editingTagId", targetId);
             return "profile/manage_tags";
         }
 
@@ -100,7 +95,7 @@ public class TagController {
 
         redirectAttributes.addAttribute("page", page);
         if (query != null && !query.isBlank()) redirectAttributes.addAttribute("query", query);
-        return "redirect:/{userId}/manage/tags";
+        return "redirect:/" + userId + "/manage/tags";
     }
 
     @RequiredSelf
