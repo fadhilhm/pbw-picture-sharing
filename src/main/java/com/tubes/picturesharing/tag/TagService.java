@@ -81,4 +81,23 @@ public class TagService {
     public List<Tag> getTagsByPostId(int postId){
         return tagRepository.findByPostId(postId);
     }
+
+    public List<Tag> findAll(){
+        return tagRepository.findAll();
+    }
+
+    public void addTagsToPost(int postId, List<Integer>tagIds){
+        if(tagIds==null||tagIds.isEmpty()){
+            return;
+        }
+        for(Integer tagId: tagIds){
+            if(tagId!=null){
+                tagRepository.addTagToPost(postId, tagId);
+            }
+        }
+    }
+
+    public void deleteTagsByPostId(int postId){
+        tagRepository.deleteTagsByPostId(postId);
+    }
 }

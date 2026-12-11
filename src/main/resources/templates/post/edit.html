@@ -10,15 +10,43 @@
         <div class="forms-container">
             <div class="form-card">
                 <div th:fragment="post-form" class="post-form">
-                    <form class="form-group" th:action="@{/posts/{id}/edit(id=${currentUser.id})}" th:object="${post}" method="post" enctype="multipart/form-data">
+                    <form class="form-group" th:action="@{/posts/{id}/edit(id=${post.id})}" th:object="${post}" method="post" enctype="multipart/form-data">
                         <div th:replace="~{fragments/form :: imageInputField('post', 'Image', 'image', ${post.urlImage}, false)}"></div>
                         <div th:replace="~{fragments/form :: objectInputField('post', 'Title', 'title', 'text', 'Type your title', true)}"></div>
+                        <div class="field font-normal">
+                            <label>Tags:</label>
+                            <div id="selected-tags" class="selected-tags-container"></div>
+
+                            <details class="tag-dropdown">
+                                <summary>Select tags...</summary>
+                                <div class="tag-search-box">
+                                    <input type="text"
+                                           id="tag-search"
+                                           placeholder="Search tags..."
+                                           oninput="filterTags(this.value)">
+                                </div>
+                                <div class="tag-options">
+                                    <label th:each="tag : ${tags}" class="tag-checkbox-pill">
+                                        <input type="checkbox"
+                                               name="tagIds"
+                                               th:value="${tag.id}"
+                                               th:data-name="${tag.name}"
+                                               th:checked="${selectedTagIds != null and #lists.contains(selectedTagIds, tag.id)}"
+                                               onchange="renderSelectedTags()">
+                                        <span th:text="${tag.name}"></span>
+                                    </label>
+                                    <p id="no-tags-msg" class="no-tags-msg" style="display: none;">No matching tags found.</p>
+                                </div>
+                            </details>
+                        </div>
+                        
                         <div class="field font-normal">
                             <label for="description">Description:</label>
                             <textarea id="description" name="description" th:field="*{description}" placeholder="Type your description"></textarea>
                         </div>
                         <button class="submit-btn" type="submit">Update Post</button>
                     </form>
+                    <script th:src="@{/js/tag-selector.js}"></script>
                 </div>
             </div>
         </div>
