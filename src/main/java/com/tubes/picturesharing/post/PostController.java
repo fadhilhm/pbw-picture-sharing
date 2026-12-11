@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.account.Account;
 
 @Controller
@@ -117,7 +118,10 @@ public class PostController {
         if(user==null){
             return "redirect:/authenticate";
         }
+        PageResult<Post> pageResult = postService.findByAccountId(accountId, 8, 0);
+        model.addAttribute("pageResult", pageResult);
         model.addAttribute("posts", postService.findByAccountId(accountId));
+        model.addAttribute("accountId",accountId);
         return "accounts/posts";
     }
 }
