@@ -78,12 +78,12 @@ public class TagRepository implements EntityRepository<Tag> {
     }
 
     public List<Tag> find(String name, int limit , int offset) {
-        String sql = "SELECT * FROM tags WHERE name ILIKE ? LIMIT ? OFFSET ?";
+        String sql = "SELECT * FROM tags WHERE name ILIKE ? ORDER BY id LIMIT ? OFFSET ?";
 
         return jdbcTemplate.query(
                 sql,
                 this::mapRowToTag,
-                "%" + name + "%", limit, offset);
+                "%" + name.trim() + "%", limit, offset);
     }
 
     // Retrieve popular tags based on the number of posts using each tag.
@@ -173,7 +173,7 @@ public class TagRepository implements EntityRepository<Tag> {
         );
         return result == null ? 0: result;
     }
-    public Optional <Tag> findByName(String name){
+    public Optional <Tag> findByName(String name) {
         String sql = """
                 SELECT *
                 FROM tags
@@ -181,7 +181,8 @@ public class TagRepository implements EntityRepository<Tag> {
                 """;
 
         List<Tag> tags = jdbcTemplate.query(sql, this::mapRowToTag, name);
-        return  tags.isEmpty() ? Optional.empty() : Optional.of(tags.getFirst());
+        return tags.isEmpty() ? Optional.empty() : Optional.of(tags.getFirst());
+    }
 
     public void addTagToPost(int postId,int tagId){
         String sql="INSERT INTO has_tag (post_id,tag_id) VALUES (?,?) ON CONFLICT DO NOTHING";

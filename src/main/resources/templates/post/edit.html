@@ -18,7 +18,7 @@
                             <div id="selected-tags" class="selected-tags-container"></div>
 
                             <details class="tag-dropdown">
-                                <summary>Select tags...</summary>
+                                <summary>Select tags</summary>
                                 <div class="tag-search-box">
                                     <input type="text"
                                            id="tag-search"
@@ -26,7 +26,7 @@
                                            oninput="filterTags(this.value)">
                                 </div>
                                 <div class="tag-options">
-                                    <label th:each="tag : ${tags}" class="tag-checkbox-pill">
+                                    <label th:each="tag : ${tags}" class="tag">
                                         <input type="checkbox"
                                                name="tagIds"
                                                th:value="${tag.id}"

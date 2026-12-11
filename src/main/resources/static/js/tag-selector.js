@@ -2,7 +2,7 @@ function filterTags(query) {
     const term = query.toLowerCase().trim();
     let visibleCount = 0;
 
-    document.querySelectorAll('.tag-options .tag-checkbox-pill').forEach(pill => {
+    document.querySelectorAll('.tag-options .tag').forEach(pill => {
         const name = pill.querySelector('span').textContent.toLowerCase();
         const matches = name.includes(term);
         //display if the term matches the tag names
@@ -24,13 +24,15 @@ function renderSelectedTags() {
 
     document.querySelectorAll('.tag-options input[type="checkbox"]:checked').forEach(checkbox => {
         const pill = document.createElement('span');
-        pill.className = 'selected-tag-pill';
-        pill.textContent = checkbox.dataset.name;
+        const text = document.createElement('span');
+        pill.className = 'tag';
+        text.textContent = checkbox.dataset.name;
+        pill.appendChild(text);
 
         //x button to remove tags from being selected
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
-        removeBtn.className = 'remove-tag-btn';
+        removeBtn.className = 'tag';
         removeBtn.innerHTML = '&times;';
         removeBtn.setAttribute('aria-label', 'Remove ' + checkbox.dataset.name);
         removeBtn.onclick = () => {

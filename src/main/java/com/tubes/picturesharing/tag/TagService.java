@@ -52,7 +52,7 @@ public class TagService {
     }
 
     public PageResult<Tag> findTags(String keyword, int page, int limit) {
-        // Remove unnecessary spaces and the hashtag symbol.
+        if (keyword == null) keyword = "";
 
         int totalItems = tagRepository.count(keyword);
         PageResult <Tag> pageResult = PageResult.of(page, limit, totalItems);
@@ -92,6 +92,38 @@ public class TagService {
 
     public void deleteTagsByPostId(int postId){
         tagRepository.deleteTagsByPostId(postId);
+    }
+
+    public String updateTagName(int id, String rawName) {
+        Tag tag = tagRepository.findById(id).orElse(null);
+        if (tag == null) {
+            return "Tag not found.";
+        }
+
+        String cleanName = (rawName == null) ? "" : rawName.trim().replaceFirst("^#+", "");
+        if (cleanName.isEmpty()) {
+            return "Tag name cannot be empty.";
+        }
+
+        Tag existing = tagRepository.findByName(cleanName).orElse(null);
+        if (existing != null && existing.getId() != id) {
+            return "Tag name is already taken.";
+        }
+
+        tag.setName(cleanName);
+        tagRepository.update(tag);
+        return null;
+    }
+
+    public String toggleTagStatus(int id) {
+        Tag tag = tagRepository.findById(id).orElse(null);
+        if (tag == null) {
+            return "Tag not found.";
+        }
+
+        tag.setActive(!tag.getActive());
+        tagRepository.update(tag);
+        return null;
     }
 }
 

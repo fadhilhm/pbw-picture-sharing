@@ -50,6 +50,9 @@ public class PostController {
         model.addAttribute("comments",comments.getContent());
         model.addAttribute("commentPage",comments);
 
+        List<Tag> tags = tagService.getTagsByPostId(post.getId());
+        model.addAttribute("tags", tags);
+
         return "viewpost";
     }
 
@@ -60,7 +63,7 @@ public class PostController {
             return "redirect:/authenticate";
         }
         model.addAttribute("post",new Post());
-        List<Tag> tags= tagService.findAll();
+        List<Tag> tags = tagService.findActiveTags("");
         model.addAttribute("tags",tags);
         return "post/create";
     }

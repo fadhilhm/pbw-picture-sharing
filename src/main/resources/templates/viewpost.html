@@ -11,11 +11,11 @@
                     <div class="left-viewpost">
                         <h2 th:text="${post.title}"></h2>
                         <p th:text="${post.description}"></p>
-                        <!-- <div class="post-tags">
-                            <th:block th:each="tag : $(tags)">
-                                <div th:replace="~{fragments/tag :: tagObject($(tag))}"
+                         <div class="post-tags">
+                            <th:block th:each="tag : ${tags}">
+                                <div th:replace="~{fragments/tag :: tagObject(${tag})}"></div>
                             </th:block>
-                        </div> -->
+                        </div>
                         <div class="post-stats">
                             <div>
                                 <img th:src="@{/images/icons/views.svg}" alt="View icon">
@@ -54,12 +54,16 @@
                 <h3>Comments</h3>
                 <form th:if="${currentUser!=null}" class="comment-form" method="post"
                     th:action="@{/posts/{id}/comments(id=${post.id})}">
-                    <textarea name="text" maxlength="150" placeholder="Write a comment here..." required></textarea>
-                    <button type="submit">Comment</button>
+                    <textarea class="comment-create" name="text" maxlength="150" placeholder="Write a comment here..." required></textarea>
+                    <button class="submit-btn" type="submit">Comment</button>
                 </form>
                 <p class="comment-error" th:if="${commentError!=null}" th:text="${commentError}"></p>
 
                 <div th:replace="~{fragments/comment :: commentList(${comments})}"></div> 
+            </section>
+            <section id="pagination">
+                <div th:replace="~{fragments/pagination :: pagination(@{/posts/{id}(id=${post.id})},
+                                                              ${commentPage})}"></div>
             </section>
         </main>
     </body>

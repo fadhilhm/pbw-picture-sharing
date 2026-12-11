@@ -7,86 +7,64 @@
 <body>
 <main>
     <div th:replace="~{profile/menu :: tabMenu('manage', 'tags')}"></div>
-
     <section>
         <div class="form-title font-bold">
             <p>Manage Tags</p>
         </div>
-
-        <div class="form-group">
-
+        <form th:action="@{/{userId}/manage/tags(userId = ${currentUser.id})}" method="get" class="search-bar">
+            <input type="text" name="query" th:value="${query}" placeholder="Search...">
+            <button type="submit" aria-label="Search">
+                <img th:src="@{/images/icons/search.svg}">
+            </button>
+        </form>
+        <div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+        <div class="success" th:if="${successMessage}" th:text="${successMessage}"></div>
+        <div class="account-list">
             <th:block th:each="tagInstance : ${tagList.getContent()}">
-
                 <div class="card tag-card">
+                    <div th:replace="~{fragments/tag :: tagObject(${tagInstance})}"></div>
 
-                    <!-- Tag Name -->
-                    <div th:replace="~{
-                fragments/tag :: tagObject(${tagInstance})
-            }"></div>
-
-                    <span>
-                <!-- Update Button -->
-                <button type="button"
-                        class="submit-btn"
-                        onclick="this.closest('.tag-card')
-                            .querySelector('.edit-dialog').showModal()">
-                    Update
-                </button>
-
-                        <!-- Delete Button -->
-                <button type="button" class="submit-btn">
-                    Delete
-                </button>
-            </span>
-
-                    <!-- Edit Popup -->
-                    <dialog class="edit-dialog">
-
+                    <span style="display: inline-flex; align-items: center; gap: 8px;">
                         <form method="post"
-                              th:action="@{/{userId}/manage/tags/{tagId}/edit(
-                          userId=${currentUser.id},
-                          tagId=${tagInstance.id}
-                      )}">
-
-                            <h2>Edit Tag</h2>
-
-                            <div class="form-group">
-                                <label>Tag Name</label>
-
-                                <input type="text"
-                                       name="name"
-                                       th:value="${tagInstance.name}"
-                                       maxlength="25"
-                                       required>
-                            </div>
-
-                            <div class="dialog-buttons">
-
-                                <button type="button"
-                                        onclick="this.closest('dialog').close()">
-                                    Cancel
-                                </button>
-
-                                <button type="submit">
-                                    Edit
-                                </button>
-
-                            </div>
-
+                              style="display: inline-flex; align-items: center; gap: 8px;"
+                              th:action="@{/{userId}/manage/tags/{tagId}/edit(userId=${currentUser.id}, tagId=${tagInstance.id})}">
+                            <input type="hidden" name="page" th:value="${tagList.getCurrentPage()}">
+                            <input type="hidden" name="query" th:value="${query}">
+                            <input type="text"
+                                   name="name"
+                                   th:value="${tagInstance.name}"
+                                   maxlength="25"
+                                   class="search-bar"
+                                   required>
+                            <button type="submit" class="submit-btn" style="font-size: 0.75rem">Update</button>
                         </form>
 
-                    </dialog>
+                        <form method="post"
+                              th:action="@{/{userId}/manage/tags/{tagId}/toggle-status(userId=${currentUser.id}, tagId=${tagInstance.id})}"
+                              th:data-confirm="${tagInstance.active}
+                                  ? 'Are you sure you want to deactivate #' + ${tagInstance.name} + '?'
+                                  : 'Are you sure you want to reactivate #' + ${tagInstance.name} + '?'"
+                              onsubmit="return confirm(this.dataset.confirm);">
+                            <input type="hidden" name="page" th:value="${tagList.getCurrentPage()}">
+                            <input type="hidden" name="query" th:value="${query}">
 
+                            <button type="submit"
+                                    th:text="${tagInstance.active} ? 'Deactivate' : 'Reactivate'"
+                                    th:class="${tagInstance.active} ? 'delete-btn' : 'add-btn'">
+                            </button>
+                        </form>
+                    </span>
                 </div>
-
             </th:block>
 
+            <div th:if="${#lists.isEmpty(tagList.getContent())}" class="card">
+                No tags found.
+            </div>
         </div>
-
     </section>
     <section id="pagination">
         <div th:replace="~{fragments/pagination :: pagination(@{/{id}/manage/tags(id=${currentUser.id}, query=${#strings.isEmpty(query) ? null : query})},
-                                                          ${tagList})}"></div>
+                                                              ${tagList})}"></div>
     </section>
 </main>
 </body>
