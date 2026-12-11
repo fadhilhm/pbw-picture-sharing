@@ -1,5 +1,7 @@
 package com.tubes.picturesharing.post;
 
+import jakarta.servlet.http.HttpSession;
+import jakarta.websocket.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -39,7 +41,7 @@ public class PostController {
             return "redirect:/authenticate";
         }
         model.addAttribute("post",new Post());
-        return "posts/create";
+        return "post/create";
     }
 
     @PostMapping ("/posts")
@@ -56,17 +58,20 @@ public class PostController {
     }
 
     @GetMapping ("posts/{id}/edit")
-    public String editPost(@PathVariable("id") int id, Model model){
-        Account user= (Account) model.getAttribute("currentUser");
+    public String editPost(@PathVariable("id") int id,
+                           HttpSession session,
+                           Model model){
+        Account user= (Account) session.getAttribute("loggedInUser");
         if(user==null){
             return "redirect:/authenticate";
         }
         Post post=postService.findById(id);
-        if(post.getAccount().getId()!=user.getId()){
+
+        if(!post.getAccount().getId().equals(user.getId())){
             return "redirect:/home";
         }
         model.addAttribute("post", post);
-        return "posts/edit";
+        return "post/edit";
     }
 
     @PostMapping ("posts/{id}/edit")
@@ -79,7 +84,7 @@ public class PostController {
             return "redirect:/authenticate";
         }
         Post oldPost=postService.findById(id);
-        if(oldPost.getAccount().getId()!=user.getId()){
+        if(!oldPost.getAccount().getId().equals(user.getId())){
             return "redirect:/home";
         }
         postService.updatePost(oldPost, updatedPost, image);
@@ -121,7 +126,7 @@ public class PostController {
         PageResult<Post> pageResult = postService.findByAccountId(accountId, 8, 0);
         model.addAttribute("pageResult", pageResult);
         model.addAttribute("posts", postService.findByAccountId(accountId));
-        model.addAttribute("accountId",accountId);
-        return "accounts/posts";
+        model.addAttribute("showEdit", true);
+        return "profile/posts";
     }
 }

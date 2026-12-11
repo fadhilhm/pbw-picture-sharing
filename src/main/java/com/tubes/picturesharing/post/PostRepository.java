@@ -2,6 +2,8 @@ package com.tubes.picturesharing.post;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,8 +25,18 @@ public class PostRepository implements EntityRepository<Post> {
     @Transactional
     @Override
     public Post save(Post post) {
-        String sql = "INSERT INTO posts (account_id, url_image, title, description, created_at) VALUES (?, ?, ?, ?, ?) RETURNING id";
-        Integer generatedId = jdbcTemplate.queryForObject(sql, Integer.class, post.getAccount().getId(), post.getUrlImage(), post.getTitle(), post.getDescription(), post.getCreatedAt());
+        String sql = """
+        INSERT INTO posts (account_id, url_image, title, description, created_at) 
+        VALUES (?, ?, ?, ?, ?) 
+        RETURNING id
+        """;
+        Integer generatedId = jdbcTemplate.queryForObject(sql,
+                Integer.class,
+                post.getAccount().getId(),
+                post.getUrlImage(),
+                post.getTitle(),
+                post.getDescription(), Timestamp.from(post.getCreatedAt())
+        );
         if (generatedId != null)
             post.setId(generatedId);
         return post;
@@ -42,19 +54,9 @@ public class PostRepository implements EntityRepository<Post> {
         return jdbcTemplate.query(sql,this::mapRowToPost);
     }
 
-    public List<Post> findByDescription(String description){
-        String sql="SELECT * FROM posts WHERE description ILIKE ?";
-        return jdbcTemplate.query(sql,this::mapRowToPost,"%"+description+"%");
-    }
-
     public List<Post> findByAccountId(int accountId){
         String sql="SELECT * FROM posts WHERE account_id = ?";
         return jdbcTemplate.query(sql,this::mapRowToPost,accountId);
-    }
-
-    public List<Post> findByKeyword(String keyword){
-        String sql="SELECT * FROM posts WHERE title ILIKE ? OR description ILIKE ?";
-        return jdbcTemplate.query(sql,this::mapRowToPost,"%"+keyword+"%","%"+keyword+"%");
     }
 
     @Transactional
@@ -66,7 +68,7 @@ public class PostRepository implements EntityRepository<Post> {
                 updatedPost.getUrlImage(),
                 updatedPost.getTitle(),
                 updatedPost.getDescription(),
-                updatedPost.getCreatedAt(),
+                Timestamp.from(updatedPost.getCreatedAt()),
                 updatedPost.getId()
         );
     }
@@ -130,78 +132,72 @@ public class PostRepository implements EntityRepository<Post> {
         jdbcTemplate.update(sql,accountId,postId);
     }
 
-    public List<Post> findAllPaginated(int limit, int offset) {
-        String sql = "SELECT * FROM posts ORDER BY created_at DESC LIMIT ? OFFSET ?";
-        return jdbcTemplate.query(sql, this::mapRowToPost, limit, offset);
-    }
+    public List<Post> find(PostCriteria criteria, int limit, int offset) {
+        List<Object> parameter = new ArrayList<>();
+        String conditionStatement = buildCondition(criteria, parameter);
 
-    public List<Post> findByKeywordPaginated(String keyword, int limit, int offset) {
-        String sql = "SELECT * FROM posts WHERE title ILIKE ? OR description ILIKE ? ORDER BY created_at DESC LIMIT ? OFFSET ?";
-        return jdbcTemplate.query(sql, this::mapRowToPost, "%" + keyword + "%", "%" + keyword + "%", limit, offset);
-    }
-
-    public List<Post> findByAccountIdPaginated(int accountId, int limit, int offset) {
-        String sql = "SELECT * FROM posts WHERE account_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?";
-        return jdbcTemplate.query(sql, this::mapRowToPost, accountId, limit, offset);
-    }
-
-    public List<Post> findPostByLikesPaginated(int limit, int offset) {
-        String sql= """
-                SELECT p.*
-                FROM posts p
-                LEFT JOIN likes l ON p.id = l.post_id
-                GROUP BY p.id
-                ORDER BY COUNT(l.id) DESC,p.id DESC
-                LIMIT ? OFFSET ?
-                """;
-        return jdbcTemplate.query(sql,this::mapRowToPost,limit,offset);
-    }
-
-    public List<Post> findPostByViewsPaginated(int limit, int offset) {
-        String sql= """
-                SELECT p.*
-                FROM posts p
-                LEFT JOIN views v ON p.id = v.post_id
-                GROUP BY p.id
-                ORDER BY COUNT(v.id) DESC,p.id DESC
-                LIMIT ? OFFSET ?
-                """;
-        return jdbcTemplate.query(sql,this::mapRowToPost,limit,offset);
-    }
-
-    public List<Post> findLikedPostsByAccountIdPaginated(int accountId, int limit, int offset) {
         String sql = """
                 SELECT p.*
                 FROM posts p
-                JOIN likes l ON p.id = l.post_id
-                WHERE l.account_id = ?
-                ORDER BY l.created_at DESC, p.id DESC
+                JOIN accounts a ON p.account_id = a.id
+                """ + conditionStatement + """
+                ORDER BY p.created_at DESC
                 LIMIT ? OFFSET ?
                 """;
-        return jdbcTemplate.query(sql, this::mapRowToPost, accountId, limit, offset);
+
+        parameter.add(limit);
+        parameter.add(offset);
+        return jdbcTemplate.query(sql, this::mapRowToPost, parameter.toArray());
     }
 
-    public int countAllPosts() {
-        String sql = "SELECT COUNT(*) FROM posts";
-        Integer count = jdbcTemplate.queryForObject(sql, Integer.class);
-        return count != null ? count : 0;
+    public int count(PostCriteria criteria) {
+        List<Object> parameter = new ArrayList<>();
+        String whereClause = buildCondition(criteria, parameter);
+
+        String sql = """
+                SELECT COUNT(*)
+                FROM posts p
+                JOIN accounts a ON p.account_id = a.id
+                """ + whereClause;
+
+        Integer total = jdbcTemplate.queryForObject(sql, Integer.class, parameter.toArray());
+        return total != null ? total : 0;
     }
 
-    public int countByKeyword(String keyword){
-        String sql="SELECT COUNT(*) FROM posts where title ILIKE ? OR description ILIKE ?";
-        Integer count = jdbcTemplate.queryForObject(sql, Integer.class,"%" + keyword + "%", "%" + keyword + "%");
-        return count !=null ? count:0;
-    }
+    private String buildCondition(PostCriteria criteria, List<Object> parameter) {
+        List<String> conditions = new ArrayList<>();
 
-    public int countByAccountId(int accountId){
-        String sql="SELECT COUNT(*) FROM posts WHERE account_id = ?";
-        Integer count=jdbcTemplate.queryForObject(sql, Integer.class,accountId);
-        return count != null ? count:0;
-    }
+        for (String username : criteria.getUsernames()) {
+            conditions.add("a.username ILIKE ?");
+            parameter.add("%" + username + "%");
+        }
 
-    public int countLikedPostsByAccountId(int accountId){
-        String sql = "SELECT COUNT(*) FROM likes WHERE account_id = ?";
-        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, accountId);
-        return count != null ? count : 0;
+        for (String tag : criteria.getTags()) {
+            conditions.add("""
+                    EXISTS (
+                        SELECT 1
+                        FROM has_tag ht
+                        JOIN tags t ON ht.tag_id = t.id
+                        WHERE ht.post_id = p.id
+                          AND t.is_active = TRUE
+                          AND t.name ILIKE ?
+                    )
+                    """);
+            parameter.add("%" + tag + "%");
+        }
+
+        for (String keyword : criteria.getKeywords()) {
+            conditions.add("(p.title ILIKE ? OR p.description ILIKE ? OR a.name ILIKE ?)");
+            String pattern = "%" + keyword + "%";
+            parameter.add(pattern);
+            parameter.add(pattern);
+            parameter.add(pattern);
+        }
+
+        if (conditions.isEmpty()) {
+            return "";
+        }
+
+        return "WHERE " + String.join(" AND ", conditions) + "\n";
     }
 }

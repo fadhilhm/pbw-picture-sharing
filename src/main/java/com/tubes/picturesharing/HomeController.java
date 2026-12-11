@@ -34,37 +34,15 @@ public class HomeController {
     @GetMapping({"/", "/home"})
     public String showHomePage(
             @RequestParam(required = false) String keyword,
-            HttpSession session,
-            @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "8") int limit,
+            @RequestParam(defaultValue = "1") Integer page,
             Model model) {
+        PageResult<Post> posts = postService.find(keyword, page, 15);
 
-        Account loggedInUser = (Account) session.getAttribute("loggedInUser");
-
-        if (loggedInUser != null) {
-            model.addAttribute("currentUser", loggedInUser);
-        }
-        List<Tag> popularTags = tagService.getPopularTags();
-        System.out.println(loggedInUser);
-        model.addAttribute("popularTags", popularTags);
+        model.addAttribute("popularTags", tagService.getPopularTags());
         model.addAttribute("keyword", keyword);
-
-        PageResult<Post> pageResult;
-        
-        if (keyword != null && !keyword.trim().isEmpty()) {
-            pageResult = postService.findByKeyword(keyword, page, limit);
-        } else {
-            pageResult = postService.findAll(page, limit);
-        }
-        model.addAttribute("pageResult", pageResult);
-        model.addAttribute("posts", pageResult.getContent());
-        
-        
-
+        model.addAttribute("posts", posts);
 
         return "home";
-
-        
     }
 
     @GetMapping("/error")

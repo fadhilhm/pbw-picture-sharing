@@ -14,8 +14,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.Objects;
-
 @Controller
 @ControllerAdvice
 public class AccountController {
@@ -95,15 +93,6 @@ public class AccountController {
     }
 
     @RequiredSelf
-    @GetMapping("/{userId}/posts")
-    public String showUserPosts(
-            @PathVariable Integer userId,
-            Model model
-    ) {
-        return "profile/posts";
-    }
-
-    @RequiredSelf
     @GetMapping("/{userId}/reactions")
     public String showUserReactions(
             @PathVariable Integer userId,
@@ -156,7 +145,7 @@ public class AccountController {
             @RequestParam(defaultValue = "1") Integer page,
             Model model
     ) {
-        PageResult<Account> accounts = accountService.getUsers(query, page, 10);
+        PageResult<Account> accounts = accountService.findUsers(query, page, 10);
 
         model.addAttribute("userList", accounts);
         model.addAttribute("query", query);
@@ -179,7 +168,7 @@ public class AccountController {
 
         redirectAttributes.addAttribute("page", page);
         if (query != null && !query.isBlank()) redirectAttributes.addAttribute("query", query);
-        return "redirect:/{userId}/manage/accounts";
+        return "redirect:/{userId}/manage/users";
     }
 
     @RequiredSelf

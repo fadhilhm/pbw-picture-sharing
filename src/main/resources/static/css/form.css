@@ -96,3 +96,9 @@ input[disabled] {
     border-radius: 50%;
     object-fit: cover;
 }
+
+.field textarea {
+    height: 16rem;
+    padding: 0.5rem 1rem;
+    font-family: inherit;
+}

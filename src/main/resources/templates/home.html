@@ -17,18 +17,25 @@
         </div>
     </section>
     <section>
-        <div class="dropdown">
-            <button id="menu-btn">Options</button>
-            <div id="menu-list" class="menu">
-                <p>Newest</p>
-            </div>
-        </div>
+<!--        <div class="dropdown">-->
+<!--            <button id="menu-btn">Options</button>-->
+<!--            <div id="menu-list" class="menu">-->
+<!--                <p>Newest</p>-->
+<!--            </div>-->
+<!--        </div>-->
         <div class="post-container">
-            <th:block th:each="post : ${posts}">
-                <div th:replace="~{fragments/post :: card-view(${post})}"></div>
+            <th:block th:each="postInstance : ${posts.getContent()}">
+                <div th:replace="~{fragments/post :: card-view(${postInstance})}"></div>
             </th:block>
         </div>
-        <div th:replace="~{fragments/pagination :: pagination(${pageResult}, '/home')}"></div>
+
+        <p th:if="${#lists.isEmpty(posts.getContent())}" class="card">
+            No posts found.
+        </p>
+    </section>
+    <section id="pagination">
+        <div th:replace="~{fragments/layout :: pagination(@{/(keyword=${#strings.isEmpty(keyword) ? null : keyword})},
+                                                          ${posts})}"></div>
     </section>
 </main>
 </body>

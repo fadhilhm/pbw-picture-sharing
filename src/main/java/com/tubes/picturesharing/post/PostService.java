@@ -3,7 +3,10 @@ package com.tubes.picturesharing.post;
 import java.time.Instant;
 import java.util.List;
 
+import com.tubes.picturesharing.PageResult;
+import com.tubes.picturesharing.tag.TagRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -15,6 +18,9 @@ import com.tubes.picturesharing.file.FileService;
 public class PostService {
     @Autowired 
     private PostRepository postRepository;
+
+    @Autowired
+    private TagRepository tagRepository;
 
     @Autowired 
     private FileService fileService;
@@ -92,8 +98,18 @@ public class PostService {
         return postRepository.findByAccountId(accountId);
     }
 
-    public List<Post> findByKeyword(String keyword){
-        return postRepository.findByKeyword(keyword);
+    public PageResult<Post> find(String query, int page, int limit) {
+        PostCriteria criteria = PostCriteria.parse(query);
+
+        int totalItems = postRepository.count(criteria);
+        PageResult<Post> pageResult = PageResult.of(page, limit, totalItems);
+
+        List<Post> posts = postRepository.find(criteria, pageResult.getLimit(), pageResult.getOffset());
+        for (Post post : posts) {
+            post.setTags(tagRepository.findByPostId(post.getId()));
+        }
+
+        return pageResult.withContent(posts);
     }
 
     public PageResult<Post> findPostByLikes(int page, int limit){
