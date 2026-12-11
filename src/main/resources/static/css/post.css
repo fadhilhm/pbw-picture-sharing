@@ -1,20 +1,22 @@
 .post{
-    text-align: center;
-    display: inline-block;
-    width:240px;
-    height:349px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;        
+    height: 349px;
     padding: 20px;
-    box-sizing:border-box;
+    margin: 0;          
     border: 1px solid lightgray;
     border-radius: 5px;
-    margin: 10px;
+    box-sizing: border-box;
+    text-align: center;
 
     .postImage{
-        padding:0;
-        margin:0;
-        width: 192px;
+        width: 100%;        
         height: 192px;
-        box-sizing:border-box;
+        object-fit: cover;
+        margin: 0;
+        padding: 0;
     }
 
     .profilePicture{
@@ -31,6 +33,11 @@
         align-items: center;
         justify-content: space-between;
         gap:10px;
+        width:100%;
+
+        form{
+            flex-shrink: 0;
+        }
     }
     .heart-btn{
         position:relative;
@@ -53,10 +60,16 @@
         color:darkgray;
     }
     h2{
+        flex:1;
+        min-width:0;
         text-align: left;
         font-size: 16px;
         margin: 10px 0;
         height:58px;
+        padding: 0x;
+        display:flex;
+        justify-content:flex-start;
+        align-items: center;
         overflow-x:hidden;
         overflow-y:hidden;
     }
@@ -72,4 +85,13 @@
         align-items: center;
         gap:10px;
     }
+}
+
+.post-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+    width: 100%;
+    padding: 10px 0;
+    box-sizing: border-box;
 }
