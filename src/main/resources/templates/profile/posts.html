@@ -17,8 +17,8 @@
         </div>
     </section>
     <section id="pagination">
-        <div th:replace="~{fragments/layout :: pagination(@{/{id}/posts(id=${currentUser.id})},
-                                                      ${posts})}"></div>
+        <div th:replace="~{fragments/pagination :: pagination(@{/{id}/posts(id=${currentUser.id})},
+                                                              ${posts})}"></div>
     </section>
 </main>
 </body>

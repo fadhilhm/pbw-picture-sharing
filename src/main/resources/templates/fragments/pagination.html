@@ -1,30 +1,29 @@
-!DOCTYPE html>
-<html>
-    <head>
-        <title>Thymeleaf fragment: Pagination</title>
-    </head>
-    <body>
-        <div>
-            <div th:fragment="pagination(pageResult, baseUrl)">
-                <nav th:if="${pageResult != null and pageResult.totalPages>1}">
-                    <!-- Pagination content -->
-                     <ul class="pagination-container">
-                        <li>
-                            <a th:href="@{${baseUrl}(page=${pageResult.currentPage - 1}, limit=${pageResult.limit}, keyword=${keyword})}"
-                            th:class="${!pageResult.hasPrevious()} ? 'disabled' : null"><span>&laquo;</span></a>
-                        </li>
-                        <li th:each="i : ${#numbers.sequence(1, pageResult.totalPages)}">
-                            <a th:href="@{${baseUrl}(page=${i}, limit=${pageResult.limit}, keyword=${keyword})}"
-                               th:text="${i}"
-                               th:class="${i == pageResult.currentPage} ? 'disabled' : null"></a>
-                        </li>
-                        <li>
-                            <a th:href="@{${baseUrl}(page=${pageResult.currentPage + 1}, limit=${pageResult.limit}, keyword=${keyword})}"
-                                th:class="${!pageResult.hasNext()} ? 'disabled' : null"><span>&raquo;</span></a>
-                        </li>
-                     </ul>
-                </nav>
-            </div>
-        </div>
-    </body>
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="pagination(url, pageResult)"
+     class="pagination"
+     th:if="${pageResult.totalPages > 1}">
+
+    <span th:if="${pageResult.hasPrevious()}">
+        <a th:href="@{${url}(page=${pageResult.currentPage - 1})}">
+            &laquo; Prev
+        </a>
+    </span>
+
+    <th:block th:each="pageNum : ${#numbers.sequence(1, pageResult.totalPages)}">
+        <span th:classappend="${pageNum == pageResult.currentPage} ? 'active'">
+            <a th:href="@{${url}(page=${pageNum})}"
+               th:text="${pageNum}">
+            </a>
+        </span>
+    </th:block>
+
+    <span th:if="${pageResult.hasNext()}">
+        <a th:href="@{${url}(page=${pageResult.currentPage + 1})}">
+            Next &raquo;
+        </a>
+    </span>
+</div>
+</body>
 </html>
