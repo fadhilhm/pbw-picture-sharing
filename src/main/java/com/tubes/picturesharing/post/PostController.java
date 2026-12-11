@@ -2,6 +2,10 @@ package com.tubes.picturesharing.post;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.websocket.Session;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,11 +19,16 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.account.Account;
+import com.tubes.picturesharing.tag.Tag;
+import com.tubes.picturesharing.tag.TagService;
 
 @Controller
 public class PostController {
     @Autowired
     private PostService postService;
+
+    @Autowired
+    private TagService tagService;
 
 
     @GetMapping ("/posts/{id}")
@@ -41,19 +50,23 @@ public class PostController {
             return "redirect:/authenticate";
         }
         model.addAttribute("post",new Post());
+        List<Tag> tags= tagService.findAll();
+        model.addAttribute("tags",tags);
         return "post/create";
     }
 
     @PostMapping ("/posts")
     public String createNewPost(@ModelAttribute("post") Post newPost,
                                 @RequestParam("image") MultipartFile image,
+                                @RequestParam(value="tagIds",required=false) List<Integer> tagIds,
                                 Model model){
         Account user= (Account) model.getAttribute("currentUser");
         if(user==null){
-            return "redirect:/authentication";
+            return "redirect:/authenticate";
 
         }
-        postService.createPost(newPost, user, image);
+        Post createdPost=postService.createPost(newPost, user, image);
+        tagService.addTagsToPost(createdPost.getId(), tagIds);
         return "redirect:/home";
     }
 
@@ -70,7 +83,16 @@ public class PostController {
         if(!post.getAccount().getId().equals(user.getId())){
             return "redirect:/home";
         }
+
+        List<Tag> tagsList= tagService.getTagsByPostId(post.getId());
+        List<Integer> selectedTagIds= new ArrayList<>();
+        for(Tag tag : tagsList){
+            selectedTagIds.add(tag.getId());
+        }
+
         model.addAttribute("post", post);
+        model.addAttribute("tags",tagService.findAll());
+        model.addAttribute("selectedTagIds",selectedTagIds);
         return "post/edit";
     }
 
@@ -78,6 +100,7 @@ public class PostController {
     public String updatePost(@PathVariable("id") int id,
                              @ModelAttribute("post") Post updatedPost,
                              @RequestParam(value="image", required=false) MultipartFile image,
+                             @RequestParam(value="tagIds",required=false) List<Integer> tagIds,
                              Model model){
         Account user= (Account) model.getAttribute("currentUser");
         if(user==null){
@@ -88,6 +111,8 @@ public class PostController {
             return "redirect:/home";
         }
         postService.updatePost(oldPost, updatedPost, image);
+        tagService.deleteTagsByPostId(id);
+        tagService.addTagsToPost(oldPost.getId(), tagIds);
         return "redirect:/posts/"+id;
     }
 
@@ -95,7 +120,7 @@ public class PostController {
     public String deletePost(@PathVariable("id") int id, Model model){
         Account user= (Account) model.getAttribute("currentUser");
         if(user==null){
-            return "redirect:/authentication";
+            return "redirect:/authenticate";
         }
         Post post=postService.findById(id);
         if(post.getAccount().getId()!=user.getId()){

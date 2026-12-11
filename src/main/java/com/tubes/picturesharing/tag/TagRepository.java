@@ -72,7 +72,7 @@ public class TagRepository implements EntityRepository<Tag> {
 
     @Override
     public List<Tag> findAll() {
-        String sql = "SELECT * FROM tags";
+        String sql = "SELECT * FROM tags WHERE is_active=TRUE";
 
         return jdbcTemplate.query(sql, this::mapRowToTag);
     }
@@ -159,5 +159,15 @@ public class TagRepository implements EntityRepository<Tag> {
                 rs.getInt("id"),
                 rs.getString("name"),
                 rs.getObject("is_active", Boolean.class));
+    }
+
+    public void addTagToPost(int postId,int tagId){
+        String sql="INSERT INTO has_tag (post_id,tag_id) VALUES (?,?) ON CONFLICT DO NOTHING";
+        jdbcTemplate.update(sql,postId,tagId);
+    }
+
+    public void deleteTagsByPostId(int postId){
+        String sql= "DELETE FROM has_tag WHERE post_id=?";
+        jdbcTemplate.update(sql,postId);
     }
 }
