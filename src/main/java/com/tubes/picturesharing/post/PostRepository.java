@@ -13,6 +13,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import com.tubes.picturesharing.account.AccountRepository;
+import com.tubes.picturesharing.comment.CommentRepository;
 
 @Repository
 public class PostRepository implements EntityRepository<Post> {
@@ -21,6 +22,9 @@ public class PostRepository implements EntityRepository<Post> {
 
     @Autowired
     private AccountRepository accountRepository;
+
+    @Autowired
+    private CommentRepository commentRepository;
 
     @Transactional
     @Override
@@ -112,10 +116,10 @@ public class PostRepository implements EntityRepository<Post> {
 
     public int getCommentCount(int postId){
         Post post = findById(postId).orElse(null);
-        if(post.getComments() == null){
-            return 0;
+        if (post!=null){
+            return commentRepository.countByPostId(postId);
         }
-        return post.getComments().size();
+        return 0;
     }
 
     public void recordView(int postId, int accountId){

@@ -6,8 +6,8 @@ import com.tubes.picturesharing.account.Account;
 import com.tubes.picturesharing.comment.Comment;
 import com.tubes.picturesharing.tag.Tag;
 
-import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -23,10 +23,10 @@ public class Post{
     @NotNull
     private String urlImage;
     @NotNull
-    @Max(60)
+    @Size(max=60)
     private String title;
     @NotNull
-    @Max(120)
+    @Size(max=120)
     private String description;
     @NotNull 
     private Instant createdAt;
