@@ -36,7 +36,7 @@ public class HomeController {
             @RequestParam(required = false) String keyword,
             @RequestParam(defaultValue = "1") Integer page,
             Model model) {
-        PageResult<Post> posts = postService.find(keyword, page, 15);
+        PageResult<Post> posts = postService.find(keyword, page, 18);
 
         model.addAttribute("popularTags", tagService.getPopularTags());
         model.addAttribute("keyword", keyword);

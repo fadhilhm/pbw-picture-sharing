@@ -117,15 +117,17 @@ public class PostController {
         return "redirect:" + (referer != null ? referer : "/home");
     }
 
-    @GetMapping("/{accountId}/posts")
-    public String listPostsByAccount(@PathVariable("accountId") int accountId, Model model) {
+    @GetMapping("/{userId}/posts")
+    public String listPostsByAccount(
+            @PathVariable("userId") int accountId,
+            @RequestParam(defaultValue = "1") Integer page,
+            Model model) {
         Account user = (Account) model.getAttribute("currentUser");
         if(user==null){
             return "redirect:/authenticate";
         }
-        PageResult<Post> pageResult = postService.findByAccountId(accountId, 8, 0);
-        model.addAttribute("pageResult", pageResult);
-        model.addAttribute("posts", postService.findByAccountId(accountId));
+        PageResult<Post> posts = postService.findByAccountId(accountId, page, 16);
+        model.addAttribute("posts", posts);
         model.addAttribute("showEdit", true);
         return "profile/posts";
     }

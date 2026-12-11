@@ -112,36 +112,6 @@ public class PostService {
         return pageResult.withContent(posts);
     }
 
-    public PageResult<Post> findPostByLikes(int page, int limit){
-        int totalItems = postRepository.countAllPosts();
-        PageResult<Post> pageResult = PageResult.of(page, limit, totalItems);
-        if(totalItems==0){
-            return pageResult;
-        }
-        List<Post> posts = postRepository.findPostByLikesPaginated(pageResult.getLimit(), pageResult.getOffset());
-        return pageResult.withContent(posts);
-    }
-
-    public PageResult<Post> findAll(int page, int limit) {
-        int totalItems = postRepository.countAllPosts();
-        PageResult<Post> pageResult = PageResult.of(page, limit, totalItems);
-        if(totalItems==0){
-            return pageResult;
-        }
-        List<Post> posts = postRepository.findAllPaginated(pageResult.getLimit(), pageResult.getOffset());
-        return pageResult.withContent(posts);
-    }
-
-    public PageResult<Post> findByKeyword(String keyword, int page, int limit) {
-        int totalItems = postRepository.countByKeyword(keyword);
-        PageResult<Post> pageResult = PageResult.of(page, limit, totalItems);
-        if(totalItems==0){
-            return pageResult;
-        }
-        List<Post> posts = postRepository.findByKeywordPaginated(keyword, pageResult.getLimit(), pageResult.getOffset());
-        return pageResult.withContent(posts);
-    }
-
     public PageResult<Post> findByAccountId(int accountId, int page, int limit) {
         int totalItems = postRepository.countByAccountId(accountId);
         PageResult<Post> pageResult = PageResult.of(page, limit, totalItems);
@@ -151,25 +121,4 @@ public class PostService {
         List<Post> posts = postRepository.findByAccountIdPaginated(accountId, pageResult.getLimit(), pageResult.getOffset());
         return pageResult.withContent(posts);
     }
-
-    public PageResult<Post> findByViews(int page, int limit) {
-        int totalItems = postRepository.countAllPosts();
-        PageResult<Post> pageResult = PageResult.of(page, limit, totalItems);
-        if(totalItems==0){
-            return pageResult;
-        }
-        List<Post> posts = postRepository.findPostByViewsPaginated(pageResult.getLimit(), pageResult.getOffset());
-        return pageResult.withContent(posts);
-    }
-
-    public PageResult<Post> findLikedPostsByAccountId(int accountId, int page, int limit) {
-        int totalItems = postRepository.countLikedPostsByAccountId(accountId);
-        PageResult<Post> pageResult = PageResult.of(page, limit, totalItems);
-        if(totalItems==0){
-            return pageResult;
-        }
-        List<Post> posts = postRepository.findLikedPostsByAccountIdPaginated(accountId, pageResult.getLimit(), pageResult.getOffset());
-        return pageResult.withContent(posts);
-    }
-
 }

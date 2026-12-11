@@ -200,4 +200,15 @@ public class PostRepository implements EntityRepository<Post> {
 
         return "WHERE " + String.join(" AND ", conditions) + "\n";
     }
+
+    public int countByAccountId(int accountId){
+        String sql="SELECT COUNT(*) FROM posts WHERE account_id = ?";
+        Integer count=jdbcTemplate.queryForObject(sql, Integer.class,accountId);
+        return count != null ? count:0;
+    }
+
+    public List<Post> findByAccountIdPaginated(int accountId, int limit, int offset) {
+        String sql = "SELECT * FROM posts WHERE account_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?";
+        return jdbcTemplate.query(sql, this::mapRowToPost, accountId, limit, offset);
+    }
 }
