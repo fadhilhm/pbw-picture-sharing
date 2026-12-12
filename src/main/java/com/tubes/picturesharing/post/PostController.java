@@ -166,7 +166,6 @@ public class PostController {
         }
         PageResult<Post> posts = postService.findByAccountId(accountId, page, 16);
         model.addAttribute("posts", posts);
-        model.addAttribute("showEdit", true);
         return "profile/posts";
     }
 }

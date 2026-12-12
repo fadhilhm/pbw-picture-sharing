@@ -22,8 +22,8 @@
             </a>
             <a th:href="@{/(keyword='@' + ${post.account.username})}" th:text="${post.account.username}"></a>
         </div>
-        <a th:if="${showEdit == true && currentUser != null && currentUser.id == post.account.id}"
-           th:href="@{/posts/{id}/edit(id=${currentUser.id})}">Edit</a>
+        <a th:if="${currentUser != null && currentUser.id == post.account.id}"
+           th:href="@{/posts/{id}/edit(id=${post.id})}">Edit</a>
     </div>
 </div>
 </body>

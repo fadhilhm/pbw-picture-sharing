@@ -13,7 +13,7 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    background: white;
+    background: var(--primary-bg-color);
     border-radius: 0.5rem;
 }
 
@@ -87,18 +87,17 @@ input[disabled] {
 }
 
 .field input[type="file"]::file-selector-button:hover {
-    background-color: lightgrey;
+    background-color: var(--primary-color);
 }
 
 .field .image-preview {
     width: 12rem;
     height: 12rem;
-    border-radius: 50%;
     object-fit: cover;
 }
 
 .field textarea {
-    height: 16rem;
+    height: 4rem;
     padding: 0.5rem 1rem;
     font-family: inherit;
 }

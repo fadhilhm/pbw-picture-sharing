@@ -9,7 +9,7 @@ import java.time.Instant;
 
 @Service
 public class CommentService {
-    private static final int COMMENTS_PER_PAGE = 10;
+    private static final int COMMENTS_PER_PAGE = 5;
     private static final int MAX_COMMENT_LENGTH = 150;
 
     private final CommentRepository commentRepository;

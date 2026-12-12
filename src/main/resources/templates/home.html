@@ -9,7 +9,9 @@
 <body>
 <main>
     <section>
-        <h2>Popular Tags</h2>
+        <div class="form-title font-bold">
+            <p>Popular Tags</p>
+        </div>
         <div class="tag-container">
             <th:block th:each="tag : ${popularTags}">
                 <div th:replace="~{fragments/tag :: tagObject(${tag})}"></div>

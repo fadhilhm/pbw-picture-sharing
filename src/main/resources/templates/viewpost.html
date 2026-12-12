@@ -44,8 +44,12 @@
                     <div class="right-viewpost">
                         <img th:src="${post.urlImage}" alt="Post image" class="post-image">
                         <div class="profile">
-                            <img th:src="${post.account.urlPfp}" alt="Profile picture" class="profile-picture" />
-                            <span th:text="${post.account.username}"></span>
+                            <a th:href="@{/(keyword='@' + ${post.account.username})}">
+                                <img th:src="${post.account.urlPfp}" alt="Profile picture" class="profile-picture" />
+                            </a>
+                            <span>
+                                <a th:href="@{/(keyword='@' + ${post.account.username})}" th:text="${post.account.username}"></a>
+                            </span>
                         </div>
                     </div>
                 </div>

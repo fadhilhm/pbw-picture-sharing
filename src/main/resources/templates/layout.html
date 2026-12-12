@@ -4,22 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <title th:replace="${title}">Default Title</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
     <link rel="stylesheet" th:href="@{/css/form.css}">
     <link rel="stylesheet" th:href="@{/css/tab.css}">
     <link rel="stylesheet" th:href="@{/css/dropdown.css}">
-    <link rel="stylesheet" th:href="@{/css/layout.css}">
     <link rel="stylesheet" th:href="@{/css/tag.css}">
     <link rel="stylesheet" th:href="@{/css/account.css}">
     <link rel="stylesheet" th:href="@{/css/post.css}">
     <link rel="stylesheet" th:href="@{/css/viewpost.css}">
-    <link rel="stylesheet" th:href="@{/css/pagination.css}">
     <link rel="stylesheet" th:href="@{/css/comment.css}">
     <script th:src="@{/js/index.js}" defer></script>
 </head>
 <body class="font-normal">
     <header class="navbar">
         <a th:href="@{/home}" class="navbar-link font-bold">
-            <span class="navbar-item">P</span>
+            <span class="navbar-item logo">P</span>
         </a>
         <form th:action="@{/}" method="get" class="search-bar">
             <input type="text" name="keyword" th:value="${keyword}" placeholder="Search...">
