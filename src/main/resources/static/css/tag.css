@@ -22,8 +22,8 @@
 .selected-tags-container{
     display:flex;
     flex-wrap:wrap;
-    gap:8px;
-    margin-bottom: 8px;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
 }
 
 .selected-tags-container:empty{
@@ -38,7 +38,7 @@
     box-sizing: border-box;
     
     summary{
-        padding:8px 12px;
+        padding: 0.5rem 0.75rem;
         list-style: none;
         display:flex;
         justify-content: space-between;
@@ -52,7 +52,7 @@
 
     input{
         width: 100%;
-        padding: 6px 10px;
+        padding: 0.5rem 1rem;
         border: 1px solid black;
         border-radius: 4px;
         font-size: 0.85rem;
@@ -60,11 +60,23 @@
     }
 }
 
-.tag-options{
+.tag-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    padding: 12px;
-    max-height: 160px;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    max-height: 16rem;
     overflow-y: auto;
+}
+
+.tag-create {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tag-update {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
 }

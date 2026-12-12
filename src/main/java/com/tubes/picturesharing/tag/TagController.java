@@ -56,7 +56,7 @@ public class TagController {
         if (savedTag != null) redirectAttributes.addFlashAttribute("successMessage", "Tag created");
         else redirectAttributes.addFlashAttribute("errorMessage", "Failed to create tag");
 
-        return "redirect:/" + userId + "/manage/tags";
+        return "redirect:/{userId}/manage/tags";
     }
 
     @RequiredSelf
@@ -77,7 +77,7 @@ public class TagController {
             redirectAttributes.addFlashAttribute("errorMessage", "Tag not found");
             redirectAttributes.addAttribute("page", page);
             if (query != null && !query.isBlank()) redirectAttributes.addAttribute("query", query);
-            return "redirect:/" + userId + "/manage/tags";
+            return "redirect:/{userId}/manage/tags";
         }
 
         tagService.validateUpdate(oldTag, newTag, result);
@@ -116,6 +116,6 @@ public class TagController {
         if (!query.isBlank()) redirectAttributes.addAttribute("query", query);
 
         redirectAttributes.addAttribute("page", page);
-        return "redirect:/" + userId + "/manage/tags";
+        return "redirect:/{userId}/manage/tags";
     }
 }

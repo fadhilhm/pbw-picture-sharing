@@ -15,8 +15,8 @@
         <form method="post"
               th:object="${tag}"
               th:action="@{/{userId}/manage/tags/create(userId=${currentUser.id})}"
-              style="margin-bottom: 12px;">
-            <div style="display: flex; align-items: center; gap: 8px;">
+              class="tag-create">
+            <div class="tag-create">
                 <input type="text"
                        th:field="*{name}"
                        maxlength="25"
@@ -43,9 +43,9 @@
                 <div class="card tag-card">
                     <div th:replace="~{fragments/tag :: tagObject(${tagInstance})}"></div>
 
-                    <span style="display: inline-flex; align-items: center; gap: 8px;">
+                    <span class="tag-update">
                         <form method="post"
-                              style="display: inline-flex; align-items: center; gap: 8px;"
+                              class="tag-update"
                               th:action="@{/{userId}/manage/tags/{tagId}/update(userId=${currentUser.id}, tagId=${tagInstance.id})}">
                             <input type="hidden" name="page" th:value="${tagList.getCurrentPage()}">
                             <input type="hidden" name="query" th:value="${query}">

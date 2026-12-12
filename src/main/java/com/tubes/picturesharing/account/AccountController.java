@@ -116,11 +116,11 @@ public class AccountController {
     }
 
     @RequiredSelf
-    @PostMapping("/{userId}/manage/my-account/update")
+    @PostMapping("/{userId}/manage/my-account")
     public String updateSelfAccount(
             @PathVariable Integer userId,
             @RequestParam(required = false) MultipartFile image,
-            @ModelAttribute("account") Account newAccount,
+            @Valid @ModelAttribute("account") Account newAccount,
             BindingResult result,
             @RequestParam(required = false) String confirmPassword,
             HttpSession session,
@@ -135,7 +135,7 @@ public class AccountController {
 
         int rowAffected = accountService.update(oldAccount, newAccount, image);
         redirectAttributes.addFlashAttribute("success", rowAffected == 1);
-        return "redirect:/" + userId + "/manage/my-account";
+        return "redirect:/{userId}/manage/my-account";
     }
 
     @RequiredSelf
@@ -202,6 +202,6 @@ public class AccountController {
 
         account = accountService.register(account, "admin");
         redirectAttributes.addFlashAttribute("success", account != null);
-        return "redirect:/" + userId + "/manage/admins";
+        return "redirect:/{userId}/manage/admins";
     }
 }
