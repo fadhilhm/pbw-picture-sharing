@@ -90,7 +90,7 @@ public class PostController {
     public String editPost(@PathVariable("id") int id,
                            HttpSession session,
                            Model model){
-        Account user= (Account) session.getAttribute("currentUser");
+        Account user= (Account) model.getAttribute("currentUser");
         if(user==null){
             return "redirect:/authenticate";
         }

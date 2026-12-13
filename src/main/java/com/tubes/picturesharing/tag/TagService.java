@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.tubes.picturesharing.PageResult;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BindingResult;
 
 @Service
@@ -119,6 +120,15 @@ public class TagService {
                 result.rejectValue("name", "error.tag", "Tag name is already taken");
             }
         }
+    }
+    @Transactional
+    public int deleteTag(int tagId){
+        Tag tag = tagRepository.findById(tagId).orElse(null);
+        if(tag==null){
+            return 0;
+        }
+        tagRepository.deleteTagAssociation(tagId);
+        return tagRepository.deleteById(tagId);
     }
 }
 

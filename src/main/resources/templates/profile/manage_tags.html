@@ -59,17 +59,15 @@
                         </form>
 
                         <form method="post"
-                              th:action="@{/{userId}/manage/tags/{tagId}/toggle-status(userId=${currentUser.id}, tagId=${tagInstance.id})}"
-                              th:data-confirm="${tagInstance.active}
-                                  ? 'Are you sure you want to deactivate #' + ${tagInstance.name} + '?'
-                                  : 'Are you sure you want to reactivate #' + ${tagInstance.name} + '?'"
+                              th:action="@{/{userId}/manage/tags/{tagId}/delete(userId=${currentUser.id}, tagId=${tagInstance.id})}"
+                              th:data-confirm="'Are you sure you want to delete #' + ${tagInstance.name} + '?'"
                               onsubmit="return confirm(this.dataset.confirm);">
                             <input type="hidden" name="page" th:value="${tagList.getCurrentPage()}">
                             <input type="hidden" name="query" th:value="${query}">
 
                             <button type="submit"
-                                    th:text="${tagInstance.active} ? 'Deactivate' : 'Reactivate'"
-                                    th:class="${tagInstance.active} ? 'delete-btn' : 'add-btn'">
+                                    th:text="Delete"
+                                    class="delete-btn">
                             </button>
                         </form>
                     </span>

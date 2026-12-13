@@ -217,4 +217,10 @@ public class TagRepository implements EntityRepository<Tag> {
 
         return jdbcTemplate.query(sql, this::tagStatisticRowMapper);
     }
+    @Transactional
+    public int deleteTagAssociation(int tagId){
+        String sql = "DELETE FROM has_tag WHERE tag_id = ?";
+        return jdbcTemplate.update(sql, tagId);
+
+    }
 }

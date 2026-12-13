@@ -100,9 +100,30 @@ public class TagController {
         return "redirect:/" + userId + "/manage/tags";
     }
 
+    // @RequiredSelf
+    // @RequiredRoles(roles = "admin")
+    // @PostMapping("/{userId}/manage/tags/{tagId}/toggle-status")
+    // public String toggleTagStatus(
+    //         @PathVariable Integer userId,
+    //         @PathVariable Integer tagId,
+    //         @RequestParam(defaultValue = "") String query,
+    //         @RequestParam(defaultValue = "1") Integer page,
+    //         RedirectAttributes redirectAttributes
+    // ) {
+    //     String error = tagService.toggleTagStatus(tagId);
+
+    //     if (error != null) redirectAttributes.addFlashAttribute("errorMessage", error);
+    //     else redirectAttributes.addFlashAttribute("successMessage", "Tag status updated.");
+
+    //     if (!query.isBlank()) redirectAttributes.addAttribute("query", query);
+
+    //     redirectAttributes.addAttribute("page", page);
+    //     return "redirect:/{userId}/manage/tags";
+    // }
+
     @RequiredSelf
     @RequiredRoles(roles = "admin")
-    @PostMapping("/{userId}/manage/tags/{tagId}/toggle-status")
+    @PostMapping("/{userId}/manage/tags/{tagId}/delete")
     public String toggleTagStatus(
             @PathVariable Integer userId,
             @PathVariable Integer tagId,
@@ -110,10 +131,10 @@ public class TagController {
             @RequestParam(defaultValue = "1") Integer page,
             RedirectAttributes redirectAttributes
     ) {
-        String error = tagService.toggleTagStatus(tagId);
+        int rowsAffected = tagService.deleteTag(tagId);
 
-        if (error != null) redirectAttributes.addFlashAttribute("errorMessage", error);
-        else redirectAttributes.addFlashAttribute("successMessage", "Tag status updated.");
+        if (rowsAffected == 1) redirectAttributes.addFlashAttribute("successMessage", "Tag deleted successfully.");
+        else redirectAttributes.addFlashAttribute("errorMessage", "Failed to delete tag.");
 
         if (!query.isBlank()) redirectAttributes.addAttribute("query", query);
 
