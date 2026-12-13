@@ -49,6 +49,9 @@ public class PostService {
     }
 
     public int deletePost(Post post){
+        if(post.getUrlImage()!=null){
+            fileService.deleteImage(post.getUrlImage());
+        }
         return postRepository.deleteById(post.getId());
     }
 
