@@ -57,7 +57,6 @@ public class TagService {
         return tagRepository.save(newTag);
     }
 
-    //Update existing tag name
     public int updateTagName(Tag oldTag, Tag newTag) {
         oldTag.setName(newTag.getName());
         return tagRepository.update(oldTag);
