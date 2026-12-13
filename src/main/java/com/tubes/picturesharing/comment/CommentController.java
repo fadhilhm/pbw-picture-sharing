@@ -1,9 +1,13 @@
 package com.tubes.picturesharing.comment;
 
+import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.account.Account;
+import com.tubes.picturesharing.annotation.RequiredSelf;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -15,12 +19,10 @@ public class CommentController {
     private CommentService commentService;
 
     @PostMapping("/posts/{postId}/comments")
-    public String addComment(@PathVariable("postId") int postId,
-                             @RequestParam("text") String text,
-                             Model model,
-                             RedirectAttributes redirectAttributes) {
+    public String addComment(@PathVariable("postId") int postId, @RequestParam("text") String text,
+                             Model model, RedirectAttributes redirectAttributes) {
         Account user = (Account) model.getAttribute("currentUser");
-        if (user == null) {
+        if (user==null) {
             return "redirect:/authenticate";
         }
 
@@ -33,5 +35,22 @@ public class CommentController {
         }
 
         return "redirect:/posts/" + postId;
+    }
+
+    @RequiredSelf
+    @GetMapping("/{userId}/reactions/comments")
+    public String showReceivedComments(@PathVariable Integer userId, @RequestParam(defaultValue = "1") int page,
+                                       @RequestParam(defaultValue = "newest") String sort,
+                                       Model model) {
+        Account user = (Account) model.getAttribute("currentUser");
+        if (user == null) {return "redirect:/authenticate";}
+
+        boolean newestFirst = !"oldest".equals(sort);
+        PageResult<CommentView> receivedComments = commentService.getReceivedComments(user, page, newestFirst);
+
+        model.addAttribute("receivedComments", receivedComments);
+        model.addAttribute("sort", newestFirst ? "newest" : "oldest");
+
+        return "profile/received_comments";
     }
 }

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${currentUser.username + ' - Received Comments'}"></title>
+</head>
+<body>
+<main>
+    <div th:replace="~{profile/menu :: tabMenu('reactions', 'received comments')}"></div>
+
+    <section>
+        <div class="form-title font-bold">
+            <p>Received Comments</p>
+        </div>
+
+        <div class="comment-sort">
+            <a th:href="@{/{id}/reactions/comments(id=${currentUser.id}, sort='newest')}"
+               th:classappend="${sort == 'newest'} ? 'active'">Newest</a>
+            <a th:href="@{/{id}/reactions/comments(id=${currentUser.id}, sort='oldest')}"
+               th:classappend="${sort == 'oldest'} ? 'active'">Oldest</a>
+        </div>
+
+        <div th:replace="~{fragments/comment :: commentList(${receivedComments.content})}"></div>
+    </section>
+</main>
+</body>
+</html>
