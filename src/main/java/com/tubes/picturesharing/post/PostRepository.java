@@ -81,6 +81,10 @@ public class PostRepository implements EntityRepository<Post> {
     @Override
     public int deleteById(int id) {
         String sql="DELETE FROM posts WHERE id = ?";
+        jdbcTemplate.update("DELETE FROM likes WHERE post_id = ?", id);
+        jdbcTemplate.update("DELETE FROM views WHERE post_id = ?", id);
+        jdbcTemplate.update("DELETE FROM has_tag WHERE post_id = ?", id);
+        jdbcTemplate.update("DELETE FROM comments WHERE post_id = ?", id);
         return jdbcTemplate.update(sql,id);
     }
 

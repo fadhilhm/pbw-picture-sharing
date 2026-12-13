@@ -66,7 +66,7 @@ public class PostController {
             return "redirect:/authenticate";
         }
         model.addAttribute("post",new Post());
-        List<Tag> tags = tagService.findActiveTags("");
+        List<Tag> tags = tagService.findAll();
         model.addAttribute("tags",tags);
         return "post/create";
     }
@@ -90,7 +90,7 @@ public class PostController {
     public String editPost(@PathVariable("id") int id,
                            HttpSession session,
                            Model model){
-        Account user= (Account) session.getAttribute("loggedInUser");
+        Account user= (Account) session.getAttribute("currentUser");
         if(user==null){
             return "redirect:/authenticate";
         }
@@ -139,7 +139,7 @@ public class PostController {
             return "redirect:/authenticate";
         }
         Post post=postService.findById(id);
-        if(post.getAccount().getId()!=user.getId()){
+        if(!post.getAccount().getId().equals(user.getId())){
             return "redirect:/home";
         }
         postService.deletePost(post);
