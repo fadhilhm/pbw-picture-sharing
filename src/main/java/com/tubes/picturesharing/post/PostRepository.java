@@ -136,16 +136,26 @@ public class PostRepository implements EntityRepository<Post> {
         jdbcTemplate.update(sql,accountId,postId);
     }
 
-    public List<Post> find(PostCriteria criteria, int limit, int offset) {
+    public List<Post> find(PostCriteria criteria, String sort, int limit, int offset) {
         List<Object> parameter = new ArrayList<>();
         String conditionStatement = buildCondition(criteria, parameter);
+
+        String sortCondition;
+        if (sort.equals("views")){
+            sortCondition="ORDER BY (SELECT COUNT(*) FROM views v WHERE v.post_id=p.id) DESC, p.id DESC\n";
+        }
+        else if(sort.equals("likes")){
+            sortCondition="ORDER BY (SELECT COUNT(*) FROM likes l WHERE l.post_id=p.id) DESC, p.id DESC\n";
+        }
+        else{
+            sortCondition="ORDER BY p.created_at DESC, p.id DESC\n";
+        }
 
         String sql = """
                 SELECT p.*
                 FROM posts p
                 JOIN accounts a ON p.account_id = a.id
-                """ + conditionStatement + """
-                ORDER BY p.created_at DESC
+                """ + conditionStatement + sortCondition+ """
                 LIMIT ? OFFSET ?
                 """;
 

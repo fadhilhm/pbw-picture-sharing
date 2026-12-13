@@ -19,12 +19,16 @@
         </div>
     </section>
     <section>
-<!--        <div class="dropdown">-->
-<!--            <button id="menu-btn">Options</button>-->
-<!--            <div id="menu-list" class="menu">-->
-<!--                <p>Newest</p>-->
-<!--            </div>-->
-<!--        </div>-->
+       <form th:action="@{/}" method="get" class="sort-form">
+            <input type="hidden" name="keyword" th:if="${!#strings.isEmpty(keyword)}" th:value="${keyword}">
+
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select" name="sort" onchange="this.form.submit()">
+                <option value="newest" th:selected="${sort == null or sort == 'newest'}">Newest</option>
+                <option value="views" th:selected="${sort == 'views'}">Most Viewed</option>
+                <option value="likes" th:selected="${sort == 'likes'}">Likes</option>
+            </select>
+        </form>
         <div class="post-container">
             <th:block th:each="postInstance : ${posts.getContent()}">
                 <div th:replace="~{fragments/post :: card-view(${postInstance})}"></div>

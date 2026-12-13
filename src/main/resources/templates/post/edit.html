@@ -13,32 +13,34 @@
                     <form class="form-group" th:action="@{/posts/{id}/edit(id=${post.id})}" th:object="${post}" method="post" enctype="multipart/form-data">
                         <div th:replace="~{fragments/form :: imageInputField('post', 'Image', 'image', ${post.urlImage}, false)}"></div>
                         <div th:replace="~{fragments/form :: objectInputField('post', 'Title', 'title', 'text', 'Type your title', true, 60)}"></div>
-                        <div class="field font-normal">
-                            <label>Tags:</label>
+                        <fieldset class="field font-normal tag-fieldset">
+                            <legend>Tags:</legend>
                             <div id="selected-tags" class="selected-tags-container"></div>
 
-                            <details class="tag-dropdown">
-                                <summary>Select tags</summary>
-                                <div class="tag-search-box">
-                                    <input type="text"
-                                           id="tag-search"
-                                           placeholder="Search tags..."
-                                           oninput="filterTags(this.value)">
+                            <div class="tag-dropdown-container" id="tag-dropdown">
+                                <button type="button" class="tag-dropdown-trigger">
+                                    <span>Select tags...</span>
+                                    <span>▾</span>
+                                </button>
+
+                                <div class="tag-dropdown-menu">
+                                    <div class="tag-search-box">
+                                        <input type="text" id="tag-search" placeholder="Search tags...">
+                                    </div>
+                                    <div class="tag-options">
+                                        <label th:each="tag : ${tags}" class="tag-checkbox-pill">
+                                            <input type="checkbox"
+                                                name="tagIds"
+                                                th:value="${tag.id}"
+                                                th:data-name="${tag.name}"
+                                                th:checked="${selectedTagIds != null and #lists.contains(selectedTagIds, tag.id)}">
+                                            <span th:text="${tag.name}"></span>
+                                        </label>
+                                        <p id="no-tags-msg" class="no-tags-msg" style="display: none;">No matching tags found.</p>
+                                    </div>
                                 </div>
-                                <div class="tag-options">
-                                    <label th:each="tag : ${tags}" class="tag">
-                                        <input type="checkbox"
-                                               name="tagIds"
-                                               th:value="${tag.id}"
-                                               th:data-name="${tag.name}"
-                                               th:checked="${selectedTagIds != null and #lists.contains(selectedTagIds, tag.id)}"
-                                               onchange="renderSelectedTags()">
-                                        <span th:text="${tag.name}"></span>
-                                    </label>
-                                    <p id="no-tags-msg" class="no-tags-msg" style="display: none;">No matching tags found.</p>
-                                </div>
-                            </details>
-                        </div>
+                            </div>
+                        </fieldset>
                         
                         <div class="field font-normal">
                             <label for="description">Description:</label>

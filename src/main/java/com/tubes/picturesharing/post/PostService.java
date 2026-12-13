@@ -10,7 +10,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.account.Account;
 import com.tubes.picturesharing.file.FileService;
 
@@ -98,13 +97,13 @@ public class PostService {
         return postRepository.findByAccountId(accountId);
     }
 
-    public PageResult<Post> find(String query, int page, int limit) {
+    public PageResult<Post> find(String query, String sort,int page, int limit) {
         PostCriteria criteria = PostCriteria.parse(query);
 
         int totalItems = postRepository.count(criteria);
         PageResult<Post> pageResult = PageResult.of(page, limit, totalItems);
 
-        List<Post> posts = postRepository.find(criteria, pageResult.getLimit(), pageResult.getOffset());
+        List<Post> posts = postRepository.find(criteria, sort,pageResult.getLimit(), pageResult.getOffset());
         for (Post post : posts) {
             post.setTags(tagRepository.findByPostId(post.getId()));
         }

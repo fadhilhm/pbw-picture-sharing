@@ -19,38 +19,59 @@
     gap: 1rem;
 }
 
-.selected-tags-container{
-    display:flex;
-    flex-wrap:wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-}
+.tag-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
 
-.selected-tags-container:empty{
-    display:none;
-}
-
-.tag-dropdown{
-    width:100%;
-    border: 1px solid black;
-    border-radius:5px;
-    background-color: var(--primary-bg-color);
-    box-sizing: border-box;
-    
-    summary{
-        padding: 0.5rem 0.75rem;
-        list-style: none;
-        display:flex;
-        justify-content: space-between;
-        align-items: center;
-        color:#333;
+    legend {
+        padding: 0;
+        margin-bottom: 0.4rem;
     }
+}
+
+.tag-dropdown-container {
+    position: relative;
+    width: 100%;
+}
+
+.tag-dropdown-trigger {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: var(--primary-bg-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #333;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.tag-dropdown-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.25rem);
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: white;
+    z-index: 10;
+    box-sizing: border-box;
+}
+
+.tag-dropdown-container.active-tag-dropdown .tag-dropdown-menu {
+    display: flex;
 }
 
 .tag-search-box {
     padding: 0.5rem 1rem;
 
-    input{
+    input {
         width: 100%;
         padding: 0.5rem 1rem;
         border: 1px solid black;
@@ -69,14 +90,66 @@
     overflow-y: auto;
 }
 
-.tag-create {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.tag-update {
+.tag-checkbox-pill {
     display: inline-flex;
     align-items: center;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid black;
+    border-radius: 4px;
+    background-color: white;
+    color: black;
+    font-size: 0.85rem;
+    cursor: pointer;
+    user-select: none;
+
+    input[type="checkbox"] {
+        display: none;
+    }
+
+    &:has(input:checked) {
+        background-color: var(--secondary-color);
+        font-weight: bold;
+    }
+}
+
+.selected-tags-container {
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.selected-tags-container:empty {
+    display: none;
+}
+
+.selected-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 4px;
+    background-color: var(--secondary-color);
+    color: black;
+    font-size: 0.85rem;
+}
+
+.remove-tag-btn {
+    border: none;
+    background: none;
+    color: #333;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0.15rem;
+
+    &:hover {
+        color: black;
+    }
+}
+
+.no-tags-msg {
+    color: darkgray;
+    font-size: 0.85rem;
+    margin: 0;
 }

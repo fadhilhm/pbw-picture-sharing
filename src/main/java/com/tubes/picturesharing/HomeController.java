@@ -35,11 +35,13 @@ public class HomeController {
     public String showHomePage(
             @RequestParam(required = false) String keyword,
             @RequestParam(defaultValue = "1") Integer page,
+            @RequestParam(defaultValue = "newest") String sort,
             Model model) {
-        PageResult<Post> posts = postService.find(keyword, page, 18);
+        PageResult<Post> posts = postService.find(keyword,sort, page, 18);
 
         model.addAttribute("popularTags", tagService.getPopularTags());
         model.addAttribute("keyword", keyword);
+        model.addAttribute("sort",sort);
         model.addAttribute("posts", posts);
 
         return "home";
