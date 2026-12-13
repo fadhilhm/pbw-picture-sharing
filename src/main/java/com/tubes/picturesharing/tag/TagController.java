@@ -30,6 +30,8 @@ public class TagController {
         model.addAttribute("tagList", tags);
         model.addAttribute("query", query);
         model.addAttribute("tag", new Tag());
+        model.addAttribute("stats", tagService.findTagStatistic());
+        System.out.println(tagService.findTagStatistic());
 
         return "profile/manage_tags";
     }

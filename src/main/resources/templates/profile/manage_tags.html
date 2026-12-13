@@ -85,6 +85,46 @@
         <div th:replace="~{fragments/pagination :: pagination(@{/{id}/manage/tags(id=${currentUser.id}, query=${#strings.isEmpty(query) ? null : query})},
                                                               ${tagList})}"></div>
     </section>
+    <section>
+        <div class="form-title font-bold">
+            <p>Top 5 Tags</p>
+        </div>
+        <div class="card chart-card">
+            <canvas id="dashboard-chart"></canvas>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:inline="javascript">
+        // https://www.chartjs.org/docs/latest/samples/bar/floating.html
+        // https://www.chartjs.org/docs/latest/general/fonts.html
+        // di edit awooga
+        const tagStatistics = /*[[${stats}]]*/ [];
+
+        const tagsLabel = tagStatistics.map(t => t.topTagName);
+        const tagsData = tagStatistics.map(t => t.topTagCount);
+        const colors = ['red', 'blue', 'green', 'yellow', 'purple'];
+
+        Chart.defaults.font.size = 16;
+
+        // Setup
+        const data = {
+            labels: tagsLabel,
+            datasets: [{
+                label: 'Top 5 Tags',
+                data: tagsData,
+                backgroundColor: colors,
+                hoverOffset: 4
+            }]
+        };
+
+        // Config
+        const config = {
+            type: 'doughnut',
+            data: data,
+        };
+
+        new Chart(document.getElementById('dashboard-chart'), config);
+    </script>
 </main>
 </body>
 </html>

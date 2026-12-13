@@ -40,7 +40,7 @@
         </p>
     </section>
     <section id="pagination">
-        <div th:replace="~{fragments/pagination :: pagination(@{/(keyword=${#strings.isEmpty(keyword) ? null : keyword})},
+        <div th:replace="~{fragments/pagination :: pagination(@{/(keyword=${#strings.isEmpty(keyword) ? null : keyword}, sort=${sort})},
                                                               ${posts})}"></div>
     </section>
 </main>

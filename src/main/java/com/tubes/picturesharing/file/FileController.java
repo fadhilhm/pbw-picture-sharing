@@ -15,7 +15,7 @@ public class FileController {
     @Autowired
     private FileService fileService;
 
-    @GetMapping("/uploads/{folder}/{image:.+}")
+    @GetMapping("/uploads/{folder}/{image}")
     @ResponseBody
     public ResponseEntity<Resource> serveImage(
             @PathVariable String folder,
