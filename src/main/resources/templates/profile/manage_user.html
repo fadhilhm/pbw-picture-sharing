@@ -38,17 +38,15 @@
                 <div class="card">
                     <div th:replace="~{fragments/card :: accountCard(${userInstance})}"></div>
                     <form method="post"
-                          th:action="@{/{userId}/manage/users/{targetId}/toggle(userId=${currentUser.id}, targetId=${userInstance.id})}"
-                          th:data-confirm="${userInstance.active}
-                              ? 'Are you sure you want to deactivate @' + ${userInstance.username} + '?'
-                              : 'Are you sure you want to reactivate @' + ${userInstance.username} + '?'"
+                          th:action="@{/{userId}/manage/users/{targetId}/delete(userId=${currentUser.id}, targetId=${userInstance.id})}"
+                          th:data-confirm="'Are you sure you want to delete @' + ${userInstance.username}"
                           onsubmit="return confirm(this.dataset.confirm);">
                         <input type="hidden" name="page" th:value="${userList.getCurrentPage()}">
                         <input type="hidden" name="query" th:value="${query}">
 
                         <button type="submit"
-                                th:text="${userInstance.active} ? 'Deactivate' : 'Reactivate'"
-                                th:class="${userInstance.active} ? 'delete-btn' : 'add-btn'">
+                                class="delete-btn">
+                            Delete
                         </button>
                     </form>
                 </div>

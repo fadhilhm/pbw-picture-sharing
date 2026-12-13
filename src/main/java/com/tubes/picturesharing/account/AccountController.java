@@ -3,6 +3,8 @@ package com.tubes.picturesharing.account;
 import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.annotation.RequiredRoles;
 import com.tubes.picturesharing.annotation.RequiredSelf;
+import com.tubes.picturesharing.post.Post;
+import com.tubes.picturesharing.post.PostService;
 import com.tubes.picturesharing.tag.TagService;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -19,6 +21,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class AccountController {
     @Autowired
     private AccountService accountService;
+
+    @Autowired
+    private PostService postService;
 
     @Autowired
     private TagService tagService;
@@ -47,7 +52,7 @@ public class AccountController {
             @RequestParam String confirmPassword,
             HttpSession session
     ) {
-        accountService.validateDuplicateRegistration(account, confirmPassword, result);
+        accountService.validateRegistration(account, confirmPassword, result);
 
         if (result.hasErrors()) {
             return "authentication";
@@ -95,15 +100,6 @@ public class AccountController {
     }
 
     @RequiredSelf
-    @GetMapping("/{userId}/reactions")
-    public String showUserReactions(
-            @PathVariable Integer userId,
-            Model model
-    ) {
-        return "profile/reactions";
-    }
-
-    @RequiredSelf
     @GetMapping("/{userId}/manage/my-account")
     public String showUserManageSelfAccount(
             @PathVariable Integer userId,
@@ -120,14 +116,14 @@ public class AccountController {
     public String updateSelfAccount(
             @PathVariable Integer userId,
             @RequestParam(required = false) MultipartFile image,
-            @Valid @ModelAttribute("account") Account newAccount,
+            @ModelAttribute("account") Account newAccount,
             BindingResult result,
             @RequestParam(required = false) String confirmPassword,
             HttpSession session,
             RedirectAttributes redirectAttributes
     ) {
         Account oldAccount = (Account) session.getAttribute("loggedInUser");
-        accountService.validateDuplicateUpdate(oldAccount, newAccount, confirmPassword, result);
+        accountService.validateUpdate(oldAccount, newAccount, confirmPassword, result);
 
         if (result.hasErrors()) {
             return "profile/manage_my_account";
@@ -154,19 +150,39 @@ public class AccountController {
         return "profile/manage_user";
     }
 
+//    @RequiredSelf
+//    @RequiredRoles(roles = "admin")
+//    @PostMapping("/{userId}/manage/users/{targetId}/toggle")
+//    public String toggleAccountStatus(
+//            @PathVariable Integer userId,
+//            @PathVariable Integer targetId,
+//            @RequestParam(required = false) String query,
+//            @RequestParam(defaultValue = "1") Integer page,
+//            RedirectAttributes redirectAttributes
+//    ) {
+//        String error = accountService.toggleAccountStatus(targetId);
+//        if (error != null) redirectAttributes.addFlashAttribute("errorMessage", error);
+//        else redirectAttributes.addFlashAttribute("successMessage", "Account status updated");
+//
+//        redirectAttributes.addAttribute("page", page);
+//        if (query != null && !query.isBlank()) redirectAttributes.addAttribute("query", query);
+//        return "redirect:/{userId}/manage/users";
+//    }
+
     @RequiredSelf
     @RequiredRoles(roles = "admin")
-    @PostMapping("/{userId}/manage/users/{targetId}/toggle")
-    public String toggleAccountStatus(
+    @PostMapping("/{userId}/manage/users/{targetId}/delete")
+    public String deleteAccount(
             @PathVariable Integer userId,
             @PathVariable Integer targetId,
             @RequestParam(required = false) String query,
             @RequestParam(defaultValue = "1") Integer page,
             RedirectAttributes redirectAttributes
     ) {
-        String error = accountService.toggleAccountStatus(targetId);
-        if (error != null) redirectAttributes.addFlashAttribute("errorMessage", error);
-        else redirectAttributes.addFlashAttribute("successMessage", "Account status updated");
+        int rowAffected = accountService.delete(targetId);
+
+        if (rowAffected == 1) redirectAttributes.addFlashAttribute("successMessage", "Account deleted");
+        else redirectAttributes.addFlashAttribute("errorMessage", "Account doesn't exist");
 
         redirectAttributes.addAttribute("page", page);
         if (query != null && !query.isBlank()) redirectAttributes.addAttribute("query", query);
@@ -194,7 +210,7 @@ public class AccountController {
             @RequestParam String confirmPassword,
             RedirectAttributes redirectAttributes
     ) {
-        accountService.validateDuplicateRegistration(account, confirmPassword, result);
+        accountService.validateRegistration(account, confirmPassword, result);
 
         if (result.hasErrors()) {
             return "profile/manage_admin";

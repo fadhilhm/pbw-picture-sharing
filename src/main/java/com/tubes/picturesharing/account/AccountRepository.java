@@ -197,7 +197,9 @@ public class AccountRepository implements EntityRepository<Account> {
                 DELETE FROM accounts
                 WHERE id = ?
                 """;
-
+        jdbcTemplate.update("DELETE FROM likes WHERE account_id = ?", id);
+        jdbcTemplate.update("DELETE FROM views WHERE account_id = ?", id);
+        jdbcTemplate.update("DELETE FROM comments WHERE account_id = ?", id);
         return jdbcTemplate.update(sql, id);
     }
 

@@ -13,10 +13,8 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.MalformedURLException;
-import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.UUID;
 
 // src 1: https://medium.com/@dulanjayasandaruwan1998/uploading-images-in-a-spring-boot-project-a-step-by-step-guide-8a55248ea520
@@ -35,7 +33,7 @@ public class    FileService {
         try {
             BufferedImage bufferedImage = ImageIO.read(image.getInputStream());
 
-            Path uploadDirectory = Paths.get(UPLOAD_DIR, folder);
+            Path uploadDirectory = Path.of(UPLOAD_DIR, folder);
             Files.createDirectories(uploadDirectory);
 
             String fileName = uploader.getId() + "_" + UUID.randomUUID() + ".webp";
@@ -49,7 +47,7 @@ public class    FileService {
         }
     }
 
-    public String saveImage(Post post,MultipartFile image,String folder){
+    public String saveImage(Post post, MultipartFile image,String folder){
         if (image == null || image.isEmpty()) {
             return null;
         }
@@ -57,7 +55,7 @@ public class    FileService {
         try {
             BufferedImage bufferedImage = ImageIO.read(image.getInputStream());
 
-            Path uploadDirectory = Paths.get(UPLOAD_DIR, folder);
+            Path uploadDirectory = Path.of(UPLOAD_DIR, folder);
             Files.createDirectories(uploadDirectory);
 
             String fileName = post.getAccount().getId() + "_" + post.getId() + "_" + UUID.randomUUID() + ".webp";
@@ -79,7 +77,7 @@ public class    FileService {
 
         try {
             String relativePath = imageUrl.substring(urlPrefix.length());
-            Path filePath = Paths.get(UPLOAD_DIR, relativePath);
+            Path filePath = Path.of(UPLOAD_DIR, relativePath);
             Files.deleteIfExists(filePath);
         } catch (IOException e) {
             throw new UncheckedIOException("Failed to delete image: " + imageUrl, e);
@@ -88,7 +86,7 @@ public class    FileService {
 
     public Resource loadImageAsResource(String folder, String filename) {
         try {
-            Path filePath = Paths.get(UPLOAD_DIR, folder, filename);
+            Path filePath = Path.of(UPLOAD_DIR, folder, filename);
             Resource resource = new UrlResource(filePath.toUri());
 
             if (resource.exists() || resource.isReadable())
