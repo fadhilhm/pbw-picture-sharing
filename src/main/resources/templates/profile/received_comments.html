@@ -21,7 +21,6 @@
         </div>
 
         <div th:replace="~{fragments/comment :: commentList(${receivedComments.content})}"></div>
-        <div th:replace="~{fragments/comment :: commentList(${receivedComments.content})}"></div>
         <div th:replace="~{fragments/pagination :: pagination(@{/{id}/reactions/comments(id=${currentUser.id}, sort=${sort})}, ${receivedComments})}"></div>
     </section>
 </main>
