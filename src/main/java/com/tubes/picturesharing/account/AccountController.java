@@ -150,25 +150,6 @@ public class AccountController {
         return "profile/manage_user";
     }
 
-//    @RequiredSelf
-//    @RequiredRoles(roles = "admin")
-//    @PostMapping("/{userId}/manage/users/{targetId}/toggle")
-//    public String toggleAccountStatus(
-//            @PathVariable Integer userId,
-//            @PathVariable Integer targetId,
-//            @RequestParam(required = false) String query,
-//            @RequestParam(defaultValue = "1") Integer page,
-//            RedirectAttributes redirectAttributes
-//    ) {
-//        String error = accountService.toggleAccountStatus(targetId);
-//        if (error != null) redirectAttributes.addFlashAttribute("errorMessage", error);
-//        else redirectAttributes.addFlashAttribute("successMessage", "Account status updated");
-//
-//        redirectAttributes.addAttribute("page", page);
-//        if (query != null && !query.isBlank()) redirectAttributes.addAttribute("query", query);
-//        return "redirect:/{userId}/manage/users";
-//    }
-
     @RequiredSelf
     @RequiredRoles(roles = "admin")
     @PostMapping("/{userId}/manage/users/{targetId}/delete")
