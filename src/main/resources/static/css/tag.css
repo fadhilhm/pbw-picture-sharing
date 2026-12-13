@@ -153,3 +153,15 @@
     font-size: 0.85rem;
     margin: 0;
 }
+
+.tag-create {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tag-update {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}

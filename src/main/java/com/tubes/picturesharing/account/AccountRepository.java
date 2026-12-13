@@ -15,7 +15,7 @@ public class AccountRepository implements EntityRepository<Account> {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    public RowMapper<Account> rowMapper = (rs, rowNum) -> {
+    private RowMapper<Account> accountRowMapper = (rs, rowNum) -> {
         Account account = new Account();
 
         account.setId(rs.getInt("id"));
@@ -29,6 +29,19 @@ public class AccountRepository implements EntityRepository<Account> {
         account.setCreatedAt(rs.getTimestamp("created_at").toInstant());
 
         return account;
+    };
+
+    private RowMapper<AccountStatistic> accountStatisticRowMapper = (rs, rowNum) -> {
+        AccountStatistic accountStatistic = new AccountStatistic();
+
+        accountStatistic.setTotalPosts(rs.getInt("total_posts"));
+        accountStatistic.setTotalViews(rs.getInt("total_views"));
+        accountStatistic.setLikesReceived(rs.getInt("likes_received"));
+        accountStatistic.setCommentsReceived(rs.getInt("likes_received"));
+        accountStatistic.setLikesGiven(rs.getInt("likes_given"));
+        accountStatistic.setTopTag(rs.getString("top_tag"));
+
+        return accountStatistic;
     };
 
     @Transactional
@@ -67,7 +80,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 WHERE id = ?
                 """;
 
-        List<Account> accounts = jdbcTemplate.query(sql, rowMapper, id);
+        List<Account> accounts = jdbcTemplate.query(sql, accountRowMapper, id);
         return accounts.isEmpty() ? Optional.empty() : Optional.of(accounts.getFirst());
     }
 
@@ -79,7 +92,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 ORDER BY id
                 """;
 
-        return jdbcTemplate.query(sql, rowMapper);
+        return jdbcTemplate.query(sql, accountRowMapper);
     }
 
     public List<Account> find(String query, int limit, int offset) {
@@ -93,7 +106,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 """;
 
         String pattern = "%" + query.trim() + "%";
-        return jdbcTemplate.query(sql, rowMapper, pattern, pattern, limit, offset);
+        return jdbcTemplate.query(sql, accountRowMapper, pattern, pattern, limit, offset);
     }
 
     public Optional<Account> findByUsername(String username) {
@@ -104,7 +117,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 AND is_active = TRUE
                 """;
 
-        List<Account> accounts = jdbcTemplate.query(sql, rowMapper, username);
+        List<Account> accounts = jdbcTemplate.query(sql, accountRowMapper, username);
         return accounts.isEmpty() ? Optional.empty() : Optional.of(accounts.getFirst());
     }
 
@@ -116,7 +129,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 AND is_active = TRUE
                 """;
 
-        List<Account> accounts = jdbcTemplate.query(sql, rowMapper, email);
+        List<Account> accounts = jdbcTemplate.query(sql, accountRowMapper, email);
         return accounts.isEmpty() ? Optional.empty() : Optional.of(accounts.getFirst());
     }
 
@@ -130,7 +143,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 AND is_active = TRUE
                 """;
 
-        return jdbcTemplate.query(sql, rowMapper, pattern);
+        return jdbcTemplate.query(sql, accountRowMapper, pattern);
     }
 
     public List<Account> findByRole(String query, String role, int limit, int offset) {
@@ -145,7 +158,7 @@ public class AccountRepository implements EntityRepository<Account> {
                 """;
 
         String pattern = "%" + query.trim() + "%";
-        return jdbcTemplate.query(sql, rowMapper, pattern, pattern, role, limit, offset);
+        return jdbcTemplate.query(sql, accountRowMapper, pattern, pattern, role, limit, offset);
     }
 
     @Transactional
@@ -235,17 +248,6 @@ public class AccountRepository implements EntityRepository<Account> {
                      LIMIT 1) AS top_tag
                 """;
 
-        return jdbcTemplate.queryForObject(
-                sql,
-                (rs, rowNum) -> new AccountStatistic(
-                    rs.getInt("total_posts"),
-                    rs.getInt("total_views"),
-                    rs.getInt("likes_received"),
-                    rs.getInt("comments_received"),
-                    rs.getInt("likes_given"),
-                    rs.getString("top_tag")
-                ),
-                id, id, id, id, id, id
-        );
+        return jdbcTemplate.queryForObject(sql, accountStatisticRowMapper, id, id, id, id, id, id);
     }
 }

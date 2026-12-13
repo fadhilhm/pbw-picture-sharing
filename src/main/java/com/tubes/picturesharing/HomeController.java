@@ -41,7 +41,7 @@ public class HomeController {
 
         model.addAttribute("popularTags", tagService.getPopularTags());
         model.addAttribute("keyword", keyword);
-        model.addAttribute("sort",sort);
+        model.addAttribute("sort", sort);
         model.addAttribute("posts", posts);
 
         return "home";
