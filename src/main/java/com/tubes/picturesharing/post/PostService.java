@@ -1,7 +1,9 @@
 package com.tubes.picturesharing.post;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.tag.TagRepository;
@@ -15,27 +17,29 @@ import com.tubes.picturesharing.file.FileService;
 
 @Service 
 public class PostService {
-    @Autowired 
+    @Autowired
     private PostRepository postRepository;
 
     @Autowired
     private TagRepository tagRepository;
 
-    @Autowired 
+    @Autowired
     private FileService fileService;
 
-    public Post createPost(Post newPost,Account currentUser, MultipartFile image){
+    private Random random = new Random();
+
+    public Post createPost(Post newPost, Account currentUser, MultipartFile image) {
         newPost.setAccount(currentUser);
         newPost.setCreatedAt(Instant.now());
         String newUrlImage = fileService.saveImage(newPost, image, "posts");
         newPost.setUrlImage(newUrlImage);
 
-        newPost=postRepository.save(newPost);
+        newPost = postRepository.save(newPost);
 
         return newPost;
     }
 
-    public int updatePost(Post oldPost,Post newPost,MultipartFile image){
+    public int updatePost(Post oldPost, Post newPost, MultipartFile image) {
         oldPost.setTitle(newPost.getTitle());
         oldPost.setDescription(newPost.getDescription());
 
@@ -48,65 +52,64 @@ public class PostService {
         return postRepository.update(oldPost);
     }
 
-    public int deletePost(Post post){
-        if(post.getUrlImage()!=null){
+    public int deletePost(Post post) {
+        if (post.getUrlImage() != null) {
             fileService.deleteImage(post.getUrlImage());
         }
         return postRepository.deleteById(post.getId());
     }
 
-    public boolean postLikedByUser(int postId, Account currentUser){
-        if (currentUser==null){
+    public boolean postLikedByUser(int postId, Account currentUser) {
+        if (currentUser == null) {
             return false;
         }
         return postRepository.postLikedByUser(postId, currentUser.getId());
     }
 
-    public int getViewCount(int postId){
+    public int getViewCount(int postId) {
         return postRepository.getViewCount(postId);
     }
 
-    public int getLikeCount(int postId){
+    public int getLikeCount(int postId) {
         return postRepository.getLikeCount(postId);
 
     }
 
-    public int getCommentCount(int postId){
+    public int getCommentCount(int postId) {
         return postRepository.getCommentCount(postId);
     }
 
-    public List<Post> findAll(){
+    public List<Post> findAll() {
         return postRepository.findAll();
     }
 
-    public Post findById(int postId){
+    public Post findById(int postId) {
         return postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found with id: " + postId));
     }
 
-    public void recordView(int postId,int accountId){
-        postRepository.recordView(postId,accountId);
+    public void recordView(int postId, int accountId) {
+        postRepository.recordView(postId, accountId);
     }
 
-    public void toggleLike(int postId, Account currentUser){
-        if(postRepository.postLikedByUser(postId, currentUser.getId())){
-            postRepository.removeLike(postId,currentUser.getId());
-        }
-        else{
-            postRepository.addLike(postId,currentUser.getId());
+    public void toggleLike(int postId, Account currentUser) {
+        if (postRepository.postLikedByUser(postId, currentUser.getId())) {
+            postRepository.removeLike(postId, currentUser.getId());
+        } else {
+            postRepository.addLike(postId, currentUser.getId());
         }
     }
 
-    public List<Post> findByAccountId(int accountId){
+    public List<Post> findByAccountId(int accountId) {
         return postRepository.findByAccountId(accountId);
     }
 
-    public PageResult<Post> find(String query, String sort,int page, int limit) {
+    public PageResult<Post> find(String query, String sort, int page, int limit) {
         PostCriteria criteria = PostCriteria.parse(query);
 
         int totalItems = postRepository.count(criteria);
         PageResult<Post> pageResult = PageResult.of(page, limit, totalItems);
 
-        List<Post> posts = postRepository.find(criteria, sort,pageResult.getLimit(), pageResult.getOffset());
+        List<Post> posts = postRepository.find(criteria, sort, pageResult.getLimit(), pageResult.getOffset());
         for (Post post : posts) {
             post.setTags(tagRepository.findByPostId(post.getId()));
         }
@@ -117,7 +120,7 @@ public class PostService {
     public PageResult<Post> findByAccountId(int accountId, int page, int limit) {
         int totalItems = postRepository.countByAccountId(accountId);
         PageResult<Post> pageResult = PageResult.of(page, limit, totalItems);
-        if(totalItems==0){
+        if (totalItems == 0) {
             return pageResult;
         }
         List<Post> posts = postRepository.findByAccountIdPaginated(accountId, pageResult.getLimit(), pageResult.getOffset());

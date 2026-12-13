@@ -8,6 +8,23 @@
 </head>
 <body>
 <main>
+    <th:block th:if="${#strings.isEmpty(keyword)}">
+        <section>
+                <div class="slideshow-container font-bold">
+                    <th:block th:each="i : ${#numbers.sequence(0, slidePosts.size()-1)}">
+                        <div class="mySlides fade">
+                            <img th:src="${slidePosts.get(i).urlImage}">
+                            <div class="slideshow-text" th:text="${slidePosts.get(i).title}">Caption Two</div>
+                        </div>
+                    </th:block>
+                </div>
+                <div style="text-align:center">
+                    <th:block th:each="i : ${#numbers.sequence(0, slidePosts.size()-1)}">
+                            <span class="slideshow-dot"></span>
+                    </th:block>
+                </div>
+        </section>
+    </th:block>
     <section>
         <div class="form-title font-bold">
             <p>Popular Tags</p>

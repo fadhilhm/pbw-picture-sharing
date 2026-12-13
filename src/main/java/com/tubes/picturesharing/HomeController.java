@@ -38,8 +38,10 @@ public class HomeController {
             @RequestParam(defaultValue = "newest") String sort,
             Model model) {
         PageResult<Post> posts = postService.find(keyword,sort, page, 18);
+        PageResult<Post> topPosts = postService.find(keyword,"views", 1, 10);
 
         model.addAttribute("popularTags", tagService.getPopularTags());
+        model.addAttribute("slidePosts", topPosts.getContent());
         model.addAttribute("keyword", keyword);
         model.addAttribute("sort", sort);
         model.addAttribute("posts", posts);
