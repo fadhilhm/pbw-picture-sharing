@@ -3,7 +3,6 @@ package com.tubes.picturesharing.tag;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -78,7 +77,7 @@ public class TagRepository implements EntityRepository<Tag> {
         return jdbcTemplate.query(sql, this::tagRowMapper);
     }
 
-    public List<Tag> find(String name, int limit , int offset) {
+    public List<Tag> find(String name, int limit, int offset) {
         String sql = "SELECT * FROM tags WHERE name ILIKE ? ORDER BY id LIMIT ? OFFSET ?";
 
         return jdbcTemplate.query(
@@ -87,7 +86,6 @@ public class TagRepository implements EntityRepository<Tag> {
                 "%" + name.trim() + "%", limit, offset);
     }
 
-    // Retrieve popular tags based on the number of posts using each tag.
     public List<Tag> findPopularTags(int limit) {
 
         String sql = """
@@ -111,8 +109,6 @@ public class TagRepository implements EntityRepository<Tag> {
                 limit);
     }
 
-    // Search for active tags by their name.
-    // ILIKE allows case-insensitive searching.
     public List<Tag> searchActiveByName(String keyword) {
 
         String sql = """
@@ -164,12 +160,11 @@ public class TagRepository implements EntityRepository<Tag> {
 
     private TagStatistic tagStatisticRowMapper(ResultSet rs, int rowNum) throws SQLException {
         return new TagStatistic(
-            rs.getString("name"),
-            rs.getInt("total_posts")
-        );
+                rs.getString("name"),
+                rs.getInt("total_posts"));
     }
 
-    public int count(String keyword){
+    public int count(String keyword) {
         String sql = """
                 SELECT COUNT(*)
                 FROM tags
@@ -178,11 +173,11 @@ public class TagRepository implements EntityRepository<Tag> {
         Integer result = jdbcTemplate.queryForObject(
                 sql,
                 Integer.class,
-                "%" + (keyword == null ? "" : keyword.trim()) + "%"
-        );
-        return result == null ? 0: result;
+                "%" + (keyword == null ? "" : keyword.trim()) + "%");
+        return result == null ? 0 : result;
     }
-    public Optional <Tag> findByName(String name) {
+
+    public Optional<Tag> findByName(String name) {
         String sql = """
                 SELECT *
                 FROM tags
@@ -193,14 +188,14 @@ public class TagRepository implements EntityRepository<Tag> {
         return tags.isEmpty() ? Optional.empty() : Optional.of(tags.getFirst());
     }
 
-    public void addTagToPost(int postId,int tagId){
-        String sql="INSERT INTO has_tag (post_id,tag_id) VALUES (?,?) ON CONFLICT DO NOTHING";
-        jdbcTemplate.update(sql,postId,tagId);
+    public void addTagToPost(int postId, int tagId) {
+        String sql = "INSERT INTO has_tag (post_id,tag_id) VALUES (?,?) ON CONFLICT DO NOTHING";
+        jdbcTemplate.update(sql, postId, tagId);
     }
 
-    public void deleteTagsByPostId(int postId){
-        String sql= "DELETE FROM has_tag WHERE post_id=?";
-        jdbcTemplate.update(sql,postId);
+    public void deleteTagsByPostId(int postId) {
+        String sql = "DELETE FROM has_tag WHERE post_id=?";
+        jdbcTemplate.update(sql, postId);
     }
 
     public List<TagStatistic> findStatistic() {
@@ -217,8 +212,9 @@ public class TagRepository implements EntityRepository<Tag> {
 
         return jdbcTemplate.query(sql, this::tagStatisticRowMapper);
     }
+
     @Transactional
-    public int deleteTagAssociation(int tagId){
+    public int deleteTagAssociation(int tagId) {
         String sql = "DELETE FROM has_tag WHERE tag_id = ?";
         return jdbcTemplate.update(sql, tagId);
 
