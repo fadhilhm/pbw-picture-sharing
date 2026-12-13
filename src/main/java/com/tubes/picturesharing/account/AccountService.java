@@ -132,7 +132,7 @@ public class AccountService {
         }
 
         String newPassword = newAccount.getPassword().trim();
-        if (newPassword.length() < 8) {
+        if (!newPassword.isBlank() && newPassword.length() < 8) {
             result.rejectValue("password", "error.account", "Password must be at least 8 characters");
         }
 
