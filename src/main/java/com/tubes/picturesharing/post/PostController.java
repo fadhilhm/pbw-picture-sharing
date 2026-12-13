@@ -37,7 +37,8 @@ public class PostController {
 
 
     @GetMapping ("/posts/{id}")
-    public String viewPost(@PathVariable ("id") int id, @RequestParam(defaultValue="1") int page, Model model){
+    public String viewPost(@PathVariable ("id") int id, @RequestParam(defaultValue="1") int page, 
+                            @RequestParam(defaultValue="newest") String sort, Model model){
         Account user= (Account) model.getAttribute("currentUser");
 
         if(user!=null){
@@ -46,9 +47,11 @@ public class PostController {
         Post post=postService.findById(id);
         model.addAttribute("post",post);
 
-        PageResult<CommentView> comments = commentService.getCommentsForPost(id, page, true);
+        boolean newestFirst = !"oldest".equals(sort);
+        PageResult<CommentView> comments = commentService.getCommentsForPost(id, page, newestFirst);
         model.addAttribute("comments",comments.getContent());
         model.addAttribute("commentPage",comments);
+        model.addAttribute("sort", newestFirst ? "newest":"oldest");
 
         List<Tag> tags = tagService.getTagsByPostId(post.getId());
         model.addAttribute("tags", tags);
