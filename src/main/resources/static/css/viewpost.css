@@ -132,20 +132,4 @@
 .edit-delete{
     display:flex;
     justify-content: space-between;
-
-    button{
-        margin:20px;
-        padding: 0.5rem 1rem;
-        border-radius: 10%;
-        border: 1px solid #333;
-        background-color: antiquewhite;
-    }
-
-    .delete{
-        background-color: #c0392b;
-        border-color: #c0392b;
-        color:white;
-    }
-
-
 }
