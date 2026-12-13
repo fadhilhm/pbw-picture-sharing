@@ -57,3 +57,16 @@
     align-items: flex-start;
     gap: 1rem;
 }
+
+.comment-sort {
+    display: flex; gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.comment-sort a {color: #888888; text-decoration: none;}
+
+.comment-sort a.active {
+    color: #222222; font-weight: 700;
+    border-bottom: 2px solid #222222;
+}
