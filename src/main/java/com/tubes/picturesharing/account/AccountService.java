@@ -2,6 +2,9 @@ package com.tubes.picturesharing.account;
 
 import com.tubes.picturesharing.PageResult;
 import com.tubes.picturesharing.file.FileService;
+import com.tubes.picturesharing.post.Post;
+import com.tubes.picturesharing.post.PostRepository;
+import com.tubes.picturesharing.post.PostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -22,7 +25,12 @@ public class AccountService {
     private AccountRepository accountRepository;
 
     @Autowired
+    private PostRepository postRepository;
+
+    @Autowired
     private FileService fileService;
+    @Autowired
+    private PostService postService;
 
     public Account register(Account newAccount, String role) {
         boolean isDuplicate = isEmailTaken(newAccount.getEmail())
@@ -80,7 +88,19 @@ public class AccountService {
         return accountRepository.update(oldAccount);
     }
 
-    public void validateDuplicateRegistration(Account account, String confirmPassword, BindingResult result) {
+    public int delete(int id) {
+        // delete pfp
+        Account target = findById(id);
+        fileService.deleteImage(target.getUrlPfp());
+
+        // delete posts
+        List<Post> targetPosts = postRepository.findByAccountId(id);
+        for (Post p : targetPosts) postService.deletePost(p);
+
+        return accountRepository.deleteById(id);
+    }
+
+    public void validateRegistration(Account account, String confirmPassword, BindingResult result) {
         if (!Objects.equals(account.getPassword(), confirmPassword)) {
             result.rejectValue("password", "error.account", "Passwords do not match");
         }
@@ -92,7 +112,7 @@ public class AccountService {
         }
     }
 
-    public void validateDuplicateUpdate(Account oldAccount, Account newAccount, String confirmPassword, BindingResult result) {
+    public void validateUpdate(Account oldAccount, Account newAccount, String confirmPassword, BindingResult result) {
         if (newAccount.getUsername() == null || newAccount.getUsername().isBlank()) {
             result.rejectValue("username", "error.account", "Username is required");
         } else if (!oldAccount.getUsername().equalsIgnoreCase(newAccount.getUsername())
@@ -111,8 +131,12 @@ public class AccountService {
             result.rejectValue("name", "error.account", "Name is required");
         }
 
-        String newPassword = newAccount.getPassword();
-        if (newPassword != null && !newPassword.isBlank() && !newPassword.equals(confirmPassword)) {
+        String newPassword = newAccount.getPassword().trim();
+        if (newPassword.length() < 8) {
+            result.rejectValue("password", "error.account", "Password must be at least 8 characters");
+        }
+
+        if (!newPassword.isBlank() && !newPassword.equals(confirmPassword)) {
             result.rejectValue("password", "error.account", "Passwords do not match");
         }
     }
@@ -127,6 +151,10 @@ public class AccountService {
         Account account = accountRepository.findByEmail(email).orElse(null);
 
         return account != null;
+    }
+
+    public Account findById(int id) {
+        return accountRepository.findById(id).orElse(null);
     }
 
     public PageResult<Account> findUsers(String query, int page, int limit) {

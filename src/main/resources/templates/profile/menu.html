@@ -6,7 +6,7 @@
         <nav class="tab-menu">
             <div th:replace="~{fragments/tab :: tabItem('Dashboard', @{/{id}/dashboard(id=${currentUser.id})}, ${activeTab == 'dashboard'})}"></div>
             <div th:replace="~{fragments/tab :: tabItem('Posts', @{/{id}/posts(id=${currentUser.id})}, ${activeTab == 'posts'})}"></div>
-            <div th:replace="~{fragments/tab :: tabItem('Reactions', @{/{id}/reactions(id=${currentUser.id})}, ${activeTab == 'reactions'})}"></div>
+            <div th:replace="~{fragments/tab :: tabItem('Reactions', @{/{id}/reactions/comments(id=${currentUser.id})}, ${activeTab == 'reactions'})}"></div>
             <div th:replace="~{fragments/tab :: tabItem('Manage', @{/{id}/manage/my-account(id=${currentUser.id})}, ${activeTab == 'manage'})}"></div>
         </nav>
     </div>
@@ -18,11 +18,6 @@
             <div th:replace="~{fragments/tab :: tabItem('Admins', @{/{id}/manage/admins(id=${currentUser.id})}, ${activeSubtab == 'admins'})}"></div>
             <div th:replace="~{fragments/tab :: tabItem('Tags', @{/{id}/manage/tags(id=${currentUser.id})}, ${activeSubtab == 'tags'})}"></div>
         </th:block>
-    </nav>
-    
-    <nav th:if="${activeTab == 'reactions'}" class="tab-menu">
-        <div th:replace="~{fragments/tab :: tabItem('Liked Posts', @{/{id}/reactions(id=${currentUser.id})}, ${activeSubtab == 'liked posts'})}"></div>
-        <div th:replace="~{fragments/tab :: tabItem('Received Comments', @{/{id}/reactions/comments(id=${currentUser.id})}, ${activeSubtab == 'received comments'})}"></div>
     </nav>
 </th:block>
 </body>
