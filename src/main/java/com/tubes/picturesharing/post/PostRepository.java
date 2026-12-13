@@ -142,7 +142,7 @@ public class PostRepository implements EntityRepository<Post> {
 
     public List<Post> find(PostCriteria criteria, String sort, int limit, int offset) {
         List<Object> parameter = new ArrayList<>();
-        String conditionStatement = buildCondition(criteria, parameter);
+        String whereCondition = createCondition(criteria, parameter);
 
         String sortCondition;
         if (sort.equals("views")){
@@ -159,7 +159,7 @@ public class PostRepository implements EntityRepository<Post> {
                 SELECT p.*
                 FROM posts p
                 JOIN accounts a ON p.account_id = a.id
-                """ + conditionStatement + sortCondition+ """
+                """ + whereCondition + sortCondition+ """
                 LIMIT ? OFFSET ?
                 """;
 
@@ -170,19 +170,19 @@ public class PostRepository implements EntityRepository<Post> {
 
     public int count(PostCriteria criteria) {
         List<Object> parameter = new ArrayList<>();
-        String whereClause = buildCondition(criteria, parameter);
+        String whereCondition = createCondition(criteria, parameter);
 
         String sql = """
                 SELECT COUNT(*)
                 FROM posts p
                 JOIN accounts a ON p.account_id = a.id
-                """ + whereClause;
+                """ + whereCondition;
 
         Integer total = jdbcTemplate.queryForObject(sql, Integer.class, parameter.toArray());
         return total != null ? total : 0;
     }
 
-    private String buildCondition(PostCriteria criteria, List<Object> parameter) {
+    private String createCondition(PostCriteria criteria, List<Object> parameter) {
         List<String> conditions = new ArrayList<>();
 
         for (String username : criteria.getUsernames()) {

@@ -5,49 +5,35 @@ import java.util.List;
 
 import com.tubes.picturesharing.PageResult;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BindingResult;
 
 @Service
 public class TagService {
+    private static final int POPULAR_TAG_LIMIT = 10;
 
-    // Maximum number of tags displayed in the Popular Tags section.
-    private static final int POPULAR_TAG_LIMIT = 15;
-
-    // Repository responsible for communicating with the tags table.
     private final TagRepository tagRepository;
 
-
-    // Constructor injection:
-    // Spring automatically provides the TagRepository dependency.
     public TagService(TagRepository tagRepository) {
         this.tagRepository = tagRepository;
     }
 
-    // 1. GET POPULAR TAGS
-
-    // Retrieves the 15 most popular active tags.
-    // Popularity is determined by the number of posts
-    // associated with each tag.
     public List<Tag> getPopularTags() {
-
         return tagRepository.findPopularTags(POPULAR_TAG_LIMIT);
     }
 
-    // 2. SEARCH TAGS
+    public List<TagStatistic> findTagStatistic() {
+        return tagRepository.findStatistic();
+    }
 
     public Tag findById(int id) {
         return tagRepository.findById(id).orElse(null);
     }
 
-    // Searches for tags based on the keyword provided by the user.
-    // Example: "Mobile" can return "MobileLegends".
     public List<Tag> findActiveTags(String keyword) {
-        // Ask the repository to find matching active tags.
         return tagRepository.searchActiveByName(keyword);
     }
 
-    //Get tags by post id
-    //retrives all active tags attached to a specific post.
     public List<Tag> getTagsByPostId(int postId){
         return tagRepository.findByPostId(postId);
     }
@@ -134,6 +120,15 @@ public class TagService {
                 result.rejectValue("name", "error.tag", "Tag name is already taken");
             }
         }
+    }
+    @Transactional
+    public int deleteTag(int tagId){
+        Tag tag = tagRepository.findById(tagId).orElse(null);
+        if(tag==null){
+            return 0;
+        }
+        tagRepository.deleteTagAssociation(tagId);
+        return tagRepository.deleteById(tagId);
     }
 }
 

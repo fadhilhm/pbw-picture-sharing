@@ -3,6 +3,7 @@ package com.tubes.picturesharing.tag;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -44,7 +45,7 @@ public class TagRepository implements EntityRepository<Tag> {
     public Optional<Tag> findById(int id) {
         String sql = "SELECT * FROM tags WHERE id = ?";
 
-        List<Tag> tags = jdbcTemplate.query(sql, this::mapRowToTag, id);
+        List<Tag> tags = jdbcTemplate.query(sql, this::tagRowMapper, id);
 
         return tags.isEmpty()
                 ? Optional.empty()
@@ -66,7 +67,7 @@ public class TagRepository implements EntityRepository<Tag> {
 
         return jdbcTemplate.query(
                 sql,
-                this::mapRowToTag,
+                this::tagRowMapper,
                 postId);
     }
 
@@ -74,7 +75,7 @@ public class TagRepository implements EntityRepository<Tag> {
     public List<Tag> findAll() {
         String sql = "SELECT * FROM tags WHERE is_active=TRUE";
 
-        return jdbcTemplate.query(sql, this::mapRowToTag);
+        return jdbcTemplate.query(sql, this::tagRowMapper);
     }
 
     public List<Tag> find(String name, int limit , int offset) {
@@ -82,7 +83,7 @@ public class TagRepository implements EntityRepository<Tag> {
 
         return jdbcTemplate.query(
                 sql,
-                this::mapRowToTag,
+                this::tagRowMapper,
                 "%" + name.trim() + "%", limit, offset);
     }
 
@@ -106,7 +107,7 @@ public class TagRepository implements EntityRepository<Tag> {
 
         return jdbcTemplate.query(
                 sql,
-                this::mapRowToTag,
+                this::tagRowMapper,
                 limit);
     }
 
@@ -124,7 +125,7 @@ public class TagRepository implements EntityRepository<Tag> {
 
         return jdbcTemplate.query(
                 sql,
-                this::mapRowToTag,
+                this::tagRowMapper,
                 "%" + keyword + "%");
     }
 
@@ -152,7 +153,7 @@ public class TagRepository implements EntityRepository<Tag> {
         return jdbcTemplate.update(sql, id);
     }
 
-    private Tag mapRowToTag(ResultSet rs, int rowNum)
+    private Tag tagRowMapper(ResultSet rs, int rowNum)
             throws SQLException {
 
         return new Tag(
@@ -160,6 +161,14 @@ public class TagRepository implements EntityRepository<Tag> {
                 rs.getString("name"),
                 rs.getObject("is_active", Boolean.class));
     }
+
+    private TagStatistic tagStatisticRowMapper(ResultSet rs, int rowNum) throws SQLException {
+        return new TagStatistic(
+            rs.getString("name"),
+            rs.getInt("total_posts")
+        );
+    }
+
     public int count(String keyword){
         String sql = """
                 SELECT COUNT(*)
@@ -180,7 +189,7 @@ public class TagRepository implements EntityRepository<Tag> {
                 WHERE name ILIKE ?;
                 """;
 
-        List<Tag> tags = jdbcTemplate.query(sql, this::mapRowToTag, name);
+        List<Tag> tags = jdbcTemplate.query(sql, this::tagRowMapper, name);
         return tags.isEmpty() ? Optional.empty() : Optional.of(tags.getFirst());
     }
 
@@ -192,5 +201,26 @@ public class TagRepository implements EntityRepository<Tag> {
     public void deleteTagsByPostId(int postId){
         String sql= "DELETE FROM has_tag WHERE post_id=?";
         jdbcTemplate.update(sql,postId);
+    }
+
+    public List<TagStatistic> findStatistic() {
+        String sql = """
+                SELECT
+                    name,
+                    COUNT(tag_id) AS total_posts
+                FROM tags
+                JOIN has_tag ON id = tag_id
+                GROUP BY id
+                ORDER BY total_posts DESC
+                LIMIT 5
+                """;
+
+        return jdbcTemplate.query(sql, this::tagStatisticRowMapper);
+    }
+    @Transactional
+    public int deleteTagAssociation(int tagId){
+        String sql = "DELETE FROM has_tag WHERE tag_id = ?";
+        return jdbcTemplate.update(sql, tagId);
+
     }
 }
