@@ -77,12 +77,10 @@
                 </form>
                 <p class="comment-error" th:if="${commentError!=null}" th:text="${commentError}"></p>
 
-                <div th:replace="~{fragments/comment :: commentList(${comments})}"></div> 
-                <div th:replace="~{fragments/pagination :: pagination(@{/posts/{id}(id=${post.id}, sort=${sort})}, ${commentPage})}"></div>
+                <div th:replace="~{fragments/comment :: commentList(${comments})}"></div>
             </section>
             <section id="pagination">
-                <div th:replace="~{fragments/pagination :: pagination(@{/posts/{id}(id=${post.id})},
-                                                              ${commentPage})}"></div>
+                <div th:replace="~{fragments/pagination :: pagination(@{/posts/{id}(id=${post.id}, sort=${sort})}, ${commentPage})}"></div>
             </section>
         </main>
     </body>

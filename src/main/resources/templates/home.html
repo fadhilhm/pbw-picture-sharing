@@ -13,7 +13,7 @@
                 <div class="slideshow-container font-bold">
                     <th:block th:each="i : ${#numbers.sequence(0, slidePosts.size()-1)}">
                         <div class="mySlides fade">
-                            <img th:src="${slidePosts.get(i).urlImage}">
+                            <img th:src="${slidePosts.get(i).urlImage}" loading="lazy">
                             <div class="slideshow-text" th:text="${slidePosts.get(i).title}">Caption Two</div>
                         </div>
                     </th:block>
